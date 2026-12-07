@@ -176,6 +176,8 @@ export const documentsSchema = z.object({
   aadhaarFront: fileRefSchema,
   aadhaarBack: fileRefSchema,
   signature: fileRefSchema,
+  husbandAadhaar: fileRefSchema.optional().nullable(),
+  husbandPan: fileRefSchema.optional().nullable(),
   otherDocument: fileRefSchema.optional().nullable(),
 });
 

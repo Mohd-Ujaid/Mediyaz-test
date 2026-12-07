@@ -110,6 +110,8 @@ export interface IEggDonorRegistration extends Document {
     insurance?: IDonorFileRef;
     form13?: IDonorFileRef;
     form14?: IDonorFileRef;
+    husbandAadhaar?: IDonorFileRef;
+    husbandPan?: IDonorFileRef;
     extraAttachment?: IDonorFileRef;
     otherDocument?: IDonorFileRef;
   };
@@ -454,6 +456,8 @@ const EggDonorRegistrationSchema = new Schema<IEggDonorRegistration>(
       insurance: fileRefSubSchema,
       form13: fileRefSubSchema,
       form14: fileRefSubSchema,
+      husbandAadhaar: fileRefSubSchema,
+      husbandPan: fileRefSubSchema,
       extraAttachment: fileRefSubSchema,
       otherDocument: fileRefSubSchema,
     },

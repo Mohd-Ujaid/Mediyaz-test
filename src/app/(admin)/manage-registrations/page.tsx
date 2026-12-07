@@ -4641,7 +4641,10 @@ export default function ManageRegistrationsPage() {
                   <div className="space-y-4">
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-muted/40 p-4 rounded-2xl border text-xs">
                       <div><span className="text-muted-foreground block text-[10px]">Full Name:</span> <span className="font-bold text-foreground text-sm">{selectedReg.personalInfo?.fullName}</span></div>
-                      <div><span className="text-muted-foreground block text-[10px]">Husband Name:</span> <span className="font-bold text-foreground">{selectedReg.personalInfo?.husbandName || selectedReg.personalInfo?.spouseName || "—"}</span></div>
+                      <div>
+                        <span className="text-muted-foreground block text-[10px]">Husband Name:</span>
+                        <span className="font-bold text-foreground">{selectedReg.personalInfo?.husbandName || selectedReg.personalInfo?.spouseName || "—"}</span>
+                      </div>
                       <div><span className="text-muted-foreground block text-[10px]">Blood Group:</span> <span className="font-bold text-rose-600">{selectedReg.personalInfo?.bloodGroup || "—"}</span></div>
                       <div><span className="text-muted-foreground block text-[10px]">Age / Gender:</span> <span className="font-semibold">{selectedReg.personalInfo?.age} Yrs / Female</span></div>
                       <div><span className="text-muted-foreground block text-[10px]">Aadhaar:</span> <span className="font-mono">{selectedReg.personalInfo?.aadhaarNumber || "—"}</span></div>

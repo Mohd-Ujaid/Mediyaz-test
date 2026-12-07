@@ -45,7 +45,30 @@ const DOCUMENTS = [
 ];
 
 export function StepDocuments({ errors }: { errors?: Record<string, string> }) {
-  const { documents, updateDocuments } = useDonorFormStore();
+  const { documents, updateDocuments, donorType } = useDonorFormStore();
+
+  const docList = [
+    ...DOCUMENTS.slice(0, 4),
+    ...(donorType === "egg"
+      ? [
+          {
+            key: "husbandAadhaar",
+            label: "Husband's Aadhaar Card",
+            required: false,
+            accept: ".png,.jpg,.jpeg,.webp",
+            folder: "documents",
+          },
+          {
+            key: "husbandPan",
+            label: "Husband's PAN Card",
+            required: false,
+            accept: ".png,.jpg,.jpeg,.webp",
+            folder: "documents",
+          },
+        ]
+      : []),
+    DOCUMENTS[4],
+  ];
 
   const aadhaarFrontUploaded = !!documents.aadhaarFront?.url;
   const aadhaarBackUploaded = !!documents.aadhaarBack?.url;
@@ -77,7 +100,7 @@ export function StepDocuments({ errors }: { errors?: Record<string, string> }) {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {DOCUMENTS.map(({ key, label, required, accept, folder }) => {
+        {docList.map(({ key, label, required, accept, folder }) => {
           const isAadhaar = key === "aadhaarFront" || key === "aadhaarBack";
           const alreadyUploaded = isAadhaar && (documents as any)[key]?.url;
 

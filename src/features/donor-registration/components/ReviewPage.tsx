@@ -537,6 +537,18 @@ export function ReviewPage({
                     <span className="text-slate-400 dark:text-slate-500 block">Mother's Name:</span>
                     <span className="font-bold">{p.motherName || "—"}</span>
                   </div>
+                  {donorType === "egg" && (
+                    <>
+                      <div>
+                        <span className="text-slate-400 dark:text-slate-500 block">Husband's Name:</span>
+                        <span className="font-bold">{p.husbandName || p.spouseName || "—"}</span>
+                      </div>
+                      <div>
+                        <span className="text-slate-400 dark:text-slate-500 block">Husband's Occupation:</span>
+                        <span className="font-bold">{p.husbandOccupation || p.spouseOccupation || "—"}</span>
+                      </div>
+                    </>
+                  )}
                   <div>
                     <span className="text-slate-400 dark:text-slate-500 block">Gender:</span>
                     <span className="font-bold capitalize">{p.gender || "—"}</span>
@@ -1082,6 +1094,18 @@ export function ReviewPage({
                   <span className="text-slate-400 dark:text-slate-500 block">Mother's Name:</span>
                   <span className="font-bold">{p.motherName || "—"}</span>
                 </div>
+                {donorType === "egg" && (
+                  <>
+                    <div>
+                      <span className="text-slate-400 dark:text-slate-500 block">Husband's Name:</span>
+                      <span className="font-bold">{p.husbandName || p.spouseName || "—"}</span>
+                    </div>
+                    <div>
+                      <span className="text-slate-400 dark:text-slate-500 block">Husband's Occupation:</span>
+                      <span className="font-bold">{p.husbandOccupation || p.spouseOccupation || "—"}</span>
+                    </div>
+                  </>
+                )}
                 <div>
                   <span className="text-slate-400 dark:text-slate-500 block">Gender:</span>
                   <span className="font-bold capitalize">{p.gender || "—"}</span>

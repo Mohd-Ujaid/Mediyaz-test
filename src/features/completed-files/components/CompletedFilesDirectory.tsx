@@ -2349,7 +2349,9 @@ Exported from Mediyaz ART Bank Portal on ${new Date().toLocaleString("en-IN")}
                       Personal Details
                     </h4>
                     <div className="space-y-1">
-                      <div><span className="text-muted-foreground">Spouse / Husband:</span> <span className="font-semibold">{selectedReg.personalInfo?.husbandName || selectedReg.personalInfo?.spouseName || "N/A"}</span></div>
+                      <div>
+                        <span className="text-muted-foreground">Spouse / Husband:</span> <span className="font-semibold">{selectedReg.personalInfo?.husbandName || selectedReg.personalInfo?.spouseName || "N/A"}</span>
+                      </div>
                       <div><span className="text-muted-foreground">Blood Group:</span> <span className="font-bold text-teal-600">{selectedReg.personalInfo?.bloodGroup || "N/A"}</span></div>
                       <div><span className="text-muted-foreground">Date of Birth:</span> <span>{selectedReg.personalInfo?.dateOfBirth || "N/A"} ({selectedReg.personalInfo?.age || "N/A"} yrs)</span></div>
                       <div><span className="text-muted-foreground">Education / Occupation:</span> <span>{selectedReg.personalInfo?.education || "N/A"} / {selectedReg.personalInfo?.occupation || "N/A"}</span></div>

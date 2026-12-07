@@ -87,6 +87,8 @@ const DOCUMENTS_CONFIG = [
   { key: "aadhaarFront", label: "Aadhaar Card (Front)", accept: ".png,.jpg,.jpeg,.webp", folder: "documents" },
   { key: "aadhaarBack", label: "Aadhaar Card (Back)", accept: ".png,.jpg,.jpeg,.webp", folder: "documents" },
   { key: "signature", label: "Signature", accept: ".png,.jpg,.jpeg,.webp", folder: "documents" },
+  { key: "husbandAadhaar", label: "Husband's Aadhaar Card", accept: ".png,.jpg,.jpeg,.webp", folder: "documents" },
+  { key: "husbandPan", label: "Husband's PAN Card", accept: ".png,.jpg,.jpeg,.webp", folder: "documents" },
   { key: "otherDocument", label: "Other Document", accept: ".png,.jpg,.jpeg,.webp", folder: "documents" },
 ];
 
@@ -2113,6 +2115,20 @@ export default function AdminEggDonorRegistrationsPage() {
                             doc: selectedReg.documents?.signature,
                             icon: Edit3,
                             color: "text-purple-600",
+                          },
+                          {
+                            key: "husbandAadhaar",
+                            label: "Husband's Aadhaar Card",
+                            doc: selectedReg.documents?.husbandAadhaar,
+                            icon: ShieldCheck,
+                            color: "text-blue-600",
+                          },
+                          {
+                            key: "husbandPan",
+                            label: "Husband's PAN Card",
+                            doc: selectedReg.documents?.husbandPan,
+                            icon: FileText,
+                            color: "text-amber-600",
                           },
                         ].map((item, idx) => {
                           const hasDoc = !!item.doc?.url;
