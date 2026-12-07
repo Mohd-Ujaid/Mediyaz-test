@@ -630,6 +630,7 @@ EggDonorRegistrationSchema.index({ donorId: 1 }, { sparse: true });
 EggDonorRegistrationSchema.index({ assignedHospital: 1 });
 EggDonorRegistrationSchema.index({ status: 1, createdAt: -1 });
 EggDonorRegistrationSchema.index({ pickupDate: 1 });
+EggDonorRegistrationSchema.index({ agentId: 1 }, { sparse: true });
 
 if (mongoose.models && (mongoose.models as any).EggDonorRegistration) {
   delete (mongoose.models as any).EggDonorRegistration;

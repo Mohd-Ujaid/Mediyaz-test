@@ -236,6 +236,9 @@ const DonorRequirementSchema = new Schema<IDonorRequirement>(
   { timestamps: true }
 );
 
+DonorRequirementSchema.index({ status: 1, createdAt: -1 });
+DonorRequirementSchema.index({ assignedStaff: 1 });
+
 export const DonorRequirement =
   mongoose.models?.DonorRequirement ||
   mongoose.model<IDonorRequirement>("DonorRequirement", DonorRequirementSchema);

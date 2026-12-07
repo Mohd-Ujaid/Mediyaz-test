@@ -1,9 +1,13 @@
 import { NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/mongodb";
 import { SpermDonorRegistration } from "@/models/SpermDonorRegistration";
+import { requireStaffActor } from "@/lib/rbac/guard";
 
 export async function GET(req: Request) {
   try {
+    const { errorResponse } = await requireStaffActor();
+    if (errorResponse) return errorResponse;
+
     await connectToDatabase();
     
     const { searchParams } = new URL(req.url);

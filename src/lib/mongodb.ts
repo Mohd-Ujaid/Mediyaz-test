@@ -1,7 +1,13 @@
 import mongoose from "mongoose";
 
 const getMongoURI = () => {
-  return process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/mediyaz";
+  if (process.env.MONGODB_URI) {
+    return process.env.MONGODB_URI;
+  }
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("CRITICAL: MONGODB_URI environment variable is required in production.");
+  }
+  return "mongodb://127.0.0.1:27017/mediyaz";
 };
 
 let cached = (global as any).mongoose;
@@ -32,9 +38,10 @@ export async function connectToDatabase() {
     cached.promise = mongoose.connect(uri, opts).then((mongooseInstance) => {
       return mongooseInstance;
     }).catch((err) => {
-      console.warn("MongoDB Connection Notice:", err.message);
+      console.error("MongoDB Connection Error:", err.message);
       cached.promise = null;
-      return null;
+      cached.conn = null;
+      throw err;
     });
   }
 
@@ -43,6 +50,7 @@ export async function connectToDatabase() {
   } catch (err) {
     cached.conn = null;
     cached.promise = null;
+    throw err;
   }
 
   return cached.conn;

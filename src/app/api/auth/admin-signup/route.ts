@@ -6,8 +6,26 @@ import { auth } from "@/server/auth";
 import { ROLE_PERMISSIONS } from "@/lib/rbac/permissions";
 import { getRoleDisplayName } from "@/lib/rbac/roles";
 
+import { getAuthenticatedActor } from "@/lib/rbac/guard";
+import { isSuperAdmin } from "@/lib/rbac/roles";
+
 export async function POST(req: Request) {
   try {
+    // Public administrator self-registration is strictly prohibited.
+    // Only an authenticated Super Administrator can provision accounts directly;
+    // all other staff must onboard via /api/invitations + /accept-invite.
+    const actor = await getAuthenticatedActor();
+    if (!actor || !isSuperAdmin(actor.role)) {
+      return NextResponse.json(
+        {
+          success: false,
+          error:
+            "Forbidden: Public administrator registration is disabled. New staff must join using an official invitation link.",
+        },
+        { status: 403 }
+      );
+    }
+
     const body = await req.json();
     const { name, email, password, phone, role, department } = body;
 

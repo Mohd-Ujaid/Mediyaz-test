@@ -312,9 +312,24 @@ export default function AdminLayoutClient({
   })).filter(group => group.items.length > 0);
 
   const basePath = pathname.startsWith("/admin") ? "/admin" : "";
-  const activeLinkLabel = filteredLinks
-    .flatMap(g => g.items)
-    .find(i => (basePath + i.href) === pathname || i.href === pathname)?.label || "Overview";
+  const extraRouteLabels: Record<string, string> = {
+    "/donors": "Donors Directory",
+    "/donors/egg": "Egg Donors Directory",
+    "/donors/sperm": "Sperm Donors Directory",
+    "/hospitals/completed-files": "Completed Files",
+    "/inquiries": "Inquiries",
+    "/appointments": "Appointments",
+    "/reports": "Reporting Console",
+    "/audit-logs": "Audit Logs",
+    "/security": "Security & Access",
+  };
+  const activeLinkLabel =
+    filteredLinks
+      .flatMap((g) => g.items)
+      .find((i) => (basePath + i.href) === pathname || i.href === pathname)?.label ||
+    extraRouteLabels[pathname] ||
+    extraRouteLabels[pathname.replace(/^\/admin/, "")] ||
+    "Overview";
 
   return (
     <SidebarProvider defaultOpen={defaultOpen}>
@@ -324,7 +339,7 @@ export default function AdminLayoutClient({
         <SidebarHeader className="border-b border-slate-200/80 px-3 py-3 h-16 shrink-0 flex items-center justify-between bg-white">
           <Link
             href={`${basePath}/dashboard`}
-            className="flex items-center gap-2.5 group focus:outline-none w-full group-data-[collapsible=icon]:justify-center"
+            className="flex items-center gap-2.5 group focus:outline-none w-full min-h-[44px] group-data-[collapsible=icon]:justify-center"
             aria-label="Mediyaz Admin Console"
           >
             {/* Crisp Brand Icon */}
@@ -371,7 +386,7 @@ export default function AdminLayoutClient({
                         <SidebarMenuButton
                           isActive={isActive}
                           tooltip={item.label}
-                          className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-all duration-150 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0 ${
+                          className={`w-full min-h-[44px] sm:min-h-[36px] flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-all duration-150 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0 ${
                             isActive
                               ? "bg-[#285b63] text-white font-bold shadow-xs hover:bg-[#204b52] hover:text-white"
                               : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium"
@@ -402,8 +417,11 @@ export default function AdminLayoutClient({
         {/* Sticky Executive Topbar */}
         <header className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white/95 backdrop-blur-md px-4 lg:px-6 z-30 sticky top-0 shadow-xs">
           
-          <div className="flex items-center gap-3">
-            <SidebarTrigger className="text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg" />
+          <div className="flex items-center gap-2.5 min-w-0">
+            <SidebarTrigger className="text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg min-h-[44px] min-w-[44px] inline-flex items-center justify-center shrink-0" />
+            <span className="sm:hidden text-xs font-bold text-slate-900 truncate max-w-[140px]">
+              {activeLinkLabel}
+            </span>
             <Separator orientation="vertical" className="h-5 bg-slate-200 hidden sm:block" />
             <Breadcrumb className="hidden sm:block">
               <BreadcrumbList className="text-xs font-medium text-slate-500">
@@ -443,7 +461,8 @@ export default function AdminLayoutClient({
             <button
               type="button"
               onClick={() => setIsSearchOpen(true)}
-              className="sm:hidden p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors"
+              aria-label="Open quick search"
+              className="sm:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors"
               title="Search (Ctrl+K)"
             >
               <Search className="w-4 h-4" />
@@ -463,7 +482,7 @@ export default function AdminLayoutClient({
                   <button
                     type="button"
                     aria-label={session?.user?.name ? `${session.user.name}'s account menu` : "User account menu"}
-                    className="flex items-center justify-center p-0.5 rounded-full hover:ring-2 hover:ring-[#285b63]/30 transition-all cursor-pointer group"
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center p-0.5 rounded-full hover:ring-2 hover:ring-[#285b63]/30 transition-all cursor-pointer group"
                   >
                     {session?.user?.image ? (
                       <img
@@ -565,9 +584,9 @@ export default function AdminLayoutClient({
         </header>
 
         {/* Page Content Viewport */}
-        <main className="flex-1 p-4 sm:p-6 w-full min-w-0">
+        <div className="flex-1 p-4 sm:p-6 w-full min-w-0">
           {children}
-        </main>
+        </div>
 
         {/* Global Ctrl+K Search Dialog */}
         <GlobalSearchModal

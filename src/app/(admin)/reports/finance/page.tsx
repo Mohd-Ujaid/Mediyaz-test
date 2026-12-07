@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import * as XLSX from "xlsx";
 import {
   BarChart3,
   Building2,
@@ -112,8 +111,9 @@ export default function TaxAndFinanceReportsPage() {
   }, [activeTab, selectedFy, selectedQuarter, selectedHospitalId, startDate, endDate]);
 
   // Export to Excel for active view
-  const handleExportExcel = () => {
+  const handleExportExcel = async () => {
     try {
+      const XLSX = await import("xlsx");
       let exportRows: any[] = [];
       let filename = `Mediyaz_Finance_Report_${activeTab}`;
 

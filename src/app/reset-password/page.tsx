@@ -90,18 +90,19 @@ function ResetPasswordForm() {
           <div className="mx-auto w-14 h-14 bg-rose-50 dark:bg-rose-950/20 rounded-full flex items-center justify-center text-rose-600 mb-3">
             <ShieldAlert className="w-7 h-7" />
           </div>
-          <CardTitle className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+          <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
             Invalid Reset Link
-          </CardTitle>
+          </h2>
         </CardHeader>
         <CardContent className="px-6 pb-4 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
           This password reset link is invalid or has expired. Please request a new one.
         </CardContent>
         <CardFooter className="flex items-center justify-center pb-8">
-          <Link href="/forgot-password">
-            <Button className="rounded-xl bg-primary hover:bg-teal-700 text-white font-bold text-xs h-10 px-6">
-              Request New Reset Link
-            </Button>
+          <Link
+            href="/forgot-password"
+            className="inline-flex items-center justify-center rounded-xl bg-primary hover:bg-teal-700 text-white font-bold text-xs min-h-[44px] h-[44px] px-6 transition-colors"
+          >
+            Request New Reset Link
           </Link>
         </CardFooter>
       </Card>
@@ -118,22 +119,24 @@ function ResetPasswordForm() {
         )}
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-650 dark:text-slate-400">New Password</label>
+            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">New Password</label>
             <Input
               type="password"
               placeholder="Min. 8 characters"
               {...form.register("password")}
+              className="min-h-[44px] h-[44px] rounded-xl text-xs"
             />
             {form.formState.errors.password && (
               <p className="text-[10px] font-medium text-rose-600">{form.formState.errors.password.message}</p>
             )}
           </div>
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-650 dark:text-slate-400">Confirm New Password</label>
+            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Confirm New Password</label>
             <Input
               type="password"
               placeholder="Repeat your new password"
               {...form.register("confirmPassword")}
+              className="min-h-[44px] h-[44px] rounded-xl text-xs"
             />
             {form.formState.errors.confirmPassword && (
               <p className="text-[10px] font-medium text-rose-600">{form.formState.errors.confirmPassword.message}</p>
@@ -141,7 +144,7 @@ function ResetPasswordForm() {
           </div>
           <Button
             type="submit"
-            className="w-full rounded-xl bg-primary hover:bg-teal-700 text-white font-bold text-xs h-10"
+            className="w-full rounded-xl bg-primary hover:bg-teal-700 text-white font-bold text-xs min-h-[44px] h-[44px] cursor-pointer"
             disabled={loading || !token}
           >
             {loading ? "Updating password..." : "Set New Password"}
@@ -151,7 +154,7 @@ function ResetPasswordForm() {
       <CardFooter className="flex items-center justify-center pb-6 pt-2">
         <Link
           href="/login"
-          className="text-xs text-slate-500 hover:text-primary dark:text-slate-400 flex items-center gap-1.5 font-medium"
+          className="text-xs text-slate-600 hover:text-primary dark:text-slate-400 inline-flex items-center gap-1.5 font-medium min-h-[44px] px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Back to Login Portal
@@ -163,13 +166,13 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[calc(100vh-4rem)] bg-slate-50 dark:bg-slate-950 px-4 py-12 select-none">
+    <main className="flex flex-col items-center justify-center min-h-[calc(100vh-4rem)] bg-slate-50 dark:bg-slate-950 px-4 py-12 select-none">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-4">
           <img
-            src="/images/logo.webp"
+            src="/logo.webp"
             alt="Mediyaz Art Bank"
-            className="mx-auto h-16 w-auto object-contain"
+            className="mx-auto h-20 w-auto object-contain"
           />
           <div>
             <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Set New Password</h1>
@@ -182,6 +185,6 @@ export default function ResetPasswordPage() {
           <ResetPasswordForm />
         </Suspense>
       </div>
-    </div>
+    </main>
   );
 }

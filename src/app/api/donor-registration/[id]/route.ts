@@ -5,6 +5,7 @@ import { SpermDonorRegistration } from "@/models/SpermDonorRegistration";
 import { Notification } from "@/models/Notification";
 import { auth } from "@/server/auth";
 import { headers } from "next/headers";
+import { isStaffRole, canDeleteRecords } from "@/lib/rbac/roles";
 
 async function findRegistration(id: string) {
   let doc: any = await EggDonorRegistration.findOne({ registrationId: id });
@@ -26,7 +27,7 @@ async function checkAccess(registration: any, reqHeaders: Headers) {
   }
 
   const role = (session.user as any).role;
-  const isAdminOrStaff = ["ADMIN", "SUPER_ADMIN", "STAFF"].includes(role);
+  const isAdminOrStaff = isStaffRole(role);
   
   const isOwner = 
     (session.user.email && registration.contactInfo?.emailAddress && session.user.email.toLowerCase() === registration.contactInfo.emailAddress.toLowerCase()) ||
@@ -101,7 +102,7 @@ export async function PATCH(
 
     const session = access.session;
     const userRole = (session?.user as any)?.role;
-    const isAdminOrStaff = ["ADMIN", "SUPER_ADMIN", "STAFF"].includes(userRole);
+    const isAdminOrStaff = isStaffRole(userRole);
 
     if (!isAdminOrStaff && registration.status !== "DRAFT") {
       return NextResponse.json(
@@ -169,7 +170,7 @@ export async function PUT(
 
     const session = access.session;
     const userRole = (session?.user as any)?.role;
-    const isAdminOrStaff = ["ADMIN", "SUPER_ADMIN", "STAFF"].includes(userRole);
+    const isAdminOrStaff = isStaffRole(userRole);
 
     if (!isAdminOrStaff && registration.status !== "DRAFT") {
       return NextResponse.json(
@@ -298,12 +299,14 @@ export async function DELETE(
 
     const session = access.session;
     const userRole = (session?.user as any)?.role;
-    const isAdminOrStaff = ["ADMIN", "SUPER_ADMIN", "STAFF"].includes(userRole);
 
-    if (!isAdminOrStaff && registration.status !== "DRAFT") {
+    if (!canDeleteRecords(userRole)) {
       return NextResponse.json(
-        { success: false, error: "Submitted registrations are permanent medical records and cannot be deleted." },
-        { status: 400 }
+        {
+          success: false,
+          error: "Forbidden: Deletion is strictly restricted to the Super Administrator.",
+        },
+        { status: 403 }
       );
     }
 

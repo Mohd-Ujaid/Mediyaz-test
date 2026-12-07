@@ -201,7 +201,7 @@ export function NotificationBell({
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="ghost" size="icon" className="relative group">
+          <Button variant="ghost" size="icon" aria-label="Notifications" className="relative group min-h-[44px] min-w-[44px] h-[44px] w-[44px]">
             <Bell className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors" />
             {unreadCount > 0 && (
               <Badge

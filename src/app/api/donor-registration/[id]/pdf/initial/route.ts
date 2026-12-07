@@ -8,6 +8,7 @@ import React from "react";
 import PrintableRegistrationDocument from "@/features/pdf-generator/components/PrintableRegistration";
 import { auth } from "@/server/auth";
 import { headers } from "next/headers";
+import { isStaffRole } from "@/lib/rbac/roles";
 
 export const maxDuration = 30;
 
@@ -42,7 +43,7 @@ export async function GET(
     }
 
     const role = (session.user as any).role;
-    const isAdminOrStaff = ["ADMIN", "SUPER_ADMIN", "STAFF"].includes(role);
+    const isAdminOrStaff = isStaffRole(role);
     const isOwner =
       (session.user.email && registration.contactInfo?.emailAddress && session.user.email.toLowerCase() === registration.contactInfo.emailAddress.toLowerCase()) ||
       ((session.user as any).phone && registration.contactInfo?.mobileNumber && (session.user as any).phone === registration.contactInfo.mobileNumber);

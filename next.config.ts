@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  compress: true,
   allowedDevOrigins: [
     "192.168.1.6",
     "192.168.1.6:3000",
@@ -30,7 +32,7 @@ const nextConfig: NextConfig = {
     ],
   },
   experimental: {
-    optimizePackageImports: ["lucide-react", "framer-motion"],
+    optimizePackageImports: ["lucide-react", "framer-motion", "recharts", "date-fns"],
   },
   async headers() {
     const cspHeader = [

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/server/auth";
+import { requireStaffActor } from "@/lib/rbac/guard";
 
 function isAllowedUrl(urlStr: string, reqOrigin: string): boolean {
   try {
@@ -36,14 +36,13 @@ function isAllowedUrl(urlStr: string, reqOrigin: string): boolean {
 
 export async function GET(req: Request) {
   try {
-    const session = await auth.api.getSession({ headers: req.headers });
-    if (!session) {
-      return NextResponse.json({ success: false, error: "Unauthorized: Please log in." }, { status: 401 });
-    }
+    const { errorResponse } = await requireStaffActor();
+    if (errorResponse) return errorResponse;
 
     const { searchParams } = new URL(req.url);
     const fileUrl = searchParams.get("url");
-    const customFilename = searchParams.get("filename") || "document.pdf";
+    const rawFilename = searchParams.get("filename") || "document.pdf";
+    const customFilename = rawFilename.replace(/[\r\n"\\/]/g, "_").slice(0, 120) || "document.pdf";
     const download = searchParams.get("download") === "1";
 
     if (!fileUrl) {
@@ -93,8 +92,9 @@ export async function GET(req: Request) {
       detectedMime = "image/svg+xml";
     }
 
-    // Fetch upstream file
+    // Fetch upstream file with timeout to prevent hanging lambdas
     const response = await fetch(targetUrl, {
+      signal: AbortSignal.timeout(15000),
       headers: {
         "Accept": "*/*",
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Mediyaz/1.0",

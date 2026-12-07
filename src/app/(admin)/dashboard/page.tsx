@@ -194,31 +194,26 @@ export default function AdminDashboard() {
             size="sm"
             onClick={loadStats}
             disabled={loading}
-            className="rounded-xl text-xs h-9 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-900 flex items-center gap-1.5 cursor-pointer shadow-2xs transition-all"
+            className="rounded-xl text-xs min-h-[44px] sm:min-h-[36px] h-9 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-900 flex items-center gap-1.5 cursor-pointer shadow-2xs transition-all"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#285b63]" : "text-slate-500"}`} />
             <span>Sync Stats</span>
           </Button>
 
-          <Link href="/reports">
-            <Button
-              variant="outline"
-              size="sm"
-              className="rounded-xl text-xs h-9 border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-950/40 font-bold flex items-center gap-1.5 shadow-2xs"
-            >
-              <FileText className="w-3.5 h-3.5 text-purple-600" />
-              <span>Reporting Console</span>
-            </Button>
+          <Link
+            href="/reports"
+            className="rounded-xl text-xs min-h-[44px] sm:min-h-[36px] px-3 border border-purple-200 dark:border-purple-800 bg-background text-purple-700 dark:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-950/40 font-bold inline-flex items-center gap-1.5 shadow-2xs transition-colors"
+          >
+            <FileText className="w-3.5 h-3.5 text-purple-600" />
+            <span>Reporting Console</span>
           </Link>
 
-          <Link href="/donor-registrations/egg">
-            <Button
-              size="sm"
-              className="rounded-xl text-xs h-9 bg-[#285b63] hover:bg-[#204b52] text-white font-bold flex items-center gap-1.5 shadow-xs cursor-pointer transition-all"
-            >
-              <span>Intake Pipeline</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Button>
+          <Link
+            href="/donor-registrations/egg"
+            className="rounded-xl text-xs min-h-[44px] sm:min-h-[36px] px-3.5 bg-[#285b63] hover:bg-[#204b52] text-white font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer transition-all"
+          >
+            <span>Intake Pipeline</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </div>
@@ -375,30 +370,35 @@ export default function AdminDashboard() {
               <span className="text-xs font-bold text-slate-850 dark:text-slate-200">Quick Administrative Actions:</span>
             </div>
             <div className="flex items-center gap-2 flex-wrap">
-              <Link href="/manage-registrations">
-                <Button size="sm" variant="outline" className="h-7 px-2.5 rounded-lg text-[11px] font-semibold border-slate-200 bg-white dark:bg-slate-950">
-                  <Dna className="w-3 h-3 text-teal-600 mr-1" /> Manage Eggs
-                </Button>
+              <Link
+                href="/manage-registrations"
+                className="min-h-[44px] sm:min-h-[30px] px-3 py-1.5 rounded-lg text-[11px] font-semibold border border-slate-200 bg-white dark:bg-slate-950 hover:bg-slate-50 inline-flex items-center transition-colors"
+              >
+                <Dna className="w-3 h-3 text-teal-600 mr-1.5" /> Manage Eggs
               </Link>
-              <Link href="/manage-sperm-registrations">
-                <Button size="sm" variant="outline" className="h-7 px-2.5 rounded-lg text-[11px] font-semibold border-slate-200 bg-white dark:bg-slate-950">
-                  <Dna className="w-3 h-3 text-cyan-600 mr-1" /> Manage Sperm
-                </Button>
+              <Link
+                href="/manage-sperm-registrations"
+                className="min-h-[44px] sm:min-h-[30px] px-3 py-1.5 rounded-lg text-[11px] font-semibold border border-slate-200 bg-white dark:bg-slate-950 hover:bg-slate-50 inline-flex items-center transition-colors"
+              >
+                <Dna className="w-3 h-3 text-cyan-600 mr-1.5" /> Manage Sperm
               </Link>
-              <Link href="/completed-files">
-                <Button size="sm" variant="outline" className="h-7 px-2.5 rounded-lg text-[11px] font-semibold border-slate-200 bg-white dark:bg-slate-950">
-                  <FileCheck2 className="w-3 h-3 text-emerald-600 mr-1" /> Completed Files
-                </Button>
+              <Link
+                href="/hospitals/completed-files"
+                className="min-h-[44px] sm:min-h-[30px] px-3 py-1.5 rounded-lg text-[11px] font-semibold border border-slate-200 bg-white dark:bg-slate-950 hover:bg-slate-50 inline-flex items-center transition-colors"
+              >
+                <FileCheck2 className="w-3 h-3 text-emerald-600 mr-1.5" /> Completed Files
               </Link>
-              <Link href="/invoices">
-                <Button size="sm" variant="outline" className="h-7 px-2.5 rounded-lg text-[11px] font-semibold border-slate-200 bg-white dark:bg-slate-950">
-                  <Receipt className="w-3 h-3 text-blue-600 mr-1" /> Invoices
-                </Button>
+              <Link
+                href="/invoices"
+                className="min-h-[44px] sm:min-h-[30px] px-3 py-1.5 rounded-lg text-[11px] font-semibold border border-slate-200 bg-white dark:bg-slate-950 hover:bg-slate-50 inline-flex items-center transition-colors"
+              >
+                <Receipt className="w-3 h-3 text-blue-600 mr-1.5" /> Invoices
               </Link>
-              <Link href="/ledger">
-                <Button size="sm" variant="outline" className="h-7 px-2.5 rounded-lg text-[11px] font-semibold border-slate-200 bg-white dark:bg-slate-950">
-                  <DollarSign className="w-3 h-3 text-amber-600 mr-1" /> Clinic Ledger
-                </Button>
+              <Link
+                href="/ledger"
+                className="min-h-[44px] sm:min-h-[30px] px-3 py-1.5 rounded-lg text-[11px] font-semibold border border-slate-200 bg-white dark:bg-slate-950 hover:bg-slate-50 inline-flex items-center transition-colors"
+              >
+                <DollarSign className="w-3 h-3 text-amber-600 mr-1.5" /> Clinic Ledger
               </Link>
             </div>
           </div>

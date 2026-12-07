@@ -20,11 +20,7 @@ import {
   AlertCircle,
   FileArchive,
 } from "lucide-react";
-import JSZip from "jszip";
-import { pdf } from "@react-pdf/renderer";
-import CompletedFileInvoicePdfDocument, {
-  CompletedFileInvoiceData,
-} from "@/features/pdf-generator/invoice/CompletedFileInvoicePdfDocument";
+import type { CompletedFileInvoiceData } from "@/features/pdf-generator/invoice/CompletedFileInvoicePdfDocument";
 import { formatDotDate } from "@/lib/invoice-utils";
 import { toast } from "sonner";
 
@@ -159,7 +155,12 @@ export function DownloadInvoicesModal({
     setDownloadProgress({ current: 0, total: matchingInvoices.length, currentName: "Starting..." });
 
     try {
-      const zip = new JSZip();
+      const [JSZipMod, { pdf }, { default: CompletedFileInvoicePdfDocument }] = await Promise.all([
+        import("jszip"),
+        import("@react-pdf/renderer"),
+        import("@/features/pdf-generator/invoice/CompletedFileInvoicePdfDocument"),
+      ]);
+      const zip = new JSZipMod.default();
 
       for (let i = 0; i < matchingInvoices.length; i++) {
         const item = matchingInvoices[i];

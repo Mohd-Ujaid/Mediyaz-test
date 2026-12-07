@@ -13,8 +13,8 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    // In production, this is where you would log the error to an external service like Sentry
-    console.error("Global Error Boundary caught:", error);
+    // Log error digest/message safely without exposing stack traces in UI
+    console.error("Global Error Boundary caught:", error?.digest || error?.message || "unexpected-error");
   }, [error]);
 
   return (
@@ -32,16 +32,13 @@ export default function GlobalError({
           We apologize for the inconvenience. An unexpected error occurred while loading this page. Our engineering team has been notified.
         </p>
 
-        <div className="bg-slate-100 dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 text-left overflow-hidden">
-          <p className="text-xs text-slate-500 font-mono truncate">
-            Error: {error.message || "Unknown Application Error"}
-          </p>
-          {error.digest && (
-            <p className="text-[10px] text-slate-400 font-mono mt-1">
-              Digest: {error.digest}
+        {error.digest && (
+          <div className="bg-slate-100 dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 text-left overflow-hidden">
+            <p className="text-xs text-slate-500 font-mono">
+              Reference ID: {error.digest}
             </p>
-          )}
-        </div>
+          </div>
+        )}
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
           <Button onClick={() => reset()} variant="outline" className="w-full sm:w-auto rounded-xl">

@@ -28,10 +28,7 @@ import {
   INVOICE_NOTES,
 } from "@/features/pdf-generator/invoice/invoice-assets";
 import { formatDotDate, numberToWordsIndian } from "@/lib/invoice-utils";
-import { pdf } from "@react-pdf/renderer";
-import CompletedFileInvoicePdfDocument, {
-  CompletedFileInvoiceData,
-} from "@/features/pdf-generator/invoice/CompletedFileInvoicePdfDocument";
+import type { CompletedFileInvoiceData } from "@/features/pdf-generator/invoice/CompletedFileInvoicePdfDocument";
 
 interface CompletedFileInvoiceModalProps {
   isOpen: boolean;
@@ -410,6 +407,10 @@ export function CompletedFileInvoiceModal({
           beforeTaxAmountInWords: beforeTaxWordsText,
         };
 
+        const [{ pdf }, { default: CompletedFileInvoicePdfDocument }] = await Promise.all([
+          import("@react-pdf/renderer"),
+          import("@/features/pdf-generator/invoice/CompletedFileInvoicePdfDocument"),
+        ]);
         const blob = await pdf(
           <CompletedFileInvoicePdfDocument invoice={currentInvoiceData} />
         ).toBlob();

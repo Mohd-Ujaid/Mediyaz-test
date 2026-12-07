@@ -2,7 +2,13 @@ import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { MongoClient } from "mongodb";
 
-const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/mediyaz";
+const MONGODB_URI =
+  process.env.MONGODB_URI ||
+  (process.env.NODE_ENV === "production"
+    ? (() => {
+        throw new Error("CRITICAL: MONGODB_URI environment variable is not set.");
+      })()
+    : "mongodb://127.0.0.1:27017/mediyaz");
 
 let client: MongoClient;
 

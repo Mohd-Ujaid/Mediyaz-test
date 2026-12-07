@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { connectToDatabase } from "@/lib/mongodb";
 import { User, UserRole } from "@/models/User";
 import { auth } from "@/server/auth";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limiter";
 
 export async function GET() {
   try {
@@ -27,6 +28,16 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
+    const reqHeaders = await headers();
+    const clientIp = getClientIp(reqHeaders);
+    const rateCheck = await checkRateLimit(`setup_super_admin_${clientIp}`, 5, 15 * 60 * 1000);
+    if (!rateCheck.success) {
+      return NextResponse.json(
+        { success: false, error: "Too many setup attempts. Please wait 15 minutes." },
+        { status: 429 }
+      );
+    }
+
     const body = await req.json();
     const { name, email, password } = body;
 
@@ -85,7 +96,6 @@ export async function POST(req: Request) {
     const normalizedEmail = email.toLowerCase().trim();
 
     // 3. Register user via Better-Auth
-    const reqHeaders = await headers();
     let authUser: any = null;
 
     try {

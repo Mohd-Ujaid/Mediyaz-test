@@ -158,7 +158,7 @@ export async function POST(req: Request) {
     const reqHeaders = await headers();
     const clientIp = reqHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() || reqHeaders.get("x-real-ip") || "127.0.0.1";
     const { checkRateLimit } = await import("@/lib/rate-limiter");
-    const rateCheck = checkRateLimit(`contact_${clientIp}`, 5, 10 * 60 * 1000);
+    const rateCheck = await checkRateLimit(`contact_${clientIp}`, 5, 10 * 60 * 1000);
     if (!rateCheck.success) {
       return NextResponse.json(
         { success: false, error: "Too many contact messages from this connection. Please wait 10 minutes before submitting again." },

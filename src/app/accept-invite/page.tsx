@@ -123,42 +123,49 @@ function AcceptInviteContent() {
 
   if (validating) {
     return (
-      <div className="min-h-screen w-full flex items-center justify-center p-4">
+      <main className="min-h-screen w-full flex items-center justify-center p-4">
         <div className="text-center space-y-3">
           <Loader2 className="w-8 h-8 animate-spin text-[#285b63] mx-auto" />
           <p className="text-xs text-slate-500 font-medium">Validating invitation credentials...</p>
         </div>
-      </div>
+      </main>
     );
   }
 
   if (validationError) {
     return (
-      <div className="min-h-screen w-full flex items-center justify-center p-4">
+      <main className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-slate-50 via-white to-teal-50/30 dark:bg-slate-950 p-4">
         <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-xl text-center space-y-4">
+          <div className="flex justify-center">
+            <img src="/logo.webp" alt="Mediyaz ART Bank" className="h-16 w-auto object-contain" />
+          </div>
           <div className="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center mx-auto">
             <ShieldAlert className="w-7 h-7" />
           </div>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">Invitation Unavailable</h2>
+          <h1 className="text-xl font-bold text-slate-900 dark:text-white">Invitation Unavailable</h1>
           <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
             {validationError}
           </p>
           <div className="pt-2">
-            <Link href="/login">
-              <Button className="w-full rounded-xl text-xs font-bold bg-[#285b63] hover:bg-[#1d464d] text-white">
-                Go to Portal Login
-              </Button>
+            <Link
+              href="/login"
+              className="w-full min-h-[44px] h-[44px] inline-flex items-center justify-center rounded-xl text-xs font-bold bg-[#285b63] hover:bg-[#1d464d] text-white shadow-sm transition-colors"
+            >
+              Go to Portal Login
             </Link>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-slate-50 via-white to-teal-50/30 dark:bg-slate-950 font-sans p-4 sm:p-8">
+    <main className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-slate-50 via-white to-teal-50/30 dark:bg-slate-950 font-sans p-4 sm:p-8">
       <div className="w-full max-w-lg space-y-6">
         <div className="text-center space-y-2">
+          <div className="flex justify-center pb-1">
+            <img src="/logo.webp" alt="Mediyaz ART Bank" className="h-20 w-auto object-contain" />
+          </div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-[#285b63] border border-teal-200 text-xs font-bold tracking-wide">
             <ShieldCheck className="w-4 h-4" />
             <span>Authorized Staff Invitation</span>
@@ -215,7 +222,7 @@ function AcceptInviteContent() {
                   placeholder="e.g. Dr. Ayesha Khan"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="pl-10 rounded-xl h-11 text-xs"
+                  className="pl-10 rounded-xl min-h-[44px] h-[44px] text-xs"
                   required
                 />
               </div>
@@ -234,7 +241,7 @@ function AcceptInviteContent() {
                   placeholder="+91 98765 43210"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="pl-10 rounded-xl h-11 text-xs"
+                  className="pl-10 rounded-xl min-h-[44px] h-[44px] text-xs"
                 />
               </div>
             </div>
@@ -252,18 +259,19 @@ function AcceptInviteContent() {
                   placeholder="Minimum 8 characters"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="pl-10 pr-10 rounded-xl h-11 text-xs"
+                  className="pl-10 pr-12 rounded-xl min-h-[44px] h-[44px] text-xs"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute inset-y-0 right-0 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
-              <p className="text-[11px] text-slate-400">Must be at least 8 characters.</p>
+              <p className="text-[11px] text-slate-500">Must be at least 8 characters.</p>
             </div>
 
             <div className="space-y-1.5">
@@ -279,7 +287,7 @@ function AcceptInviteContent() {
                   placeholder="Re-enter password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="pl-10 rounded-xl h-11 text-xs"
+                  className="pl-10 rounded-xl min-h-[44px] h-[44px] text-xs"
                   required
                 />
               </div>
@@ -288,7 +296,7 @@ function AcceptInviteContent() {
             <Button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-xl font-bold text-xs h-11 flex items-center justify-center gap-2 bg-[#285b63] hover:bg-[#1d464d] text-white shadow-md cursor-pointer mt-2"
+              className="w-full rounded-xl font-bold text-xs min-h-[44px] h-[44px] flex items-center justify-center gap-2 bg-[#285b63] hover:bg-[#1d464d] text-white shadow-md cursor-pointer mt-2"
             >
               {submitting ? (
                 <>
@@ -305,7 +313,7 @@ function AcceptInviteContent() {
           </form>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 

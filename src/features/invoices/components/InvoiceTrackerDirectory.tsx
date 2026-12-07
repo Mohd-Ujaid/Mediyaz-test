@@ -3,12 +3,7 @@
 import React, { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import * as XLSX from "xlsx";
-import JSZip from "jszip";
-import { pdf } from "@react-pdf/renderer";
-import CompletedFileInvoicePdfDocument, {
-  CompletedFileInvoiceData,
-} from "@/features/pdf-generator/invoice/CompletedFileInvoicePdfDocument";
+import type { CompletedFileInvoiceData } from "@/features/pdf-generator/invoice/CompletedFileInvoicePdfDocument";
 import { formatDotDate, numberToWordsIndian } from "@/lib/invoice-utils";
 import {
   Receipt,
@@ -322,7 +317,12 @@ export function InvoiceTrackerDirectory() {
     setIsDownloadingZip(true);
     setDownloadProgress({ current: 0, total: listToDownload.length });
     try {
-      const zip = new JSZip();
+      const [JSZipMod, { pdf }, { default: CompletedFileInvoicePdfDocument }] = await Promise.all([
+        import("jszip"),
+        import("@react-pdf/renderer"),
+        import("@/features/pdf-generator/invoice/CompletedFileInvoicePdfDocument"),
+      ]);
+      const zip = new JSZipMod.default();
       for (let i = 0; i < listToDownload.length; i++) {
         const item = listToDownload[i];
         setDownloadProgress({ current: i + 1, total: listToDownload.length });
@@ -421,8 +421,9 @@ export function InvoiceTrackerDirectory() {
   };
 
   // Export to Excel
-  const handleExportExcel = () => {
+  const handleExportExcel = async () => {
     try {
+      const XLSX = await import("xlsx");
       const dataToExport = (allInvoices.length > 0 ? allInvoices : invoices).map((inv, idx) => ({
         "S.No": idx + 1,
         "Billing Mode": inv.billingMode,
@@ -489,15 +490,12 @@ export function InvoiceTrackerDirectory() {
             + Record Clinic Payment
           </Button>
 
-          <Link href="/reports/finance">
-            <Button
-              variant="outline"
-              size="sm"
-              className="border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-xs h-9 gap-1.5 font-semibold"
-            >
-              <BarChart3 className="h-4 w-4 text-indigo-600" />
-              Tax & Finance Reports
-            </Button>
+          <Link
+            href="/reports/finance"
+            className="border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-xs min-h-[44px] sm:min-h-[36px] px-3 rounded-lg inline-flex items-center gap-1.5 font-semibold transition-colors"
+          >
+            <BarChart3 className="h-4 w-4 text-indigo-600" />
+            Tax & Finance Reports
           </Link>
 
           <Button

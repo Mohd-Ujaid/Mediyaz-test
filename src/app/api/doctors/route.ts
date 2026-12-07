@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/mongodb";
 import { User, UserRole } from "@/models/User";
+import { requireStaffActor } from "@/lib/rbac/guard";
 
 const fallbackDoctors = [
   {
@@ -43,12 +44,18 @@ const fallbackDoctors = [
 
 export async function GET() {
   try {
+    const { errorResponse } = await requireStaffActor();
+    if (errorResponse) return errorResponse;
+
     const conn = await connectToDatabase();
     if (!conn || !conn.connection || conn.connection.readyState !== 1) {
       return NextResponse.json({ success: true, doctors: fallbackDoctors });
     }
 
-    const doctors = await User.find({ role: UserRole.DOCTOR }).select("-password").catch(() => fallbackDoctors);
+    const doctors = await User.find({ role: UserRole.DOCTOR })
+      .select("_id name email phone role avatar status")
+      .lean()
+      .catch(() => fallbackDoctors);
     const finalDoctors = doctors && doctors.length > 0 ? doctors : fallbackDoctors;
 
     return NextResponse.json({

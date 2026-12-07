@@ -5,6 +5,7 @@ import { SpermDonorRegistration } from "@/models/SpermDonorRegistration";
 import { auth } from "@/server/auth";
 import { headers } from "next/headers";
 import mongoose from "mongoose";
+import { requireStaffActor } from "@/lib/rbac/guard";
 
 // Lightweight in-memory cache (30 seconds) per serverless lambda instance
 let cachedBadges: { data: any; expiresAt: number } | null = null;
@@ -12,14 +13,8 @@ const CACHE_TTL_MS = 30 * 1000;
 
 export async function GET() {
   try {
-    const reqHeaders = await headers();
-    const session = await auth.api.getSession({ headers: reqHeaders });
-    const userRole = (session?.user as any)?.role;
-    const allowedRoles = ["ADMIN", "SUPER_ADMIN", "STAFF", "DOCTOR", "RECEPTIONIST"];
-
-    if (!session || !allowedRoles.includes(userRole)) {
-      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
-    }
+    const { errorResponse } = await requireStaffActor();
+    if (errorResponse) return errorResponse;
 
     if (cachedBadges && Date.now() < cachedBadges.expiresAt) {
       return NextResponse.json(cachedBadges.data);

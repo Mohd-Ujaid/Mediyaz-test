@@ -8,7 +8,7 @@ import mongoose from "mongoose";
 /**
  * Returns current date formatted as YYYY-MM-DD in IST (Asia/Kolkata).
  */
-export function getTodayISTDateString(): string {
+function getTodayISTDateString(): string {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Kolkata",
     year: "numeric",

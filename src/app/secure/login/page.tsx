@@ -111,7 +111,7 @@ export default function SuperAdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-slate-50 via-white to-amber-50/20 dark:bg-slate-950 font-sans select-none p-4 sm:p-8 relative overflow-hidden">
+    <main className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-slate-50 via-white to-amber-50/20 dark:bg-slate-950 font-sans select-none p-4 sm:p-8 relative overflow-hidden">
       <div className="w-full max-w-md space-y-6 relative z-10 my-auto">
         {/* Form Card */}
         <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 rounded-3xl shadow-xl shadow-slate-900/5 dark:shadow-none space-y-5">
@@ -131,9 +131,9 @@ export default function SuperAdminLoginPage() {
             </div>
 
             <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                 Super Admin Sign In
-              </h2>
+              </h1>
               <p className="text-xs text-slate-500 mt-1 font-medium">
                 Top-Level System Governance & Cryptographic Control
               </p>
@@ -152,7 +152,7 @@ export default function SuperAdminLoginPage() {
               </p>
               <Link
                 href="/secure/setup"
-                className="mt-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs transition-colors shadow-sm"
+                className="mt-1 min-h-[44px] h-[44px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs transition-colors shadow-sm"
               >
                 <span>Initialize Super Admin Account Now</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -183,7 +183,7 @@ export default function SuperAdminLoginPage() {
                   type="email"
                   autoComplete="email"
                   {...form.register("email")}
-                  className="pl-10 bg-slate-50/70 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-xl h-11 text-xs focus-visible:ring-2 focus-visible:ring-[#285b63] transition-all"
+                  className="pl-10 bg-slate-50/70 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-xl min-h-[44px] h-[44px] text-xs focus-visible:ring-2 focus-visible:ring-[#285b63] transition-all"
                   disabled={loading || success}
                 />
               </div>
@@ -202,7 +202,7 @@ export default function SuperAdminLoginPage() {
                 </label>
                 <Link
                   href="/forgot-password"
-                  className="text-[11px] font-semibold text-[#285b63] hover:text-teal-700 hover:underline transition-colors"
+                  className="text-[11px] font-semibold text-[#285b63] hover:text-teal-700 hover:underline transition-colors min-h-[44px] inline-flex items-center px-1"
                 >
                   Forgot Password?
                 </Link>
@@ -216,13 +216,13 @@ export default function SuperAdminLoginPage() {
                   placeholder="Enter Master Password"
                   autoComplete="current-password"
                   {...form.register("password")}
-                  className="pl-10 pr-10 bg-slate-50/70 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-xl h-11 text-xs focus-visible:ring-2 focus-visible:ring-[#285b63] transition-all"
+                  className="pl-10 pr-12 bg-slate-50/70 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-xl min-h-[44px] h-[44px] text-xs focus-visible:ring-2 focus-visible:ring-[#285b63] transition-all"
                   disabled={loading || success}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                  className="absolute inset-y-0 right-0 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                   tabIndex={-1}
                   title={showPassword ? "Hide password" : "Show password"}
                 >
@@ -238,7 +238,7 @@ export default function SuperAdminLoginPage() {
 
             {/* Remember Session Option */}
             <div className="flex items-center justify-between pt-1">
-              <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-600 dark:text-slate-400 select-none">
+              <label className="flex items-center gap-2.5 cursor-pointer text-xs text-slate-600 dark:text-slate-400 select-none min-h-[44px] py-1">
                 <input
                   type="checkbox"
                   {...form.register("rememberMe")}
@@ -251,7 +251,7 @@ export default function SuperAdminLoginPage() {
             {/* Submit Button */}
             <Button
               type="submit"
-              className={`w-full rounded-xl font-bold text-xs h-11 flex items-center justify-center gap-2 transition-all duration-200 shadow-md cursor-pointer mt-2 ${
+              className={`w-full rounded-xl font-bold text-xs min-h-[44px] h-[44px] flex items-center justify-center gap-2 transition-all duration-200 shadow-md cursor-pointer mt-2 ${
                 success
                   ? "bg-emerald-600 hover:bg-emerald-600 text-white"
                   : "bg-[#285b63] hover:bg-[#1d464d] text-white shadow-teal-900/20 active:scale-[0.99]"
@@ -282,13 +282,13 @@ export default function SuperAdminLoginPage() {
         <div className="text-center pt-2">
           <Link
             href="/login"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-colors py-1.5 px-3 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 transition-colors min-h-[44px] py-2 px-4 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Return to Staff & Operations Portal</span>
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

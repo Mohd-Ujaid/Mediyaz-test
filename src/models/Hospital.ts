@@ -225,6 +225,9 @@ const HospitalSchema = new Schema<IHospital>(
   { timestamps: true }
 );
 
+HospitalSchema.index({ status: 1, createdAt: -1 });
+HospitalSchema.index({ city: 1, state: 1 });
+
 HospitalSchema.pre("save", function () {
   // If hospital has branches, synchronize main branch (or first branch) to top-level legacy fields
   if (Array.isArray(this.branches) && this.branches.length > 0) {

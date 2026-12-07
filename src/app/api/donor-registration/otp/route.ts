@@ -4,6 +4,7 @@ import { EggDonorRegistration } from "@/models/EggDonorRegistration";
 import { SpermDonorRegistration } from "@/models/SpermDonorRegistration";
 import { VerificationOtp } from "@/models/VerificationOtp";
 import { sendTwilioWhatsApp } from "@/features/twilio/services/twilio.service";
+import { requireStaffActor } from "@/lib/rbac/guard";
 import { randomInt } from "crypto";
 
 // --- Rate Limit Configuration (Handled directly by Next.js) ---
@@ -12,6 +13,9 @@ const MAX_VERIFY_ATTEMPTS = 5;    // Max wrong guesses before OTP is invalidated
 
 export async function POST(req: Request) {
   try {
+    const { errorResponse } = await requireStaffActor();
+    if (errorResponse) return errorResponse;
+
     await connectToDatabase();
     const body = await req.json();
     const { action, phone, aadhaar, email, otp, registrationId } = body;
@@ -127,7 +131,7 @@ export async function POST(req: Request) {
       }
 
       if (process.env.NODE_ENV !== "production") {
-        console.log(`\n[DEV ADMIN WHATSAPP OTP DISPATCH SUCCESS] Phone: +91 ${cleanPhone} | OTP: ${otpCode} | Twilio: ${waResult.messageSid}\n`);
+        console.info(`[DEV ADMIN WHATSAPP OTP DISPATCH] Twilio SID: ${waResult.messageSid}`);
       }
 
       return NextResponse.json({

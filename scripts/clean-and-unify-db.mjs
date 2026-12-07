@@ -14,7 +14,10 @@ if (!process.env.MONGODB_URI && fs.existsSync(".env")) {
   }
 }
 
-const MONGODB_URI = process.env.MONGODB_URI || "mongodb+srv://mdujjaid0786_db_user:hGvZqnj32Bm3KOrc@cluster0.yvprhjr.mongodb.net/mediyaz";
+const MONGODB_URI = process.env.MONGODB_URI;
+if (!MONGODB_URI) {
+  throw new Error("MONGODB_URI environment variable is required. Set it in .env or environment.");
+}
 
 async function main() {
   console.log("Connecting to MongoDB Atlas...");

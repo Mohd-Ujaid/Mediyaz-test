@@ -665,7 +665,9 @@ SpermDonorRegistrationSchema.index({ "contactInfo.emailAddress": 1 });
 SpermDonorRegistrationSchema.index({ donorId: 1 }, { sparse: true });
 SpermDonorRegistrationSchema.index({ assignedHospital: 1 });
 SpermDonorRegistrationSchema.index({ status: 1, createdAt: -1 });
-SpermDonorRegistrationSchema.index({ sampleCollectionDate: 1 });
+SpermDonorRegistrationSchema.index({ pickupDate: 1 });
+SpermDonorRegistrationSchema.index({ createdAt: -1 });
+SpermDonorRegistrationSchema.index({ agentId: 1 }, { sparse: true });
 
 export const SpermDonorRegistration =
   mongoose.models?.SpermDonorRegistration ||

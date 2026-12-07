@@ -3,7 +3,6 @@
 import { useEffect, useState, useMemo } from "react";
 import { useSession } from "@/lib/auth";
 import { toast } from "sonner";
-import * as XLSX from "xlsx";
 import {
   Award,
   Building2,
@@ -135,11 +134,13 @@ export default function HospitalLeaderboardPage() {
   };
 
   // Export Leaderboard to Excel
-  const handleExportExcel = () => {
+  const handleExportExcel = async () => {
     if (!hospitals || hospitals.length === 0) {
       toast.error("No leaderboard data available to export");
       return;
     }
+
+    const XLSX = await import("xlsx");
 
     const exportRows = hospitals.map((h) => ({
       "Rank": h.rank,
