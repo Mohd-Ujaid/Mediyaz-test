@@ -4,8 +4,8 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { PreviousDonor } from "@/models/PreviousDonor";
 import { EggDonorRegistration } from "@/models/EggDonorRegistration";
 import { SpermDonorRegistration } from "@/models/SpermDonorRegistration";
-import { auth } from "@/server/auth";
-import { headers } from "next/headers";
+import { requirePermission } from "@/lib/rbac/guard";
+import { PERMISSIONS } from "@/lib/rbac/permissions";
 
 function generateRecordCode(donorType: "egg" | "sperm"): string {
   const prefix = donorType === "egg" ? "PREV-ED" : "PREV-SD";
@@ -21,6 +21,17 @@ export async function getPreviousDonorsAction(params?: {
   limit?: number;
 }) {
   try {
+    const authCheck = await requirePermission(PERMISSIONS.VIEW_REGISTRATIONS);
+    if (authCheck.errorResponse) {
+      return {
+        success: false,
+        error: "Unauthorized: Staff permission required.",
+        records: [],
+        pagination: { page: 1, limit: 20, total: 0, totalPages: 1 },
+        stats: { total: 0, egg: 0, sperm: 0, withAadhaar: 0 },
+      };
+    }
+
     await connectToDatabase();
 
     const donorType = params?.donorType || "all";
@@ -99,6 +110,11 @@ export async function getPreviousDonorsAction(params?: {
 
 export async function getPreviousDonorByIdAction(id: string) {
   try {
+    const authCheck = await requirePermission(PERMISSIONS.VIEW_REGISTRATIONS);
+    if (authCheck.errorResponse) {
+      return { success: false, error: "Unauthorized: Staff permission required." };
+    }
+
     await connectToDatabase();
     const record = await PreviousDonor.findById(id).lean();
     if (!record) {
@@ -112,6 +128,11 @@ export async function getPreviousDonorByIdAction(id: string) {
 
 export async function checkAadhaarInPreviousDataAction(aadhaar: string, currentRecordId?: string) {
   try {
+    const authCheck = await requirePermission(PERMISSIONS.VIEW_REGISTRATIONS);
+    if (authCheck.errorResponse) {
+      return { exists: false, error: "Unauthorized: Staff permission required." };
+    }
+
     await connectToDatabase();
     const clean = (aadhaar || "").toString().replace(/\D/g, "").trim();
     if (!clean || clean.length !== 12) {
@@ -173,10 +194,14 @@ export async function checkAadhaarInPreviousDataAction(aadhaar: string, currentR
 
 export async function savePreviousDonorAction(payload: any) {
   try {
+    const authCheck = await requirePermission(PERMISSIONS.EDIT_REGISTRATIONS);
+    if (authCheck.errorResponse) {
+      return { success: false, error: "Unauthorized: Staff permission required." };
+    }
+
     await connectToDatabase();
 
-    const session = await auth.api.getSession({ headers: await headers() }).catch(() => null);
-    const employeeId = session?.user?.id || session?.user?.name || "admin";
+    const employeeId = authCheck.actor.id;
 
     const { _id, ...data } = payload;
     const donorType: "egg" | "sperm" = data.donorType === "sperm" ? "sperm" : "egg";
@@ -202,7 +227,7 @@ export async function savePreviousDonorAction(payload: any) {
           donorType,
           updatedAt: new Date(),
         },
-        { new: true, runValidators: false }
+        { new: true, runValidators: true }
       ).lean();
 
       if (!record) {

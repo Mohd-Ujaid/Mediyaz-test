@@ -4,9 +4,17 @@ import { Media } from "@/models/Media";
 import { uploadToImageKit, deleteFromImageKit } from "@/features/file-upload/services/imagekit.service";
 import { auth } from "@/server/auth";
 import { headers } from "next/headers";
+import { requireSuperAdminForDelete } from "@/lib/rbac/guard";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 const ALLOWED_MIME_TYPES = ["image/png", "image/jpeg", "image/jpg", "image/webp", "application/pdf"];
+const MIME_TO_EXT: Record<string, string> = {
+  "application/pdf": "pdf",
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+};
+const SAFE_FOLDER_REGEX = /^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*$/;
 
 function detectMimeFromBuffer(buffer: Buffer): string | null {
   if (buffer.length < 4) return null;
@@ -52,9 +60,12 @@ export async function POST(req: Request) {
 
     if (contentType.includes("application/json")) {
       const body = await req.json();
-      fileMetadata.name = body.fileName;
-      fileMetadata.type = body.mimeType;
-      fileMetadata.folder = body.folder || "documents";
+      if (typeof body?.fileData !== "string" || !body.fileData.trim()) {
+        return NextResponse.json({ success: false, error: "Invalid or missing fileData." }, { status: 400 });
+      }
+      fileMetadata.name = typeof body.fileName === "string" ? body.fileName : "document";
+      fileMetadata.type = typeof body.mimeType === "string" ? body.mimeType : "";
+      fileMetadata.folder = typeof body.folder === "string" && body.folder.trim() ? body.folder.trim() : "documents";
       fileMetadata.buffer = Buffer.from(body.fileData, "base64");
       fileMetadata.size = fileMetadata.buffer.length;
     } else {
@@ -68,7 +79,8 @@ export async function POST(req: Request) {
       fileMetadata.name = file.name;
       fileMetadata.type = file.type;
       fileMetadata.size = file.size;
-      fileMetadata.folder = formData.get("folder") as string || "documents";
+      const rawFolder = formData.get("folder");
+      fileMetadata.folder = typeof rawFolder === "string" && rawFolder.trim() ? rawFolder.trim() : "documents";
       const bytes = await file.arrayBuffer();
       fileMetadata.buffer = Buffer.from(bytes);
     }
@@ -82,21 +94,30 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, error: "File size exceeds 10MB limit." }, { status: 400 });
     }
 
-    // Validate detected MIME vs declared MIME using magic numbers
+    // Strict magic-byte MIME detection — never trust caller-supplied MIME type
     const detectedMime = detectMimeFromBuffer(fileMetadata.buffer);
-    if (detectedMime) {
-      fileMetadata.type = detectedMime;
+    if (!detectedMime || !ALLOWED_MIME_TYPES.includes(detectedMime)) {
+      return NextResponse.json(
+        { success: false, error: "Forbidden file type. Only valid PDF, JPG, PNG, and WEBP files are allowed." },
+        { status: 400 }
+      );
     }
+    fileMetadata.type = detectedMime;
 
-    // Security Validation: Mime Type Check
-    if (!ALLOWED_MIME_TYPES.includes(fileMetadata.type)) {
-      return NextResponse.json({ success: false, error: "Forbidden file type. Only PDF, JPG, PNG, and WEBP files are allowed." }, { status: 400 });
+    // Validate folder strictly to prevent path traversal
+    const rawFolderTrimmed = fileMetadata.folder.replace(/^\/+|\/+$/g, "");
+    if (rawFolderTrimmed.includes("..") || !SAFE_FOLDER_REGEX.test(rawFolderTrimmed)) {
+      return NextResponse.json({ success: false, error: "Invalid upload folder path." }, { status: 400 });
     }
+    const sanitizedFolder = rawFolderTrimmed;
 
-    // Sanitize the filename and folder to prevent path traversal/directory traversal attacks
-    const sanitizedName = (fileMetadata.name || "document").replace(/[^a-zA-Z0-9.-]/g, "_");
-    const sanitizedFolder = (fileMetadata.folder || "documents").replace(/[^a-zA-Z0-9_\-\/]/g, "").replace(/\.\./g, "");
-    const uniqueFilename = `${Date.now()}-${sanitizedName}`;
+    // Derive extension strictly from detected MIME type
+    const baseName = (fileMetadata.name || "document")
+      .replace(/\.[^.]+$/, "")
+      .replace(/[^a-zA-Z0-9_-]/g, "_")
+      .slice(0, 80) || "document";
+    const safeExt = MIME_TO_EXT[detectedMime] || "bin";
+    const uniqueFilename = `${Date.now()}-${baseName}.${safeExt}`;
 
     // Upload directly to ImageKit Cloud
     let uploadResponse;
@@ -135,12 +156,8 @@ export async function POST(req: Request) {
 // DELETE: Remove file from ImageKit and MongoDB
 export async function DELETE(req: Request) {
   try {
-    const reqHeaders = await headers();
-    const session = await auth.api.getSession({ headers: reqHeaders });
-    
-    if (!session) {
-      return NextResponse.json({ success: false, error: "Unauthorized: Please log in." }, { status: 401 });
-    }
+    const { errorResponse } = await requireSuperAdminForDelete();
+    if (errorResponse) return errorResponse;
 
     await connectToDatabase();
     const { searchParams } = new URL(req.url);
@@ -153,15 +170,6 @@ export async function DELETE(req: Request) {
     const media = await Media.findOne({ fileId });
     if (!media) {
       return NextResponse.json({ success: false, error: "Media record not found." }, { status: 404 });
-    }
-
-    // Enforce Authorization: Only file owner or admin/staff can delete the file
-    const role = (session.user as any).role;
-    const isAdminOrStaff = ["ADMIN", "SUPER_ADMIN", "STAFF"].includes(role);
-    const isOwner = media.uploadedBy && media.uploadedBy.toString() === session.user.id;
-
-    if (!isAdminOrStaff && !isOwner) {
-      return NextResponse.json({ success: false, error: "Forbidden: You are not authorized to delete this file." }, { status: 403 });
     }
 
     // 1. Delete file from ImageKit

@@ -5,6 +5,7 @@ import { User, UserRole } from "@/models/User";
 import { auth } from "@/server/auth";
 import { headers } from "next/headers";
 import { sendAppointmentConfirmationUserEmail, sendAppointmentNotificationAdminEmail } from "@/features/email/services/email.service";
+import { escapeRegex } from "@/lib/sanitize";
 
 // GET appointments (Restricted to Admin, Staff, Doctor)
 export async function GET(req: Request) {
@@ -97,7 +98,10 @@ export async function POST(req: Request) {
     }
 
     // Find doctor User or use lead doctor
-    let doctor = await User.findOne({ name: { $regex: body.doctor || "", $options: "i" }, role: UserRole.DOCTOR });
+    const safeDoctorQuery = body.doctor ? escapeRegex(String(body.doctor)) : "";
+    let doctor = safeDoctorQuery
+      ? await User.findOne({ name: { $regex: safeDoctorQuery, $options: "i" }, role: UserRole.DOCTOR })
+      : null;
     if (!doctor) {
       doctor = await User.findOne({ role: UserRole.DOCTOR });
     }

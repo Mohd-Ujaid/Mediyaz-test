@@ -4,6 +4,7 @@ import { Blog } from "@/models/Blog";
 import { User, UserRole } from "@/models/User";
 import { auth } from "@/server/auth";
 import { headers } from "next/headers";
+import { sanitizeRichHtml } from "@/lib/sanitize";
 
 export async function GET(req: Request) {
   try {
@@ -50,34 +51,40 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, error: "Unauthorized. Please log in." }, { status: 401 });
     }
 
-    const userRole = (session.user as any).role || "ADMIN";
-    const permissions = (session.user as any).permissions || [];
-    
+    const userRole = (session.user as any).role || "";
+    const permissions: string[] = Array.isArray((session.user as any).permissions)
+      ? (session.user as any).permissions
+      : [];
+
     const isAllowed =
-      ["ADMIN", "SUPER_ADMIN", "MANAGER"].includes(userRole) ||
-      permissions.includes("MANAGE_BLOG") ||
-      permissions.includes("*") ||
-      permissions.includes("VIEW_DASHBOARD");
+      ["ADMIN", "SUPER_ADMIN"].includes(userRole) ||
+      permissions.includes("MANAGE_CMS") ||
+      permissions.includes("MANAGE_BLOG");
     
     if (!isAllowed) {
-      return NextResponse.json({ success: false, error: "Forbidden. Admin or Authorized Staff access required." }, { status: 403 });
+      return NextResponse.json({ success: false, error: "Forbidden. CMS/Admin authorization required." }, { status: 403 });
     }
 
     await connectToDatabase();
     const body = await req.json();
 
-    const slug = body.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)+/g, "");
+    if (!body?.title || typeof body.title !== "string" || !body.title.trim()) {
+      return NextResponse.json({ success: false, error: "Article title is required." }, { status: 400 });
+    }
 
-    const plainContent = (body.content || "").replace(/<[^>]+>/g, " ").replace(/[\r\n]+/g, " ").trim();
+    const slug = body.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)+/g, "");
+    const safeHtmlContent = sanitizeRichHtml(typeof body.content === "string" ? body.content : "");
+
+    const plainContent = safeHtmlContent.replace(/<[^>]+>/g, " ").replace(/[\r\n]+/g, " ").trim();
     const excerpt = body.excerpt || (plainContent.length > 170 ? plainContent.slice(0, 170) + "..." : plainContent) || "Clinical details and regulatory guidance under the ART Act 2021.";
     const wordCount = plainContent ? plainContent.split(/\s+/).length : 0;
     const readTime = `${Math.max(1, Math.ceil(wordCount / 200))} min read`;
     const coverImg = body.image || "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80";
 
     const article = await Blog.create({
-      title: body.title,
+      title: body.title.trim(),
       slug: slug || `article-${Date.now()}`,
-      content: body.content || "Clinical details...",
+      content: safeHtmlContent || "Clinical details...",
       category: body.category || "Egg Donation Guide",
       image: coverImg,
       coverImage: coverImg,

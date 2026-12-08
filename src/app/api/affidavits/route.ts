@@ -4,10 +4,25 @@ import { AffidavitTemplate } from "@/models/AffidavitTemplate";
 import { uploadToImageKit } from "@/features/file-upload/services/imagekit.service";
 import { auth } from "@/server/auth";
 import { headers } from "next/headers";
-import { execSync } from "child_process";
+import { execFile } from "child_process";
+import { promisify } from "util";
 import fs from "fs";
+import os from "os";
 import path from "path";
 import crypto from "crypto";
+
+const execFileAsync = promisify(execFile);
+const MAX_DOCX_SIZE = 15 * 1024 * 1024; // 15 MB
+
+function isValidDocxZip(buffer: Buffer): boolean {
+  return (
+    buffer.length >= 4 &&
+    buffer[0] === 0x50 &&
+    buffer[1] === 0x4b &&
+    buffer[2] === 0x03 &&
+    buffer[3] === 0x04
+  );
+}
 
 // GET — List affidavit templates
 export async function GET(req: Request) {
@@ -51,10 +66,31 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, error: "DOCX file is required." }, { status: 400 });
     }
 
+    if (file.size > MAX_DOCX_SIZE) {
+      return NextResponse.json(
+        { success: false, error: "DOCX file exceeds maximum allowed size (15 MB)." },
+        { status: 400 }
+      );
+    }
+
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    const templatesDir = path.join(process.cwd(), "public", "uploads", "templates");
+    if (buffer.length > MAX_DOCX_SIZE) {
+      return NextResponse.json(
+        { success: false, error: "DOCX file exceeds maximum allowed size (15 MB)." },
+        { status: 400 }
+      );
+    }
+
+    if (!isValidDocxZip(buffer)) {
+      return NextResponse.json(
+        { success: false, error: "Invalid file format. Only valid .docx files are allowed." },
+        { status: 400 }
+      );
+    }
+
+    const templatesDir = path.join(os.tmpdir(), "mediyaz-affidavits");
     if (!fs.existsSync(templatesDir)) {
       fs.mkdirSync(templatesDir, { recursive: true });
     }
@@ -63,43 +99,70 @@ export async function POST(req: Request) {
     const safeFileId = crypto.randomUUID();
     const docxName = `${safeFileId}.docx`;
     const docxPath = path.join(templatesDir, docxName);
-    fs.writeFileSync(docxPath, buffer);
-
     const pdfName = `${safeFileId}.pdf`;
     const pdfPath = path.join(templatesDir, pdfName);
 
-    // Call PowerShell Word COM PDF converter
-    const scriptPath = path.join(process.cwd(), "src", "scripts", "convert-docx.ps1");
-    const cmd = `powershell -ExecutionPolicy Bypass -File "${scriptPath}" -docxPath "${docxPath}" -pdfPath "${pdfPath}"`;
-    
-    try {
-      execSync(cmd);
-    } catch (convErr: any) {
-      console.error("PowerShell DOCX conversion failed:", convErr.message);
-      if (fs.existsSync(docxPath)) fs.unlinkSync(docxPath);
-      return NextResponse.json(
-        { success: false, error: `Document uploaded, but PDF conversion failed: ${convErr.message}` },
-        { status: 500 }
-      );
-    }
+    let docxUpload: any;
+    let pdfUpload: any;
 
-    // Upload both to ImageKit
-    let docxUpload, pdfUpload;
     try {
-      const docxBuffer = fs.readFileSync(docxPath);
-      const pdfBuffer = fs.readFileSync(pdfPath);
-      
-      docxUpload = await uploadToImageKit(docxBuffer, "templates", file.name);
-      
-      const pdfFileName = file.name.substring(0, file.name.lastIndexOf('.')) + '.pdf';
-      pdfUpload = await uploadToImageKit(pdfBuffer, "templates", pdfFileName);
-    } catch (uploadErr: any) {
-      console.error("ImageKit template upload failed:", uploadErr);
-      return NextResponse.json({ success: false, error: `ImageKit upload failed: ${uploadErr.message}` }, { status: 500 });
+      await fs.promises.writeFile(docxPath, buffer);
+
+      // Call PowerShell Word COM PDF converter asynchronously without shell interpolation
+      const scriptPath = path.join(process.cwd(), "src", "scripts", "convert-docx.ps1");
+      try {
+        await execFileAsync(
+          "powershell",
+          [
+            "-NoProfile",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            scriptPath,
+            "-docxPath",
+            docxPath,
+            "-pdfPath",
+            pdfPath,
+          ],
+          { timeout: 60000 }
+        );
+      } catch (convErr: any) {
+        console.error("PowerShell DOCX conversion failed:", convErr.message);
+        return NextResponse.json(
+          { success: false, error: `Document uploaded, but PDF conversion failed: ${convErr.message}` },
+          { status: 500 }
+        );
+      }
+
+      // Upload both to ImageKit
+      try {
+        const [docxBuffer, pdfBuffer] = await Promise.all([
+          fs.promises.readFile(docxPath),
+          fs.promises.readFile(pdfPath),
+        ]);
+
+        const safeOriginalName = (file.name || "template.docx").replace(/[^a-zA-Z0-9._-]/g, "_");
+        const baseName = safeOriginalName.replace(/\.[^.]+$/, "") || "template";
+        const docxUploadName = safeOriginalName.toLowerCase().endsWith(".docx")
+          ? safeOriginalName
+          : `${baseName}.docx`;
+        const pdfFileName = `${baseName}.pdf`;
+
+        docxUpload = await uploadToImageKit(docxBuffer, "templates", docxUploadName);
+        pdfUpload = await uploadToImageKit(pdfBuffer, "templates", pdfFileName);
+      } catch (uploadErr: any) {
+        console.error("ImageKit template upload failed:", uploadErr);
+        return NextResponse.json(
+          { success: false, error: `ImageKit upload failed: ${uploadErr.message}` },
+          { status: 500 }
+        );
+      }
     } finally {
-      // Clean up the temporary local files
-      if (fs.existsSync(docxPath)) fs.unlinkSync(docxPath);
-      if (fs.existsSync(pdfPath)) fs.unlinkSync(pdfPath);
+      // Always clean up temporary local files
+      await Promise.all([
+        fs.promises.unlink(docxPath).catch(() => {}),
+        fs.promises.unlink(pdfPath).catch(() => {}),
+      ]);
     }
 
     // Set other templates of this donorType to inactive since this is the new active template

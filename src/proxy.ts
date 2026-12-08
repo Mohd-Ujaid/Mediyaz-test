@@ -12,13 +12,27 @@ export async function proxy(request: NextRequest) {
 
   // Print pages should bypass auth/layout processing for embedded iframe printing
   const isPrintPage =
-    path.endsWith("/print") ||
-    path.includes("/print/") ||
-    /^\/(admin\/)?(manage-registrations|manage-sperm-registrations|completed-files|ledger|laser|invoices)\/.*print\/?$/.test(
-      path
-    );
+    !path.startsWith("/api/") &&
+    (path.endsWith("/print") ||
+      path.includes("/print/") ||
+      /^\/(admin\/)?(manage-registrations|manage-sperm-registrations|completed-files|ledger|laser|invoices)\/.*print\/?$/.test(
+        path
+      ));
 
   if (isPrintPage) {
+    return NextResponse.next({
+      request: {
+        headers: requestHeaders,
+      },
+    });
+  }
+
+  const isPublicApi =
+    path.startsWith("/api/auth") ||
+    path === "/api/invitations/validate" ||
+    path === "/api/invitations/accept";
+
+  if (isPublicApi) {
     return NextResponse.next({
       request: {
         headers: requestHeaders,
@@ -67,15 +81,6 @@ export async function proxy(request: NextRequest) {
     path.startsWith("/accept-invite") ||
     path.startsWith("/forgot-password") ||
     path.startsWith("/reset-password");
-  const isPublicApi = path.startsWith("/api/auth");
-
-  if (isPublicApi) {
-    return NextResponse.next({
-      request: {
-        headers: requestHeaders,
-      },
-    });
-  }
 
   // 1. Unauthenticated Access Protection
   if (!session) {
@@ -98,9 +103,29 @@ export async function proxy(request: NextRequest) {
     });
   }
 
-  // 2. Extract Session User & Role
+  // 2. Extract Session User, Status & Role
   const user = session?.user as any;
   const role = user?.role;
+  const status = user?.status;
+
+  // Reject suspended / inactive / pending accounts immediately
+  if (status && status !== "ACTIVE") {
+    if (path.startsWith("/api/")) {
+      return NextResponse.json(
+        { success: false, error: "Forbidden: Your account is not active." },
+        { status: 403 }
+      );
+    }
+    if (!isAuthPage) {
+      return NextResponse.redirect(new URL("/login?error=account_inactive", request.url));
+    }
+    return NextResponse.next({
+      request: {
+        headers: requestHeaders,
+      },
+    });
+  }
+
   const isSuperAdminRole = role === "SUPER_ADMIN";
   const isAllowedStaff = [
     "SUPER_ADMIN",
@@ -174,6 +199,7 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    "/api/:path*",
     "/((?!api/auth|_next/static|_next/image|favicon.ico|icon.png|images|sound|fonts|.*\\.).*)",
   ],
 };

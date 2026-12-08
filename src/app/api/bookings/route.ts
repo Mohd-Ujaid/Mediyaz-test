@@ -46,7 +46,6 @@ export async function GET(req: Request) {
         status: consultation.status,
         createdAt: consultation.createdAt,
         updatedAt: consultation.updatedAt,
-        adminNotes: consultation.adminNotes,
         personalDetails: {
           fullName: consultation.personalDetails?.fullName ? consultation.personalDetails.fullName.replace(/(?<=.).(?=.)/g, "*") : "Patient",
         },

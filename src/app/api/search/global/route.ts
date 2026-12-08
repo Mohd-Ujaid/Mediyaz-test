@@ -3,20 +3,19 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { EggDonorRegistration } from "@/models/EggDonorRegistration";
 import { SpermDonorRegistration } from "@/models/SpermDonorRegistration";
 import { Hospital } from "@/models/Hospital";
-import { auth } from "@/server/auth";
-import { headers } from "next/headers";
+import { requireStaffActor } from "@/lib/rbac/guard";
 
 export async function GET(req: Request) {
   try {
-    const reqHeaders = await headers();
-    let session = await auth.api.getSession({ headers: reqHeaders }).catch(() => null);
-    if (!session) {
-      session = await auth.api.getSession({ headers: req.headers }).catch(() => null);
-    }
+    const { actor, errorResponse } = await requireStaffActor();
+    if (errorResponse) return errorResponse;
 
-    if (!session) {
-      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
-    }
+    const canViewSensitiveFinance =
+      ["SUPER_ADMIN", "ADMIN", "MANAGER"].includes(actor.role) ||
+      actor.permissions.includes("VIEW_LEDGER") ||
+      actor.permissions.includes("MANAGE_LEDGER") ||
+      actor.permissions.includes("VIEW_FINANCE") ||
+      actor.permissions.includes("VIEW_INVOICES");
 
     const { searchParams } = new URL(req.url);
     const query = (searchParams.get("q") || "").trim();
@@ -104,15 +103,16 @@ export async function GET(req: Request) {
     }
 
     // 2. Search Donors (Egg & Sperm)
-    const donorQuery = {
-      $or: [
-        { registrationId: searchRegex },
-        { donorId: searchRegex },
-        { "personalInfo.fullName": searchRegex },
-        { "contactInfo.mobileNumber": searchRegex },
-        { "personalInfo.aadhaarNumber": searchRegex },
-      ],
-    };
+    const donorOrClauses: any[] = [
+      { registrationId: searchRegex },
+      { donorId: searchRegex },
+      { "personalInfo.fullName": searchRegex },
+      { "contactInfo.mobileNumber": searchRegex },
+    ];
+    if (canViewSensitiveFinance) {
+      donorOrClauses.push({ "personalInfo.aadhaarNumber": searchRegex });
+    }
+    const donorQuery = { $or: donorOrClauses };
 
     const [eggDonors, spermDonors] = await Promise.all([
       EggDonorRegistration.find(donorQuery)
@@ -154,58 +154,60 @@ export async function GET(req: Request) {
       });
     });
 
-    // 3. Search Invoices
-    const invoiceQuery = {
-      $and: [
-        {
-          $or: [
-            { isInvoiceGenerated: true },
-            { "clinicDeal.isInvoiceGenerated": true },
-            { invoiceNumber: { $exists: true, $nin: ["", null] } },
-            { "clinicDeal.invoiceNumber": { $exists: true, $nin: ["", null] } },
-          ],
-        },
-        {
-          $or: [
-            { invoiceNumber: searchRegex },
-            { "clinicDeal.invoiceNumber": searchRegex },
-            { registrationId: searchRegex },
-            { "personalInfo.fullName": searchRegex },
-          ],
-        },
-      ],
-    };
-
-    const [invoicedEggs, invoicedSperms] = await Promise.all([
-      EggDonorRegistration.find(invoiceQuery)
-        .populate("assignedHospital", "name shortName")
-        .select("registrationId invoiceNumber clinicDeal personalInfo assignedHospital")
-        .limit(5)
-        .lean(),
-      SpermDonorRegistration.find(invoiceQuery)
-        .populate("assignedHospital", "name shortName")
-        .select("registrationId invoiceNumber clinicDeal personalInfo assignedHospital")
-        .limit(5)
-        .lean(),
-    ]);
-
+    // 3. Search Invoices (restricted to Admin / Manager / Finance roles)
     const invoiceResults: any[] = [];
-    [...invoicedEggs, ...invoicedSperms].forEach((inv: any) => {
-      const invNum = inv.clinicDeal?.invoiceNumber || inv.invoiceNumber || "N/A";
-      const hosp = typeof inv.assignedHospital === "object" ? inv.assignedHospital : null;
-      const amount = inv.clinicDeal?.hospitalDealPrice || inv.clinicDeal?.totalAmount || 0;
-      const status = inv.clinicDeal?.paymentStatus || "PENDING";
+    if (canViewSensitiveFinance) {
+      const invoiceQuery = {
+        $and: [
+          {
+            $or: [
+              { isInvoiceGenerated: true },
+              { "clinicDeal.isInvoiceGenerated": true },
+              { invoiceNumber: { $exists: true, $nin: ["", null] } },
+              { "clinicDeal.invoiceNumber": { $exists: true, $nin: ["", null] } },
+            ],
+          },
+          {
+            $or: [
+              { invoiceNumber: searchRegex },
+              { "clinicDeal.invoiceNumber": searchRegex },
+              { registrationId: searchRegex },
+              { "personalInfo.fullName": searchRegex },
+            ],
+          },
+        ],
+      };
 
-      invoiceResults.push({
-        id: inv.registrationId,
-        type: "invoice",
-        title: `Invoice #${invNum.replace(/^#/, "")}`,
-        subtitle: `${inv.personalInfo?.fullName || "Donor"} (${inv.registrationId}) • ${hosp?.name || "Clinic"} • ₹${amount.toLocaleString("en-IN")}`,
-        status,
-        badge: "INVOICE",
-        link: `/invoices?search=${encodeURIComponent(invNum.replace(/^#/, ""))}`,
+      const [invoicedEggs, invoicedSperms] = await Promise.all([
+        EggDonorRegistration.find(invoiceQuery)
+          .populate("assignedHospital", "name shortName")
+          .select("registrationId invoiceNumber clinicDeal personalInfo assignedHospital")
+          .limit(5)
+          .lean(),
+        SpermDonorRegistration.find(invoiceQuery)
+          .populate("assignedHospital", "name shortName")
+          .select("registrationId invoiceNumber clinicDeal personalInfo assignedHospital")
+          .limit(5)
+          .lean(),
+      ]);
+
+      [...invoicedEggs, ...invoicedSperms].forEach((inv: any) => {
+        const invNum = inv.clinicDeal?.invoiceNumber || inv.invoiceNumber || "N/A";
+        const hosp = typeof inv.assignedHospital === "object" ? inv.assignedHospital : null;
+        const amount = inv.clinicDeal?.hospitalDealPrice || inv.clinicDeal?.totalAmount || 0;
+        const status = inv.clinicDeal?.paymentStatus || "PENDING";
+
+        invoiceResults.push({
+          id: inv.registrationId,
+          type: "invoice",
+          title: `Invoice #${invNum.replace(/^#/, "")}`,
+          subtitle: `${inv.personalInfo?.fullName || "Donor"} (${inv.registrationId}) • ${hosp?.name || "Clinic"} • ₹${amount.toLocaleString("en-IN")}`,
+          status,
+          badge: "INVOICE",
+          link: `/invoices?search=${encodeURIComponent(invNum.replace(/^#/, ""))}`,
+        });
       });
-    });
+    }
 
     return NextResponse.json({
       success: true,

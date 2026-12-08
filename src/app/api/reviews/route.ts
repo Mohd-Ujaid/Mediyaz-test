@@ -3,6 +3,7 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { Review } from "@/models/Review";
 import { auth } from "@/server/auth";
 import { headers } from "next/headers";
+import { requireSuperAdminForDelete } from "@/lib/rbac/guard";
 
 // GET reviews. Guest gets approved only. Admin gets all.
 export async function GET(req: Request) {
@@ -114,15 +115,11 @@ export async function PATCH(req: Request) {
   }
 }
 
-// DELETE: Remove review (Admin Only)
+// DELETE: Remove review (Super Admin Only)
 export async function DELETE(req: Request) {
   try {
-    const reqHeaders = await headers();
-    const session = await auth.api.getSession({ headers: reqHeaders });
-    
-    if (!session || ((session.user as any).role !== "ADMIN" && (session.user as any).role !== "SUPER_ADMIN")) {
-      return NextResponse.json({ success: false, error: "Unauthorized." }, { status: 401 });
-    }
+    const { errorResponse } = await requireSuperAdminForDelete();
+    if (errorResponse) return errorResponse;
 
     await connectToDatabase();
     const { searchParams } = new URL(req.url);

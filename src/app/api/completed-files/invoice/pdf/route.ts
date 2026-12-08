@@ -3,8 +3,7 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { EggDonorRegistration } from "@/models/EggDonorRegistration";
 import { SpermDonorRegistration } from "@/models/SpermDonorRegistration";
 import { Hospital } from "@/models/Hospital";
-import { auth } from "@/server/auth";
-import { headers } from "next/headers";
+import { requireStaffActor } from "@/lib/rbac/guard";
 import { renderToBuffer } from "@react-pdf/renderer";
 import React from "react";
 import CompletedFileInvoicePdfDocument, {
@@ -17,14 +16,20 @@ export const maxDuration = 30;
 
 export async function GET(req: Request) {
   try {
-    const reqHeaders = await headers();
-    let session = await auth.api.getSession({ headers: reqHeaders }).catch(() => null);
-    if (!session) {
-      session = await auth.api.getSession({ headers: req.headers }).catch(() => null);
-    }
+    const { actor, errorResponse } = await requireStaffActor();
+    if (errorResponse) return errorResponse;
 
-    if (!session) {
-      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+    const canAccessFinance =
+      ["SUPER_ADMIN", "ADMIN", "MANAGER"].includes(actor.role) ||
+      actor.permissions.includes("VIEW_LEDGER") ||
+      actor.permissions.includes("MANAGE_LEDGER") ||
+      actor.permissions.includes("VIEW_FINANCE");
+
+    if (!canAccessFinance) {
+      return NextResponse.json(
+        { success: false, error: "Forbidden: Finance or ledger access required." },
+        { status: 403 }
+      );
     }
 
     await connectToDatabase();
@@ -137,7 +142,10 @@ export async function GET(req: Request) {
       }) as React.ReactElement<any>
     );
 
-    const filename = `Invoice_${invoiceData.invoiceNumber}_${(invoiceData.donorName || "Donor").replace(/[^a-zA-Z0-9]/g, "_")}.pdf`;
+    const safeInvoiceNumber = String(invoiceData.invoiceNumber || "INV")
+      .replace(/[^a-zA-Z0-9_-]/g, "_")
+      .slice(0, 64);
+    const filename = `Invoice_${safeInvoiceNumber}_${(invoiceData.donorName || "Donor").replace(/[^a-zA-Z0-9]/g, "_")}.pdf`;
 
     return new Response(pdfBuffer as any, {
       status: 200,

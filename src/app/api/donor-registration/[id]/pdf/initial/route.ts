@@ -89,11 +89,16 @@ export async function GET(
       "Clean Complete PDF generated",
     );
 
+    const safeId = id.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 64) || "document";
+
     return new Response(pdfBuffer as any, {
       status: 200,
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": `inline; filename="initial_registration_${id}.pdf"`,
+        "Content-Disposition": `inline; filename="initial_registration_${safeId}.pdf"`,
+        "Cache-Control": "private, no-store, no-cache, must-revalidate",
+        "Pragma": "no-cache",
+        "X-Content-Type-Options": "nosniff",
       },
     });
   } catch (error: any) {

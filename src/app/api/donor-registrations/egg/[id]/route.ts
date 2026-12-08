@@ -10,7 +10,118 @@ import {
   hasUploadedViralMarkersReport,
   hasUploadedBloodReport,
 } from "@/features/donor-registration/utils/egg-donor-status";
+import { requireSuperAdminForDelete } from "@/lib/rbac/guard";
+import { escapeRegex } from "@/lib/sanitize";
 import mongoose from "mongoose";
+
+const EGG_MUTABLE_TOP_KEYS = new Set<string>([
+  "personalInfo",
+  "contactInfo",
+  "medicalInfo",
+  "donorInfo",
+  "labReports",
+  "documents",
+  "emergencyContact",
+  "consent",
+  "referral",
+  "affidavit",
+  "recruitmentDate",
+  "supplyDate",
+  "pickupDate",
+  "adminNotes",
+  "currentStep",
+  "donorId",
+  "assignedBranch",
+  "assignmentReason",
+  "certificateIssued",
+  "certificateIssuedAt",
+  "certificateIssuedBy",
+  "documentVerification",
+  "screeningResults",
+  "cycleDetails",
+  "clinicalNotes",
+  "medicalClearance",
+  "counselingNotes",
+  "form13Status",
+  "form13Url",
+  "form13Date",
+  "artBankCode",
+  "icmrId",
+  "aadhaarVerified",
+  "agentCode",
+  "form13",
+  "form14",
+  "managementDocs",
+  "assignedDoctor",
+  "assignedDoctorId",
+  "assignedBranchId",
+  "pickupLocation",
+  "opuLocation",
+]);
+
+const EGG_PRIVILEGED_KEYS = new Set<string>([
+  "status",
+  "assignedHospital",
+  "hospitalDealType",
+  "clinicDeal",
+  "donorDeal",
+  "agentPayout",
+  "agentId",
+  "isDonorPaid",
+  "paidAt",
+  "paidBy",
+  "paymentReference",
+]);
+
+const EGG_NESTED_PREFIXES = new Set<string>([
+  "personalInfo",
+  "contactInfo",
+  "medicalInfo",
+  "donorInfo",
+  "labReports",
+  "documents",
+  "emergencyContact",
+  "consent",
+  "referral",
+  "documentVerification",
+  "screeningResults",
+  "cycleDetails",
+  "form13",
+  "form14",
+  "managementDocs",
+]);
+
+const EGG_PRIVILEGED_NESTED_PREFIXES = new Set<string>([
+  "clinicDeal",
+  "donorDeal",
+  "agentPayout",
+]);
+
+function pickAllowedEggUpdate(raw: Record<string, any>, canEditPrivileged: boolean): Record<string, any> {
+  const out: Record<string, any> = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+
+  for (const [key, value] of Object.entries(raw)) {
+    if (!key || key.startsWith("$") || key.includes("__proto__") || key.includes("constructor") || key.includes("prototype")) {
+      continue;
+    }
+    if (EGG_MUTABLE_TOP_KEYS.has(key)) {
+      out[key] = value;
+      continue;
+    }
+    if (canEditPrivileged && EGG_PRIVILEGED_KEYS.has(key)) {
+      out[key] = value;
+      continue;
+    }
+    if (key.includes(".")) {
+      const root = key.split(".")[0];
+      if (EGG_NESTED_PREFIXES.has(root) || (canEditPrivileged && EGG_PRIVILEGED_NESTED_PREFIXES.has(root))) {
+        out[key] = value;
+      }
+    }
+  }
+  return out;
+}
 
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -45,7 +156,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     let registration = await EggDonorRegistration.findOne({
       $or: [
         { registrationId: cleanId },
-        { registrationId: new RegExp(`^${cleanId}$`, "i") },
+        { registrationId: new RegExp(`^${escapeRegex(cleanId)}$`, "i") },
         ...(isObjectId ? [{ _id: cleanId }] : []),
       ],
     }).populate("assignedHospital");
@@ -79,23 +190,29 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
     const role = (session.user as any)?.role;
     const permissions = (session.user as any)?.permissions || [];
     const isAllowed =
-      ["ADMIN", "SUPER_ADMIN", "STAFF", "DOCTOR", "RECEPTIONIST"].includes(role) ||
-      permissions.includes("VIEW_REGISTRATIONS") ||
-      permissions.includes("VIEW_REG_CHECKS");
+      ["ADMIN", "SUPER_ADMIN", "MANAGER", "STAFF", "DOCTOR", "RECEPTIONIST"].includes(role) ||
+      permissions.includes("EDIT_REGISTRATIONS") ||
+      permissions.includes("APPROVE_REGISTRATIONS");
 
     if (!isAllowed) {
       return NextResponse.json({ success: false, error: "Forbidden" }, { status: 403 });
     }
 
+    const canEditPrivileged =
+      ["ADMIN", "SUPER_ADMIN", "MANAGER"].includes(role) ||
+      permissions.includes("APPROVE_REGISTRATIONS") ||
+      permissions.includes("MANAGE_LEDGER");
+
     await connectToDatabase();
     const _forceRegister = Hospital.modelName;
-    const body = await req.json();
+    const rawBody = await req.json();
+    const body = pickAllowedEggUpdate(rawBody, canEditPrivileged);
 
     // Look up existing registration first to validate constraints
     let existing = await EggDonorRegistration.findOne({
       $or: [
         { registrationId: cleanId },
-        { registrationId: new RegExp(`^${cleanId}$`, "i") },
+        { registrationId: new RegExp(`^${escapeRegex(cleanId)}$`, "i") },
         ...(isObjectId ? [{ _id: cleanId }] : []),
       ],
     });
@@ -321,36 +438,21 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
 
 export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
+    const authCheck = await requireSuperAdminForDelete();
+    if (authCheck.errorResponse) {
+      return authCheck.errorResponse;
+    }
+
     const { id } = await params;
     const cleanId = decodeURIComponent(id || "").trim();
     const isObjectId = mongoose.Types.ObjectId.isValid(cleanId) && /^[0-9a-fA-F]{24}$/.test(cleanId);
 
-    const reqHeaders = await headers();
-    let session = await auth.api.getSession({ headers: reqHeaders }).catch(() => null);
-    if (!session) {
-      session = await auth.api.getSession({ headers: req.headers }).catch(() => null);
-    }
-
-    if (!session) {
-      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
-    }
-
-    const role = (session.user as any)?.role;
-    const permissions = (session.user as any)?.permissions || [];
-    const isAllowed =
-      ["ADMIN", "SUPER_ADMIN", "STAFF"].includes(role) ||
-      permissions.includes("VIEW_REGISTRATIONS");
-
-    if (!isAllowed) {
-      return NextResponse.json({ success: false, error: "Forbidden" }, { status: 403 });
-    }
-
     await connectToDatabase();
 
-    const reg = await EggDonorRegistration.findOneAndDelete({
+    await EggDonorRegistration.findOneAndDelete({
       $or: [
         { registrationId: cleanId },
-        { registrationId: new RegExp(`^${cleanId}$`, "i") },
+        { registrationId: new RegExp(`^${escapeRegex(cleanId)}$`, "i") },
         ...(isObjectId ? [{ _id: cleanId }] : []),
       ],
     });

@@ -77,10 +77,10 @@ export async function GET() {
           count: { $sum: 1 },
         },
       },
-      { $sort: { _id: 1 } },
+      { $sort: { _id: -1 } },
       { $limit: 15 },
     ]);
-    const dailyRequests = dailyStats.map((item) => ({
+    const dailyRequests = dailyStats.reverse().map((item) => ({
       date: item._id,
       count: item.count,
     }));

@@ -8,6 +8,7 @@ import { Hospital } from "@/models/Hospital";
 import { Employee } from "@/models/Employee";
 import { getAuthenticatedActor } from "@/lib/rbac/guard";
 import { isSuperAdmin } from "@/lib/rbac/roles";
+import { revokeUserSessions } from "@/lib/sanitize";
 
 export async function PATCH(
   req: Request,
@@ -72,21 +73,47 @@ export async function PATCH(
       });
     }
 
-    // If APPROVE -> Execute actual deletion on underlying resource
-    deletionReq.status = "APPROVED";
-    await deletionReq.save();
+    // If APPROVE -> Execute actual deletion on underlying resource BEFORE marking APPROVED
+    const resId = deletionReq.resourceId;
+    const type = (deletionReq.resourceType || "").toUpperCase();
 
     try {
-      const resId = deletionReq.resourceId;
-      const type = (deletionReq.resourceType || "").toUpperCase();
-
       switch (type) {
-        case "USER":
+        case "USER": {
+          const targetUser = await User.findById(resId);
+          if (targetUser && targetUser.role === "SUPER_ADMIN") {
+            return NextResponse.json(
+              {
+                success: false,
+                error: "Forbidden: Super Administrator accounts cannot be deleted via deletion requests.",
+              },
+              { status: 403 }
+            );
+          }
           await User.findByIdAndDelete(resId);
+          await Employee.findOneAndDelete({ user: resId });
+          await revokeUserSessions(resId, true);
           break;
-        case "EMPLOYEE":
+        }
+        case "EMPLOYEE": {
+          const emp = await Employee.findById(resId);
+          if (emp?.user) {
+            const linkedUser = await User.findById(emp.user);
+            if (linkedUser?.role === "SUPER_ADMIN") {
+              return NextResponse.json(
+                {
+                  success: false,
+                  error: "Forbidden: Cannot delete an employee profile linked to a Super Administrator.",
+                },
+                { status: 403 }
+              );
+            }
+            await User.findByIdAndUpdate(emp.user, { $set: { status: "INACTIVE" } });
+            await revokeUserSessions(emp.user.toString());
+          }
           await Employee.findByIdAndDelete(resId);
           break;
+        }
         case "EGG_REGISTRATION":
         case "EGG_DONOR_REGISTRATION":
           await EggDonorRegistration.findByIdAndDelete(resId);
@@ -126,9 +153,16 @@ export async function PATCH(
           console.warn("Generic resource type deletion approved:", deletionReq.resourceType, resId);
           break;
       }
-    } catch (delErr) {
+    } catch (delErr: any) {
       console.error("Resource deletion execution error:", delErr);
+      return NextResponse.json(
+        { success: false, error: `Failed to delete target resource: ${delErr?.message || "Unknown error"}` },
+        { status: 500 }
+      );
     }
+
+    deletionReq.status = "APPROVED";
+    await deletionReq.save();
 
     return NextResponse.json({
       success: true,

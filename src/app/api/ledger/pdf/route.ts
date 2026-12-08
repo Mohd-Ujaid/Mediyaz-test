@@ -3,8 +3,7 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { EggDonorRegistration } from "@/models/EggDonorRegistration";
 import { SpermDonorRegistration } from "@/models/SpermDonorRegistration";
 import { Hospital } from "@/models/Hospital";
-import { auth } from "@/server/auth";
-import { headers } from "next/headers";
+import { requireStaffActor } from "@/lib/rbac/guard";
 import mongoose from "mongoose";
 import { renderToBuffer } from "@react-pdf/renderer";
 import React from "react";
@@ -57,14 +56,20 @@ export const maxDuration = 30;
 
 export async function GET(req: Request) {
   try {
-    const reqHeaders = await headers();
-    let session = await auth.api.getSession({ headers: reqHeaders }).catch(() => null);
-    if (!session) {
-      session = await auth.api.getSession({ headers: req.headers }).catch(() => null);
-    }
+    const { actor, errorResponse } = await requireStaffActor();
+    if (errorResponse) return errorResponse;
 
-    if (!session) {
-      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+    const canAccessLedger =
+      ["SUPER_ADMIN", "ADMIN", "MANAGER"].includes(actor.role) ||
+      actor.permissions.includes("VIEW_LEDGER") ||
+      actor.permissions.includes("MANAGE_LEDGER") ||
+      actor.permissions.includes("VIEW_FINANCE");
+
+    if (!canAccessLedger) {
+      return NextResponse.json(
+        { success: false, error: "Forbidden: Finance or ledger access required." },
+        { status: 403 }
+      );
     }
 
     await connectToDatabase();
@@ -83,25 +88,27 @@ export async function GET(req: Request) {
     const search = (searchParams.get("search") || "").trim();
     const preview = searchParams.get("preview") === "true";
 
-    const baseQuery: any = {
-      $or: [
-        { status: { $in: ["FILE_COMPLETED", "COMPLETED", "APPROVED"] } },
-        { pickupDate: { $exists: true, $nin: ["", null] } },
-        { isInvoiceGenerated: true },
-        { "clinicDeal.isInvoiceGenerated": true },
-        { invoiceNumber: { $exists: true, $nin: ["", null] } },
-        { "clinicDeal.invoiceNumber": { $exists: true, $nin: ["", null] } },
-      ],
-    };
+    const andClauses: any[] = [
+      {
+        $or: [
+          { status: { $in: ["FILE_COMPLETED", "COMPLETED", "APPROVED"] } },
+          { pickupDate: { $exists: true, $nin: ["", null] } },
+          { isInvoiceGenerated: true },
+          { "clinicDeal.isInvoiceGenerated": true },
+          { invoiceNumber: { $exists: true, $nin: ["", null] } },
+          { "clinicDeal.invoiceNumber": { $exists: true, $nin: ["", null] } },
+        ],
+      },
+    ];
 
     let filterClinicName = "";
     if (hospitalId && hospitalId !== "ALL") {
       if (mongoose.Types.ObjectId.isValid(hospitalId)) {
-        baseQuery.assignedHospital = new mongoose.Types.ObjectId(hospitalId);
+        andClauses.push({ assignedHospital: new mongoose.Types.ObjectId(hospitalId) });
         const hospDoc = await Hospital.findById(hospitalId).select("name").lean();
         if (hospDoc) filterClinicName = (hospDoc as any).name;
       } else {
-        baseQuery.assignedHospital = hospitalId;
+        andClauses.push({ assignedHospital: hospitalId });
       }
     }
 
@@ -124,12 +131,12 @@ export async function GET(req: Request) {
       }
     }
 
-    const queryEgg = { ...baseQuery };
-    const querySperm = { ...baseQuery };
     if (orClauses.length > 0) {
-      queryEgg.$or = orClauses;
-      querySperm.$or = orClauses;
+      andClauses.push({ $or: orClauses });
     }
+
+    const queryEgg: any = { $and: andClauses };
+    const querySperm: any = { $and: andClauses };
 
     let rawRecords: any[] = [];
     if (donorType === "egg" || donorType === "all") {
@@ -153,7 +160,7 @@ export async function GET(req: Request) {
       dateStyle: "medium",
       timeStyle: "short",
     });
-    const generatedBy = session.user?.name || "Authorized Accounts Officer";
+    const generatedBy = actor.name || "Authorized Accounts Officer";
 
     // Build Clinic Ledger PDF (Only include donors where invoice has actually been generated)
     if (type === "clinic") {

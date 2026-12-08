@@ -4,6 +4,7 @@ import { Hospital } from "@/models/Hospital";
 import { auth } from "@/server/auth";
 import { headers } from "next/headers";
 import { createAuditLog } from "@/features/audit-logs/services/audit-log.service";
+import { requireSuperAdminForDelete } from "@/lib/rbac/guard";
 
 // PUT — Update a hospital/clinic (Admin Only)
 export async function PUT(
@@ -182,17 +183,14 @@ export async function PUT(
   }
 }
 
-// DELETE — Soft Delete a hospital/clinic (Admin Only)
+// DELETE — Soft Delete a hospital/clinic (Super Admin Only)
 export async function DELETE(
   req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const reqHeaders = await headers();
-    const session = await auth.api.getSession({ headers: reqHeaders });
-    if (!session || !["ADMIN", "SUPER_ADMIN"].includes((session.user as any).role)) {
-      return NextResponse.json({ success: false, error: "Unauthorized. Admin access required." }, { status: 401 });
-    }
+    const { actor, errorResponse } = await requireSuperAdminForDelete();
+    if (errorResponse) return errorResponse;
 
     await connectToDatabase();
     const { id } = await params;
@@ -214,7 +212,7 @@ export async function DELETE(
       "Hospital Soft Deleted",
       "Hospital",
       hospital._id.toString(),
-      session.user.name || session.user.email,
+      actor.name || actor.email,
       oldValues,
       hospital.toObject()
     );

@@ -1,22 +1,34 @@
 import { NextResponse } from "next/server";
+import { headers } from "next/headers";
 import { connectToDatabase } from "@/lib/mongodb";
 import { Invitation } from "@/models/Invitation";
 import { getRoleDisplayName } from "@/lib/rbac/roles";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limiter";
 
 export async function GET(req: Request) {
   try {
+    const reqHeaders = await headers();
+    const ip = getClientIp(reqHeaders);
+    const rateCheck = await checkRateLimit(`invite-validate:${ip}`, 20, 10 * 60 * 1000);
+    if (!rateCheck.success) {
+      return NextResponse.json(
+        { success: false, error: "Too many requests. Please try again later." },
+        { status: 429 }
+      );
+    }
+
     const { searchParams } = new URL(req.url);
     const token = searchParams.get("token");
 
-    if (!token) {
+    if (typeof token !== "string" || !token.trim() || !/^[a-f0-9]{32,128}$/i.test(token.trim())) {
       return NextResponse.json(
-        { success: false, error: "Invitation token is required." },
+        { success: false, error: "Valid invitation token is required." },
         { status: 400 }
       );
     }
 
     await connectToDatabase();
-    const invitation = await Invitation.findOne({ token }).populate("invitedBy", "name email");
+    const invitation = await Invitation.findOne({ token: token.trim() }).populate("invitedBy", "name email");
 
     if (!invitation) {
       return NextResponse.json(

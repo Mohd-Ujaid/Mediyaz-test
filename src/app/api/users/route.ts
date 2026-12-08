@@ -5,7 +5,27 @@ import { Employee } from "@/models/Employee";
 import { auth } from "@/server/auth";
 import { headers } from "next/headers";
 import mongoose from "mongoose";
-import { ROLE_PERMISSIONS } from "@/lib/rbac/permissions";
+import { PERMISSIONS, ROLE_PERMISSIONS } from "@/lib/rbac/permissions";
+import { revokeUserSessions } from "@/lib/sanitize";
+
+const VALID_PERMISSIONS = new Set<string>(Object.values(PERMISSIONS));
+const SUPER_ADMIN_ONLY_PERMISSIONS = new Set<string>([
+  PERMISSIONS.DELETE_RECORDS,
+  PERMISSIONS.REVIEW_DELETION_REQUESTS,
+]);
+
+function filterValidPermissions(raw: unknown, actorRole: string): string[] {
+  const list = Array.isArray(raw)
+    ? raw
+    : typeof raw === "string"
+    ? raw.split(",").map((p) => p.trim())
+    : [];
+  return list.filter((p): p is string => {
+    if (typeof p !== "string" || p === "*" || !VALID_PERMISSIONS.has(p)) return false;
+    if (actorRole !== UserRole.SUPER_ADMIN && SUPER_ADMIN_ONLY_PERMISSIONS.has(p)) return false;
+    return true;
+  });
+}
 
 export async function GET(req: Request) {
   try {
@@ -44,11 +64,18 @@ export async function GET(req: Request) {
       ];
     }
 
-    if (role) {
+    if (userRole !== "SUPER_ADMIN") {
+      // Non-super-admins can NEVER enumerate or view SUPER_ADMIN accounts
+      if (role === "SUPER_ADMIN") {
+        return NextResponse.json({
+          success: true,
+          users: [],
+          pagination: { total: 0, pages: 0, current: page, limit },
+        });
+      }
+      query.role = role ? role : { $ne: "SUPER_ADMIN" };
+    } else if (role) {
       query.role = role;
-    } else if (userRole !== "SUPER_ADMIN") {
-      // Non-super-admins cannot view or access the Super Admin record
-      query.role = { $ne: "SUPER_ADMIN" };
     }
     if (status) query.status = status;
     if (department) query.department = department;
@@ -129,12 +156,13 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, error: "Failed to create user authentication login." }, { status: 500 });
     }
 
+    const validatedPerms = filterValidPermissions(permissions, userRole);
     const perms =
       assignedRole === "SUPER_ADMIN"
-        ? ["*"]
+        ? Object.values(PERMISSIONS)
         : assignedRole === "ADMIN"
-        ? (permissions && permissions.length > 0 ? permissions : ROLE_PERMISSIONS[UserRole.ADMIN])
-        : (permissions || ["READ_PORTAL"]);
+        ? (validatedPerms.length > 0 ? validatedPerms : ROLE_PERMISSIONS[UserRole.ADMIN])
+        : (validatedPerms.length > 0 ? validatedPerms : (ROLE_PERMISSIONS[assignedRole as UserRole] || [PERMISSIONS.VIEW_DASHBOARD]));
 
     const user = await User.findByIdAndUpdate(
       authResult.user.id,
@@ -231,15 +259,7 @@ export async function PATCH(req: Request) {
     for (const key of allowedKeys) {
       if (updateFields[key] !== undefined) {
         if (key === "permissions") {
-          // Normalize permissions array
-          if (Array.isArray(updateFields.permissions)) {
-            sanitizedUpdate.permissions = updateFields.permissions;
-          } else if (typeof updateFields.permissions === "string") {
-            sanitizedUpdate.permissions = updateFields.permissions
-              .split(",")
-              .map((p: string) => p.trim())
-              .filter(Boolean);
-          }
+          sanitizedUpdate.permissions = filterValidPermissions(updateFields.permissions, userRole);
         } else {
           sanitizedUpdate[key] = updateFields[key];
         }
@@ -262,10 +282,13 @@ export async function PATCH(req: Request) {
       );
     }
 
-    // Synchronize updates to linked Employee status
+    // Synchronize updates to linked Employee status & revoke sessions on deactivation
     if (sanitizedUpdate.status) {
       const statusUpdate = sanitizedUpdate.status === "ACTIVE" ? "ACTIVE" : "INACTIVE";
       await Employee.findOneAndUpdate({ user: userId }, { status: statusUpdate });
+      if (statusUpdate !== "ACTIVE") {
+        await revokeUserSessions(userId);
+      }
     }
 
     return NextResponse.json({ success: true, user });

@@ -5,18 +5,25 @@ import { ClinicPayment } from "@/models/ClinicPayment";
 import { Hospital } from "@/models/Hospital";
 import { auth } from "@/server/auth";
 import { headers } from "next/headers";
+import { requireStaffActor } from "@/lib/rbac/guard";
 import mongoose from "mongoose";
 
 export async function GET(req: Request) {
   try {
-    const reqHeaders = await headers();
-    let session = await auth.api.getSession({ headers: reqHeaders }).catch(() => null);
-    if (!session) {
-      session = await auth.api.getSession({ headers: req.headers }).catch(() => null);
-    }
+    const { actor, errorResponse } = await requireStaffActor();
+    if (errorResponse) return errorResponse;
 
-    if (!session) {
-      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+    const canAccessTds =
+      ["ADMIN", "SUPER_ADMIN", "MANAGER", "STAFF"].includes(actor.role) ||
+      actor.permissions.includes("VIEW_LEDGER") ||
+      actor.permissions.includes("MANAGE_LEDGER") ||
+      actor.permissions.includes("VIEW_FINANCE");
+
+    if (!canAccessTds) {
+      return NextResponse.json(
+        { success: false, error: "Forbidden: Insufficient permissions to view TDS certificates." },
+        { status: 403 }
+      );
     }
 
     await connectToDatabase();
@@ -81,12 +88,26 @@ export async function POST(req: Request) {
       notes = "",
     } = body;
 
-    if (!hospitalId || !financialYear || !quarter || tdsAmountAsPerCert === undefined) {
+    const VALID_QUARTERS = ["Q1", "Q2", "Q3", "Q4"] as const;
+    type ValidQuarter = (typeof VALID_QUARTERS)[number];
+
+    if (
+      typeof hospitalId !== "string" ||
+      !mongoose.Types.ObjectId.isValid(hospitalId) ||
+      typeof financialYear !== "string" ||
+      !financialYear.trim() ||
+      typeof quarter !== "string" ||
+      !VALID_QUARTERS.includes(quarter.trim() as ValidQuarter) ||
+      tdsAmountAsPerCert === undefined
+    ) {
       return NextResponse.json(
-        { success: false, error: "hospitalId, financialYear, quarter and tdsAmountAsPerCert are required" },
+        { success: false, error: "Valid hospitalId, financialYear, quarter (Q1-Q4) and tdsAmountAsPerCert are required" },
         { status: 400 }
       );
     }
+
+    const cleanFY = financialYear.trim();
+    const cleanQuarter = quarter.trim() as ValidQuarter;
 
     await connectToDatabase();
     const hosp = await Hospital.findById(hospitalId);
@@ -99,8 +120,8 @@ export async function POST(req: Request) {
       {
         $match: {
           hospital: hosp._id,
-          financialYear,
-          quarter,
+          financialYear: cleanFY,
+          quarter: cleanQuarter,
           isVoided: false,
         },
       },
@@ -128,8 +149,8 @@ export async function POST(req: Request) {
     const certData = {
       hospital: hosp._id,
       hospitalName: hosp.name,
-      financialYear,
-      quarter,
+      financialYear: cleanFY,
+      quarter: cleanQuarter,
       certificateNo: certificateNo || "",
       tdsAmountAsPerCert: certAmt,
       tdsDeductedInSystem,
@@ -142,7 +163,7 @@ export async function POST(req: Request) {
     };
 
     const updatedCert = await TdsCertificate.findOneAndUpdate(
-      { hospital: hosp._id, financialYear, quarter },
+      { hospital: hosp._id, financialYear: cleanFY, quarter: cleanQuarter },
       { $set: certData },
       { upsert: true, new: true }
     );

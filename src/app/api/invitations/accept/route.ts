@@ -5,15 +5,41 @@ import { Invitation } from "@/models/Invitation";
 import { User } from "@/models/User";
 import { auth } from "@/server/auth";
 import { ROLE_PERMISSIONS } from "@/lib/rbac/permissions";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limiter";
 
 export async function POST(req: Request) {
   try {
+    const reqHeaders = await headers();
+    const ip = getClientIp(reqHeaders);
+    const rateCheck = await checkRateLimit(`invite-accept:${ip}`, 10, 15 * 60 * 1000);
+    if (!rateCheck.success) {
+      return NextResponse.json(
+        { success: false, error: "Too many attempts. Please try again later." },
+        { status: 429 }
+      );
+    }
+
     const body = await req.json();
     const { token, name, password, phone } = body;
 
-    if (!token || !name || !password) {
+    if (
+      typeof token !== "string" ||
+      typeof name !== "string" ||
+      typeof password !== "string" ||
+      !token.trim() ||
+      !name.trim() ||
+      !password
+    ) {
       return NextResponse.json(
         { success: false, error: "Token, full name, and password are required." },
+        { status: 400 }
+      );
+    }
+
+    const cleanToken = token.trim();
+    if (!/^[a-f0-9]{32,128}$/i.test(cleanToken)) {
+      return NextResponse.json(
+        { success: false, error: "Invalid invitation token format." },
         { status: 400 }
       );
     }
@@ -26,7 +52,7 @@ export async function POST(req: Request) {
     }
 
     await connectToDatabase();
-    const invitation = await Invitation.findOne({ token });
+    const invitation = await Invitation.findOne({ token: cleanToken });
 
     if (!invitation || invitation.status !== "PENDING" || new Date() > invitation.expiresAt) {
       return NextResponse.json(
@@ -36,7 +62,6 @@ export async function POST(req: Request) {
     }
 
     // Register user through Better-Auth
-    const reqHeaders = await headers();
     let authUser: any = null;
 
     try {

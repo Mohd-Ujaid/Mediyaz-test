@@ -3,23 +3,23 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { Hospital } from "@/models/Hospital";
 import { EggDonorRegistration } from "@/models/EggDonorRegistration";
 import { SpermDonorRegistration } from "@/models/SpermDonorRegistration";
-import { auth } from "@/server/auth";
-import { headers } from "next/headers";
+import { requireStaffActor } from "@/lib/rbac/guard";
 import mongoose from "mongoose";
 
 // GET /api/hospitals/[id]/cases - Fetch all donor cases assigned to this clinic
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const { id: hospitalId } = await params;
-    const reqHeaders = await headers();
-    let session = await auth.api.getSession({ headers: reqHeaders }).catch(() => null);
-    if (!session) {
-      session = await auth.api.getSession({ headers: req.headers }).catch(() => null);
+    const { actor, errorResponse } = await requireStaffActor();
+    if (errorResponse) return errorResponse;
+
+    if (!["SUPER_ADMIN", "ADMIN", "MANAGER", "STAFF"].includes(actor.role)) {
+      return NextResponse.json(
+        { success: false, error: "Forbidden: Insufficient permissions to view clinic cases." },
+        { status: 403 }
+      );
     }
 
-    if (!session) {
-      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
-    }
+    const { id: hospitalId } = await params;
 
     await connectToDatabase();
 
@@ -126,26 +126,36 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
 // PATCH /api/hospitals/[id]/cases - Assign / Reassign a case to a specific treating doctor
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
+    const { actor, errorResponse } = await requireStaffActor();
+    if (errorResponse) return errorResponse;
+
+    if (!["SUPER_ADMIN", "ADMIN", "MANAGER", "STAFF"].includes(actor.role)) {
+      return NextResponse.json(
+        { success: false, error: "Forbidden: Insufficient permissions to manage clinic cases." },
+        { status: 403 }
+      );
+    }
+
     const { id: hospitalId } = await params;
-    const reqHeaders = await headers();
-    let session = await auth.api.getSession({ headers: reqHeaders }).catch(() => null);
-    if (!session) {
-      session = await auth.api.getSession({ headers: req.headers }).catch(() => null);
-    }
-
-    if (!session) {
-      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
-    }
-
-    const userName = (session.user as any)?.name || (session.user as any)?.email || "Admin";
+    const userName = actor.name || actor.email || "Admin";
 
     await connectToDatabase();
+
+    const isObjectId = mongoose.Types.ObjectId.isValid(hospitalId);
+    const hospitalQuery = isObjectId
+      ? { $or: [{ _id: new mongoose.Types.ObjectId(hospitalId) }, { code: hospitalId }, { hospitalCode: hospitalId }] }
+      : { $or: [{ code: hospitalId }, { hospitalCode: hospitalId }] };
+
+    const hospital = await Hospital.findOne(hospitalQuery).select("_id").lean();
+    if (!hospital) {
+      return NextResponse.json({ success: false, error: "Hospital not found" }, { status: 404 });
+    }
 
     const body = await req.json();
     const { registrationId, donorType, assignedDoctor, assignedDoctorId, assignedBranch, assignedBranchId } = body;
 
-    if (!registrationId) {
-      return NextResponse.json({ success: false, error: "registrationId is required" }, { status: 400 });
+    if (typeof registrationId !== "string" || !registrationId.trim()) {
+      return NextResponse.json({ success: false, error: "Valid registrationId is required" }, { status: 400 });
     }
 
     const updatePayload: any = {
@@ -158,10 +168,10 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     let updatedDoc: any = null;
     let typeFound = donorType;
 
-    // Try updating Egg first or according to donorType
+    // Try updating Egg first or according to donorType, strictly scoped to this hospital
     if (donorType === "egg" || !donorType) {
       updatedDoc = await EggDonorRegistration.findOneAndUpdate(
-        { registrationId },
+        { registrationId, assignedHospital: hospital._id },
         { $set: updatePayload },
         { new: true }
       );
@@ -170,7 +180,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 
     if (!updatedDoc && (donorType === "sperm" || !donorType)) {
       updatedDoc = await SpermDonorRegistration.findOneAndUpdate(
-        { registrationId },
+        { registrationId, assignedHospital: hospital._id },
         { $set: updatePayload },
         { new: true }
       );
@@ -178,7 +188,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     }
 
     if (!updatedDoc) {
-      return NextResponse.json({ success: false, error: "Case not found" }, { status: 404 });
+      return NextResponse.json({ success: false, error: "Case not found for this hospital" }, { status: 404 });
     }
 
     // Audit log

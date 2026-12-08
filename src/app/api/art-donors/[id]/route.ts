@@ -3,6 +3,82 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { ArtDonor } from "@/models/ArtDonor";
 import { auth } from "@/server/auth";
 import { headers } from "next/headers";
+import { requireStaffActor, requireSuperAdminForDelete } from "@/lib/rbac/guard";
+
+const ALLOWED_DONOR_FIELDS = new Set([
+  "gameteType",
+  "availability",
+  "availabilityLabel",
+  "age",
+  "bloodType",
+  "rhFactor",
+  "heightCm",
+  "heightFormatted",
+  "weightKg",
+  "bmi",
+  "eyeColor",
+  "hairColor",
+  "hairTexture",
+  "skinTone",
+  "bodyBuild",
+  "ethnicity",
+  "ancestryRegion",
+  "husbandName",
+  "husbandOccupation",
+  "state",
+  "city",
+  "religion",
+  "motherTongue",
+  "languages",
+  "educationLevel",
+  "degree",
+  "profession",
+  "provenFertility",
+  "livingChildren",
+  "abortion",
+  "talents",
+  "hobbies",
+  "donorStatement",
+  "avatarColor",
+  "viralMarkers",
+  "geneticScreenings",
+  "familyPedigree",
+  "statutoryCompliance",
+]);
+
+function stripDangerousKeys(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return value.map(stripDangerousKeys);
+  }
+  if (value && typeof value === "object") {
+    const clean: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      if (
+        k.startsWith("$") ||
+        k === "__proto__" ||
+        k === "constructor" ||
+        k === "prototype" ||
+        k === "_id" ||
+        k === "donorCode"
+      ) {
+        continue;
+      }
+      clean[k] = stripDangerousKeys(v);
+    }
+    return clean;
+  }
+  return value;
+}
+
+function sanitizeDonorUpdate(raw: unknown): Record<string, any> {
+  const sanitized: Record<string, any> = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return sanitized;
+  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (!ALLOWED_DONOR_FIELDS.has(key)) continue;
+    sanitized[key] = stripDangerousKeys(value);
+  }
+  return sanitized;
+}
 
 function formatHeight(heightCm: number): string {
   const totalInches = Math.round(heightCm / 2.54);
@@ -22,6 +98,9 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { errorResponse } = await requireStaffActor();
+    if (errorResponse) return errorResponse;
+
     await connectToDatabase();
     const { id } = await params;
 
@@ -63,7 +142,8 @@ export async function PUT(
 
     await connectToDatabase();
     const { id } = await params;
-    const body = await req.json();
+    const rawBody = await req.json();
+    const sanitizedUpdate = sanitizeDonorUpdate(rawBody);
 
     const donor = await ArtDonor.findById(id);
     if (!donor) {
@@ -74,44 +154,44 @@ export async function PUT(
     }
 
     // Recompute height formatted and BMI if height/weight changed
-    if (body.heightCm || body.weightKg) {
-      const heightCm = Number(body.heightCm || donor.heightCm);
-      const weightKg = Number(body.weightKg || donor.weightKg);
-      body.heightCm = heightCm;
-      body.weightKg = weightKg;
-      body.bmi = calculateBmi(heightCm, weightKg);
-      if (!body.heightFormatted) {
-        body.heightFormatted = formatHeight(heightCm);
+    if (sanitizedUpdate.heightCm || sanitizedUpdate.weightKg) {
+      const heightCm = Number(sanitizedUpdate.heightCm || donor.heightCm);
+      const weightKg = Number(sanitizedUpdate.weightKg || donor.weightKg);
+      sanitizedUpdate.heightCm = heightCm;
+      sanitizedUpdate.weightKg = weightKg;
+      sanitizedUpdate.bmi = calculateBmi(heightCm, weightKg);
+      if (!sanitizedUpdate.heightFormatted) {
+        sanitizedUpdate.heightFormatted = formatHeight(heightCm);
       }
     }
 
     // Sync viral markers with infectious serology if updated
-    if (body.viralMarkers) {
-      body.viralMarkers = {
+    if (sanitizedUpdate.viralMarkers && typeof sanitizedUpdate.viralMarkers === "object") {
+      sanitizedUpdate.viralMarkers = {
         ...donor.viralMarkers,
-        ...body.viralMarkers,
+        ...sanitizedUpdate.viralMarkers,
       };
-      if (body.geneticScreenings?.infectiousSerology) {
-        body.geneticScreenings.infectiousSerology.hiv = body.viralMarkers.hiv;
-        body.geneticScreenings.infectiousSerology.hbsAg = body.viralMarkers.hbsAg;
-        body.geneticScreenings.infectiousSerology.hcv = body.viralMarkers.hcv;
-        body.geneticScreenings.infectiousSerology.vdrl = body.viralMarkers.vdrl;
+      if (sanitizedUpdate.geneticScreenings?.infectiousSerology) {
+        sanitizedUpdate.geneticScreenings.infectiousSerology.hiv = sanitizedUpdate.viralMarkers.hiv;
+        sanitizedUpdate.geneticScreenings.infectiousSerology.hbsAg = sanitizedUpdate.viralMarkers.hbsAg;
+        sanitizedUpdate.geneticScreenings.infectiousSerology.hcv = sanitizedUpdate.viralMarkers.hcv;
+        sanitizedUpdate.geneticScreenings.infectiousSerology.vdrl = sanitizedUpdate.viralMarkers.vdrl;
       }
     }
 
     // Update availability label if availability changed
-    if (body.availability && !body.availabilityLabel) {
-      body.availabilityLabel =
-        body.availability === "available"
+    if (sanitizedUpdate.availability && !sanitizedUpdate.availabilityLabel) {
+      sanitizedUpdate.availabilityLabel =
+        sanitizedUpdate.availability === "available"
           ? "Available Immediately (Vitrified)"
-          : body.availability === "quarantine"
+          : sanitizedUpdate.availability === "quarantine"
           ? "Cryo-Quarantine Phase"
           : "Allocated";
     }
 
     const updatedDonor = await ArtDonor.findByIdAndUpdate(
       id,
-      { $set: body },
+      { $set: sanitizedUpdate },
       { new: true, runValidators: true }
     );
 
@@ -134,17 +214,8 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const reqHeaders = await headers();
-    const session = await auth.api.getSession({ headers: reqHeaders });
-    if (!session) {
-      return NextResponse.json({ success: false, error: "Unauthorized: Please log in." }, { status: 401 });
-    }
-
-    const role = (session.user as any)?.role;
-    const isAllowed = ["ADMIN", "SUPER_ADMIN"].includes(role);
-    if (!isAllowed) {
-      return NextResponse.json({ success: false, error: "Forbidden: Only Administrators can delete donor profiles." }, { status: 403 });
-    }
+    const { errorResponse } = await requireSuperAdminForDelete();
+    if (errorResponse) return errorResponse;
 
     await connectToDatabase();
     const { id } = await params;

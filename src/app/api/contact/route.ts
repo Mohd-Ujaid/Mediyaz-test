@@ -6,12 +6,26 @@ import { auth } from "@/server/auth";
 import { headers } from "next/headers";
 import { sendContactFormUserAutoReply, sendContactFormAdminNotification } from "@/features/email/services/email.service";
 import { ImapFlow } from "imapflow";
+import { escapeHtml } from "@/lib/sanitize";
+import { getClientIp } from "@/lib/rate-limiter";
+
+let isImapSyncRunning = false;
+let lastImapSyncAt = 0;
+const IMAP_SYNC_COOLDOWN_MS = 2 * 60 * 1000; // 2 minutes
 
 async function syncEmailReplies() {
   const user = process.env.EMAIL_USER;
   const pass = process.env.EMAIL_PASS;
-  
+
   if (!user || !pass) return;
+
+  const now = Date.now();
+  if (isImapSyncRunning || now - lastImapSyncAt < IMAP_SYNC_COOLDOWN_MS) {
+    return;
+  }
+
+  isImapSyncRunning = true;
+  lastImapSyncAt = now;
 
   const client = new ImapFlow({
     host: "imap.gmail.com",
@@ -105,9 +119,19 @@ async function syncEmailReplies() {
     } finally {
       lock.release();
     }
-    await client.logout();
   } catch (err) {
     console.error("IMAP Sync error:", err);
+  } finally {
+    try {
+      await client.logout();
+    } catch {
+      try {
+        client.close();
+      } catch {
+        // ignore close errors
+      }
+    }
+    isImapSyncRunning = false;
   }
 }
 
@@ -156,7 +180,7 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   try {
     const reqHeaders = await headers();
-    const clientIp = reqHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() || reqHeaders.get("x-real-ip") || "127.0.0.1";
+    const clientIp = getClientIp(reqHeaders);
     const { checkRateLimit } = await import("@/lib/rate-limiter");
     const rateCheck = await checkRateLimit(`contact_${clientIp}`, 5, 10 * 60 * 1000);
     if (!rateCheck.success) {
@@ -267,10 +291,10 @@ export async function PATCH(req: Request) {
                 <h2 style="color: #0f766e; margin: 0;">Mediyaz ART Bank</h2>
                 <p style="font-size: 11px; color: #64748b; margin: 4px 0 0 0;">Accredited Cryogenic ART Donor Registry</p>
               </div>
-              <p>Dear <strong>${contact.name}</strong>,</p>
+              <p>Dear <strong>${escapeHtml(contact.name)}</strong>,</p>
               <p>Thank you for reaching out to Mediyaz ART Bank. Our registry coordination team has reviewed your inquiry and replied:</p>
               <div style="border-left: 4px solid #0f766e; padding: 12px 16px; margin: 20px 0; color: #334155; font-style: italic; border-radius: 4px; background: #f8fafc;">
-                ${replyEmailText.replace(/\n/g, "<br/>")}
+                ${escapeHtml(replyEmailText).replace(/\n/g, "<br/>")}
               </div>
               <p>If you have any further questions or require additional assistance, feel free to reply to this email.</p>
               <br/>

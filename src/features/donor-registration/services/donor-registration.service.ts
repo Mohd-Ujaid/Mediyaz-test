@@ -5,6 +5,8 @@ import { PreviousDonor } from "@/models/PreviousDonor";
 import { Notification } from "@/models/Notification";
 import { Hospital } from "@/models/Hospital";
 import { Agent } from "@/models/Agent";
+import { escapeRegex } from "@/lib/sanitize";
+import { isStaffRole } from "@/lib/rbac/roles";
 import { computeEggDonorManagementStatus, mergeWithDotNotation } from "../utils/egg-donor-status";
 import {
   computeSpermDonorManagementStatus,
@@ -80,7 +82,7 @@ export async function createDraftRegistration(donorType: string, bodyData: any) 
   if (cleanAgentCode) {
     matchedAgent = await Agent.findOne({
       $or: [
-        { agentCode: new RegExp(`^${cleanAgentCode}$`, "i") },
+        { agentCode: new RegExp(`^${escapeRegex(cleanAgentCode)}$`, "i") },
         { mobileNumber: cleanAgentCode }
       ]
     });
@@ -276,6 +278,10 @@ export async function createAdminRegistration(body: {
 }
 
 export async function getRegistrationById(id: string, session: any) {
+  if (!session?.user) {
+    throw new Error("Unauthorized: Please log in.");
+  }
+
   await connectToDatabase();
   const found = await findRegistrationInModels(id);
 
@@ -285,24 +291,22 @@ export async function getRegistrationById(id: string, session: any) {
 
   const registration = found.registration;
   const role = session?.user?.role || "";
-  const isAdminOrStaff = session && ["ADMIN", "SUPER_ADMIN", "STAFF"].includes(role);
-  const isOwner = session && (
+  const isAdminOrStaff = isStaffRole(role);
+  const isOwner =
     (session.user?.email && registration.contactInfo?.emailAddress && session.user.email.toLowerCase() === registration.contactInfo.emailAddress.toLowerCase()) ||
-    ((session.user as any)?.phone && registration.contactInfo?.mobileNumber && (session.user as any).phone === registration.contactInfo.mobileNumber)
-  );
+    ((session.user as any)?.phone && registration.contactInfo?.mobileNumber && (session.user as any).phone === registration.contactInfo.mobileNumber);
 
-  if (!session || isAdminOrStaff || isOwner) {
+  if (isAdminOrStaff || isOwner) {
     return { authorized: true, registration: JSON.parse(JSON.stringify(registration)) };
   }
 
-  // Guest: return sanitized profile to prevent sensitive PII leakage
+  // Unauthorized user: return sanitized profile to prevent sensitive PII leakage
   const sanitized = {
     registrationId: registration.registrationId,
     donorType: registration.donorType,
     status: registration.status,
     createdAt: registration.createdAt,
     updatedAt: registration.updatedAt,
-    adminNotes: registration.adminNotes,
     personalInfo: {
       fullName: registration.personalInfo?.fullName ? registration.personalInfo.fullName.replace(/(?<=.).(?=.)/g, "*") : "Altruistic Donor",
       bloodGroup: registration.personalInfo?.bloodGroup || "TBD",
@@ -313,6 +317,10 @@ export async function getRegistrationById(id: string, session: any) {
 }
 
 export async function updateRegistrationStep(id: string, bodyData: any, session: any) {
+  if (!session?.user) {
+    throw new Error("Unauthorized: Please log in.");
+  }
+
   await connectToDatabase();
 
   const found = await findRegistrationInModels(id);
@@ -322,20 +330,29 @@ export async function updateRegistrationStep(id: string, bodyData: any, session:
 
   const registration = found.registration;
 
-  // Check access: DRAFT registrations can be updated by the donor or admin/staff
+  // Check access: DRAFT registrations can be updated by the owner or verified staff
   const role = session?.user?.role || "";
-  const isAdminOrStaff = ["ADMIN", "SUPER_ADMIN", "STAFF"].includes(role);
-  if (registration.status !== "DRAFT" && session && !isAdminOrStaff) {
+  const isAdminOrStaff = isStaffRole(role);
+  const isOwner =
+    (session.user?.email && registration.contactInfo?.emailAddress && session.user.email.toLowerCase() === registration.contactInfo.emailAddress.toLowerCase()) ||
+    ((session.user as any)?.phone && registration.contactInfo?.mobileNumber && (session.user as any).phone === registration.contactInfo.mobileNumber);
+
+  if (!isAdminOrStaff && !isOwner) {
+    throw new Error("Forbidden: You do not have permission to update this registration.");
+  }
+
+  if (registration.status !== "DRAFT" && !isAdminOrStaff) {
     throw new Error("Forbidden: Registration has already been submitted and cannot be modified.");
   }
 
   const update: any = {};
-  const allowedKeys = [
+  const baseAllowedKeys = [
     "personalInfo", "contactInfo", "medicalInfo", "donorInfo",
     "labReports", "documents", "emergencyContact",
-    "consent", "referral", "currentStep", "status", "adminNotes", "reviewedBy", "reviewedAt",
-    "agentCode", "agentId", "agentPayout"
+    "consent", "referral", "currentStep", "agentCode"
   ];
+  const staffOnlyKeys = ["status", "adminNotes", "reviewedBy", "reviewedAt", "agentId", "agentPayout"];
+  const allowedKeys = isAdminOrStaff ? [...baseAllowedKeys, ...staffOnlyKeys] : baseAllowedKeys;
 
   for (const key of allowedKeys) {
     if (bodyData[key] !== undefined) {
@@ -359,6 +376,10 @@ export async function updateRegistrationStep(id: string, bodyData: any, session:
 }
 
 export async function submitRegistration(id: string, bodyData: any, session: any) {
+  if (!session?.user) {
+    throw new Error("Unauthorized: Please log in.");
+  }
+
   await connectToDatabase();
 
   const found = await findRegistrationInModels(id);
@@ -368,18 +389,27 @@ export async function submitRegistration(id: string, bodyData: any, session: any
 
   const registration = found.registration;
 
-  // Check access: DRAFT registrations can be submitted by the donor or admin/staff
+  // Check access: DRAFT registrations can be submitted by the owner or verified staff
   const role = session?.user?.role || "";
-  const isAdminOrStaff = ["ADMIN", "SUPER_ADMIN", "STAFF"].includes(role);
-  if (registration.status !== "DRAFT" && session && !isAdminOrStaff) {
+  const isAdminOrStaff = isStaffRole(role);
+  const isOwner =
+    (session.user?.email && registration.contactInfo?.emailAddress && session.user.email.toLowerCase() === registration.contactInfo.emailAddress.toLowerCase()) ||
+    ((session.user as any)?.phone && registration.contactInfo?.mobileNumber && (session.user as any).phone === registration.contactInfo.mobileNumber);
+
+  if (!isAdminOrStaff && !isOwner) {
+    throw new Error("Forbidden: You do not have permission to submit this registration.");
+  }
+
+  if (registration.status !== "DRAFT" && !isAdminOrStaff) {
     throw new Error("Forbidden: Registration has already been submitted.");
   }
 
-  const allowedKeys = [
+  const baseAllowedKeys = [
     "personalInfo", "contactInfo", "medicalInfo", "donorInfo",
     "labReports", "documents", "emergencyContact", "consent", "referral",
-    "agentCode", "agentId", "agentPayout"
+    "agentCode"
   ];
+  const allowedKeys = isAdminOrStaff ? [...baseAllowedKeys, "agentId", "agentPayout"] : baseAllowedKeys;
 
   for (const key of allowedKeys) {
     if (bodyData[key]) {
@@ -399,7 +429,7 @@ export async function submitRegistration(id: string, bodyData: any, session: any
     try {
       const matchedAgent = await Agent.findOne({
         $or: [
-          { agentCode: new RegExp(`^${cleanAgentCode}$`, "i") },
+          { agentCode: new RegExp(`^${escapeRegex(cleanAgentCode)}$`, "i") },
           { mobileNumber: cleanAgentCode }
         ]
       });

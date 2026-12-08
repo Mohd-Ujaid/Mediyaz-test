@@ -11,6 +11,122 @@ import {
   hasUploadedViralMarkersReport,
   hasUploadedBloodReport,
 } from "@/features/donor-registration/utils/sperm-donor-status";
+import { requireSuperAdminForDelete } from "@/lib/rbac/guard";
+
+const SPERM_MUTABLE_TOP_KEYS = new Set<string>([
+  "personalInfo",
+  "contactInfo",
+  "medicalInfo",
+  "donorInfo",
+  "labReports",
+  "documents",
+  "emergencyContact",
+  "consent",
+  "referral",
+  "affidavit",
+  "recruitmentDate",
+  "supplyDate",
+  "pickupDate",
+  "adminNotes",
+  "currentStep",
+  "donorId",
+  "assignedBranch",
+  "assignmentReason",
+  "certificateIssued",
+  "certificateIssuedAt",
+  "certificateIssuedBy",
+  "documentVerification",
+  "screeningResults",
+  "cycleDetails",
+  "clinicalNotes",
+  "medicalClearance",
+  "counselingNotes",
+  "form13Status",
+  "form13Url",
+  "form13Date",
+  "artBankCode",
+  "icmrId",
+  "aadhaarVerified",
+  "agentCode",
+  "semenAnalysisDetails",
+  "storageDetails",
+  "investigations",
+  "physicalExamination",
+  "form13",
+  "form14",
+  "assignedDoctor",
+  "assignedDoctorId",
+  "assignedBranchId",
+  "pickupLocation",
+  "opuLocation",
+]);
+
+const SPERM_PRIVILEGED_KEYS = new Set<string>([
+  "status",
+  "assignedHospital",
+  "hospitalDealType",
+  "clinicDeal",
+  "donorDeal",
+  "agentPayout",
+  "agentId",
+  "isDonorPaid",
+  "paidAt",
+  "paidBy",
+  "paymentReference",
+]);
+
+const SPERM_NESTED_PREFIXES = new Set<string>([
+  "personalInfo",
+  "contactInfo",
+  "medicalInfo",
+  "donorInfo",
+  "labReports",
+  "documents",
+  "emergencyContact",
+  "consent",
+  "referral",
+  "documentVerification",
+  "screeningResults",
+  "cycleDetails",
+  "semenAnalysisDetails",
+  "storageDetails",
+  "investigations",
+  "physicalExamination",
+  "form13",
+  "form14",
+]);
+
+const SPERM_PRIVILEGED_NESTED_PREFIXES = new Set<string>([
+  "clinicDeal",
+  "donorDeal",
+  "agentPayout",
+]);
+
+function pickAllowedSpermUpdate(raw: Record<string, any>, canEditPrivileged: boolean): Record<string, any> {
+  const out: Record<string, any> = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+
+  for (const [key, value] of Object.entries(raw)) {
+    if (!key || key.startsWith("$") || key.includes("__proto__") || key.includes("constructor") || key.includes("prototype")) {
+      continue;
+    }
+    if (SPERM_MUTABLE_TOP_KEYS.has(key)) {
+      out[key] = value;
+      continue;
+    }
+    if (canEditPrivileged && SPERM_PRIVILEGED_KEYS.has(key)) {
+      out[key] = value;
+      continue;
+    }
+    if (key.includes(".")) {
+      const root = key.split(".")[0];
+      if (SPERM_NESTED_PREFIXES.has(root) || (canEditPrivileged && SPERM_PRIVILEGED_NESTED_PREFIXES.has(root))) {
+        out[key] = value;
+      }
+    }
+  }
+  return out;
+}
 
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -69,16 +185,22 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
     const role = (session.user as any)?.role;
     const permissions = (session.user as any)?.permissions || [];
     const isAllowed =
-      ["ADMIN", "SUPER_ADMIN", "STAFF", "DOCTOR", "RECEPTIONIST"].includes(role) ||
-      permissions.includes("VIEW_REGISTRATIONS") ||
-      permissions.includes("VIEW_REG_CHECKS");
+      ["ADMIN", "SUPER_ADMIN", "MANAGER", "STAFF", "DOCTOR", "RECEPTIONIST"].includes(role) ||
+      permissions.includes("EDIT_REGISTRATIONS") ||
+      permissions.includes("APPROVE_REGISTRATIONS");
 
     if (!isAllowed) {
       return NextResponse.json({ success: false, error: "Forbidden" }, { status: 403 });
     }
 
-    await connectToDatabase();  
-    const body = await req.json();
+    const canEditPrivileged =
+      ["ADMIN", "SUPER_ADMIN", "MANAGER"].includes(role) ||
+      permissions.includes("APPROVE_REGISTRATIONS") ||
+      permissions.includes("MANAGE_LEDGER");
+
+    await connectToDatabase();
+    const rawBody = await req.json();
+    const body = pickAllowedSpermUpdate(rawBody, canEditPrivileged);
 
     let existing = await SpermDonorRegistration.findOne({
       $or: [{ registrationId: id }, { _id: id.match(/^[0-9a-fA-F]{24}$/) ? id : null }],
@@ -214,30 +336,15 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
 
 export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
+    const authCheck = await requireSuperAdminForDelete();
+    if (authCheck.errorResponse) {
+      return authCheck.errorResponse;
+    }
+
     const { id } = await params;
-    const reqHeaders = await headers();
-    let session = await auth.api.getSession({ headers: reqHeaders }).catch(() => null);
-    if (!session) {
-      session = await auth.api.getSession({ headers: req.headers }).catch(() => null);
-    }
-
-    if (!session) {
-      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
-    }
-
-    const role = (session.user as any)?.role;
-    const permissions = (session.user as any)?.permissions || [];
-    const isAllowed =
-      ["ADMIN", "SUPER_ADMIN", "STAFF"].includes(role) ||
-      permissions.includes("VIEW_REGISTRATIONS");
-
-    if (!isAllowed) {
-      return NextResponse.json({ success: false, error: "Forbidden" }, { status: 403 });
-    }
-
     await connectToDatabase();
 
-    const reg = await SpermDonorRegistration.findOneAndDelete({
+    await SpermDonorRegistration.findOneAndDelete({
       $or: [{ registrationId: id }, { _id: id.match(/^[0-9a-fA-F]{24}$/) ? id : null }],
     });
 

@@ -1,20 +1,35 @@
 import ImageKit from "imagekit";
 
-if (!process.env.IMAGEKIT_PUBLIC_KEY || !process.env.IMAGEKIT_PRIVATE_KEY || !process.env.IMAGEKIT_URL_ENDPOINT) {
-  console.warn("ImageKit environment variables are missing. Please add them to .env.local");
-}
+let _imagekit: ImageKit | null = null;
 
-export const imagekit = new ImageKit({
-  publicKey: process.env.IMAGEKIT_PUBLIC_KEY || "public_key",
-  privateKey: process.env.IMAGEKIT_PRIVATE_KEY || "private_REz6IYv4Mh5lRWoNtOD6yvQy9l0=",
-  urlEndpoint: process.env.IMAGEKIT_URL_ENDPOINT || "https://ik.imagekit.io/ytb96aypi",
-});
+function getImageKit(): ImageKit {
+  const publicKey = process.env.IMAGEKIT_PUBLIC_KEY;
+  const privateKey = process.env.IMAGEKIT_PRIVATE_KEY;
+  const urlEndpoint = process.env.IMAGEKIT_URL_ENDPOINT;
+
+  if (!publicKey || !privateKey || !urlEndpoint) {
+    throw new Error(
+      "ImageKit configuration is missing. Set IMAGEKIT_PUBLIC_KEY, IMAGEKIT_PRIVATE_KEY, and IMAGEKIT_URL_ENDPOINT."
+    );
+  }
+
+  if (!_imagekit) {
+    _imagekit = new ImageKit({
+      publicKey,
+      privateKey,
+      urlEndpoint,
+    });
+  }
+
+  return _imagekit;
+}
 
 export async function uploadToImageKit(
   file: Buffer | string,
   folder: string,
   fileName: string
 ) {
+  const imagekit = getImageKit();
   const rootFolder = process.env.IMAGEKIT_FOLDER || "MyProject";
   const cleanFolder = `/${rootFolder}/${folder}`.replace(/\/+/g, "/");
 
@@ -26,5 +41,6 @@ export async function uploadToImageKit(
 }
 
 export async function deleteFromImageKit(fileId: string) {
+  const imagekit = getImageKit();
   return imagekit.deleteFile(fileId);
 }

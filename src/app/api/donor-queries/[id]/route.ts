@@ -6,6 +6,7 @@ import { SpermDonorRegistration } from "@/models/SpermDonorRegistration";
 import { triggerWorkflowNotifications } from "@/features/notifications/services/workflow-notification.service";
 import { auth } from "@/server/auth";
 import { headers } from "next/headers";
+import { requireSuperAdminForDelete } from "@/lib/rbac/guard";
 
 function generateRegistrationId(donorType: string): string {
   const prefix = donorType === "egg" ? "MED-ED" : "MED-SD";
@@ -248,25 +249,14 @@ export async function PUT(
   }
 }
 
-// DELETE — Delete inquiry (Admin/Staff Only)
+// DELETE — Delete inquiry (Super Admin Only)
 export async function DELETE(
   req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const reqHeaders = await headers();
-    const session = await auth.api.getSession({ headers: reqHeaders });
-
-    if (!session) {
-      return NextResponse.json({ success: false, error: "Unauthorized: Please log in." }, { status: 401 });
-    }
-
-    // Role check: Admin/Staff only
-    const role = (session.user as any).role;
-    const isAdminOrStaff = ["ADMIN", "SUPER_ADMIN", "STAFF"].includes(role);
-    if (!isAdminOrStaff) {
-      return NextResponse.json({ success: false, error: "Forbidden: Administrative access required." }, { status: 403 });
-    }
+    const { errorResponse } = await requireSuperAdminForDelete();
+    if (errorResponse) return errorResponse;
 
     await connectToDatabase();
     const { id } = await params;

@@ -92,8 +92,11 @@ export async function GET(req: Request) {
       detectedMime = "image/svg+xml";
     }
 
-    // Fetch upstream file with timeout to prevent hanging lambdas
+    const MAX_PROXY_FILE_BYTES = 20 * 1024 * 1024; // 20 MB
+
+    // Fetch upstream file with timeout and redirect disabled to prevent redirect-based SSRF
     const response = await fetch(targetUrl, {
+      redirect: "error",
       signal: AbortSignal.timeout(15000),
       headers: {
         "Accept": "*/*",
@@ -108,11 +111,53 @@ export async function GET(req: Request) {
       );
     }
 
+    const contentLengthHeader = response.headers.get("content-length");
+    if (contentLengthHeader) {
+      const declaredBytes = parseInt(contentLengthHeader, 10);
+      if (!Number.isNaN(declaredBytes) && declaredBytes > MAX_PROXY_FILE_BYTES) {
+        return NextResponse.json(
+          { success: false, error: "File exceeds maximum allowed size (20 MB)." },
+          { status: 413 }
+        );
+      }
+    }
+
     const upstreamType = response.headers.get("content-type") || "";
     const isGenericType = !upstreamType || upstreamType.includes("octet-stream") || upstreamType.includes("text/plain");
     const finalContentType = (isGenericType && detectedMime) ? detectedMime : (upstreamType || detectedMime || "application/octet-stream");
 
-    const arrayBuffer = await response.arrayBuffer();
+    // Stream with hard byte-size limit to prevent unbounded memory buffering
+    let fileBuffer: Buffer;
+    if (response.body) {
+      const reader = response.body.getReader();
+      const chunks: Uint8Array[] = [];
+      let totalBytes = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value) {
+          totalBytes += value.byteLength;
+          if (totalBytes > MAX_PROXY_FILE_BYTES) {
+            await reader.cancel().catch(() => {});
+            return NextResponse.json(
+              { success: false, error: "File exceeds maximum allowed size (20 MB)." },
+              { status: 413 }
+            );
+          }
+          chunks.push(value);
+        }
+      }
+      fileBuffer = Buffer.concat(chunks, totalBytes);
+    } else {
+      const ab = await response.arrayBuffer();
+      if (ab.byteLength > MAX_PROXY_FILE_BYTES) {
+        return NextResponse.json(
+          { success: false, error: "File exceeds maximum allowed size (20 MB)." },
+          { status: 413 }
+        );
+      }
+      fileBuffer = Buffer.from(ab);
+    }
 
     const headers = new Headers();
     headers.set("Content-Type", finalContentType);
@@ -132,7 +177,7 @@ export async function GET(req: Request) {
     headers.set("Pragma", "no-cache");
     headers.set("Expires", "0");
 
-    return new NextResponse(arrayBuffer, {
+    return new NextResponse(new Uint8Array(fileBuffer), {
       status: 200,
       headers,
     });

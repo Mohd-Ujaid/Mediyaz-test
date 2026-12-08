@@ -5,6 +5,7 @@ import { SpermDonorRegistration } from "@/models/SpermDonorRegistration";
 import { auth } from "@/server/auth";
 import { headers } from "next/headers";
 import { Hospital } from "@/models/Hospital";
+import { escapeRegex } from "@/lib/sanitize";
 
 export async function GET(req: Request) {
   try {
@@ -42,11 +43,12 @@ export async function GET(req: Request) {
     if (hospital) query.assignedHospital = hospital;
 
     if (search) {
+      const safeSearch = escapeRegex(search);
       query.$or = [
-        { registrationId: { $regex: search, $options: "i" } },
-        { "personalInfo.fullName": { $regex: search, $options: "i" } },
-        { "contactInfo.emailAddress": { $regex: search, $options: "i" } },
-        { "contactInfo.mobileNumber": { $regex: search, $options: "i" } },
+        { registrationId: { $regex: safeSearch, $options: "i" } },
+        { "personalInfo.fullName": { $regex: safeSearch, $options: "i" } },
+        { "contactInfo.emailAddress": { $regex: safeSearch, $options: "i" } },
+        { "contactInfo.mobileNumber": { $regex: safeSearch, $options: "i" } },
       ];
     }
 

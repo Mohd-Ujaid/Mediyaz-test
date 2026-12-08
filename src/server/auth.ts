@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { MongoClient } from "mongodb";
+import { escapeHtml } from "@/lib/sanitize";
 
 const MONGODB_URI =
   process.env.MONGODB_URI ||
@@ -58,7 +59,7 @@ export const auth = betterAuth({
             status: {
                 type: "string",
                 required: false,
-                defaultValue: "ACTIVE",
+                defaultValue: "PENDING",
                 input: false, // Security: Never allow client injection of status
             },
             department: {
@@ -103,10 +104,11 @@ export const auth = betterAuth({
     },
     emailAndPassword: {
         enabled: true,
-        autoSignIn: true,
+        autoSignIn: false,
         sendResetPassword: async ({ user, url }) => {
             // Import here to avoid circular dependencies
             const { sendEmail } = await import("@/features/email/services/email.service");
+            const safeName = escapeHtml(user.name || "User");
             await sendEmail({
                 to: user.email,
                 subject: "Mediyaz Portal: Password Reset Request",
@@ -114,7 +116,7 @@ export const auth = betterAuth({
                     <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 32px;">
                         <h2 style="color: #0f172a; margin-bottom: 16px;">Password Reset Request</h2>
                         <p style="color: #475569; margin-bottom: 16px;">
-                            Hello ${user.name},<br/><br/>
+                            Hello ${safeName},<br/><br/>
                              We received a request to reset the password for your Mediyaz portal account.
                         </p>
                         <div style="text-align: center; margin: 32px 0;">

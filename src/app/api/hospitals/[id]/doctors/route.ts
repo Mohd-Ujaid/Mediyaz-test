@@ -1,13 +1,15 @@
 import { NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/mongodb";
 import { Hospital } from "@/models/Hospital";
-import { auth } from "@/server/auth";
-import { headers } from "next/headers";
+import { requireStaffActor, requireSuperAdminForDelete } from "@/lib/rbac/guard";
 import mongoose from "mongoose";
 
 // GET /api/hospitals/[id]/doctors - Fetch doctors for a clinic
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
+    const { errorResponse } = await requireStaffActor();
+    if (errorResponse) return errorResponse;
+
     const { id: hospitalId } = await params;
     await connectToDatabase();
 
@@ -33,16 +35,17 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
 // POST /api/hospitals/[id]/doctors - Add a new doctor to the clinic
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const { id: hospitalId } = await params;
-    const reqHeaders = await headers();
-    let session = await auth.api.getSession({ headers: reqHeaders }).catch(() => null);
-    if (!session) {
-      session = await auth.api.getSession({ headers: req.headers }).catch(() => null);
+    const { actor, errorResponse } = await requireStaffActor();
+    if (errorResponse) return errorResponse;
+
+    if (!["SUPER_ADMIN", "ADMIN", "MANAGER", "STAFF"].includes(actor.role)) {
+      return NextResponse.json(
+        { success: false, error: "Forbidden: Insufficient permissions to manage clinic doctors." },
+        { status: 403 }
+      );
     }
 
-    if (!session) {
-      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
-    }
+    const { id: hospitalId } = await params;
 
     await connectToDatabase();
     const body = await req.json();
@@ -112,16 +115,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
 // DELETE /api/hospitals/[id]/doctors - Remove a doctor from the clinic
 export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const { id: hospitalId } = await params;
-    const reqHeaders = await headers();
-    let session = await auth.api.getSession({ headers: reqHeaders }).catch(() => null);
-    if (!session) {
-      session = await auth.api.getSession({ headers: req.headers }).catch(() => null);
-    }
+    const { errorResponse } = await requireSuperAdminForDelete();
+    if (errorResponse) return errorResponse;
 
-    if (!session) {
-      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
-    }
+    const { id: hospitalId } = await params;
 
     await connectToDatabase();
     const { searchParams } = new URL(req.url);

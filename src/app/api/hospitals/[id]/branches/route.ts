@@ -4,6 +4,36 @@ import { Hospital } from "@/models/Hospital";
 import { auth } from "@/server/auth";
 import { headers } from "next/headers";
 import { createAuditLog } from "@/features/audit-logs/services/audit-log.service";
+import { requireStaffActor, requireSuperAdminForDelete } from "@/lib/rbac/guard";
+
+const ALLOWED_BRANCH_FIELDS = [
+  "branchName",
+  "branchCode",
+  "registrationNumber",
+  "gstNumber",
+  "contactPerson",
+  "email",
+  "mobileNumber",
+  "telephone",
+  "doctorName",
+  "doctors",
+  "pickupLocation",
+  "addressLine1",
+  "addressLine2",
+  "city",
+  "state",
+  "country",
+  "pincode",
+  "isMainBranch",
+  "status",
+  "eggDonorDealPrice",
+  "eggProfileDonorDealPrice",
+  "spermDonorDealPrice",
+  "spermProfileDonorDealPrice",
+  "serviceCharge",
+  "tdsPercentage",
+  "wantInvoice",
+] as const;
 
 // GET — List branches of a hospital
 export async function GET(
@@ -11,11 +41,8 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const reqHeaders = await headers();
-    const session = await auth.api.getSession({ headers: reqHeaders });
-    if (!session) {
-      return NextResponse.json({ success: false, error: "Unauthorized." }, { status: 401 });
-    }
+    const { actor, errorResponse } = await requireStaffActor();
+    if (errorResponse) return errorResponse;
 
     await connectToDatabase();
     const { id } = await params;
@@ -25,9 +52,32 @@ export async function GET(
       return NextResponse.json({ success: false, error: "Hospital not found." }, { status: 404 });
     }
 
+    const canSeeDealPrices =
+      ["ADMIN", "SUPER_ADMIN"].includes(actor.role) ||
+      actor.permissions.includes("VIEW_LEDGER") ||
+      actor.permissions.includes("MANAGE_LEDGER") ||
+      actor.permissions.includes("VIEW_FINANCE") ||
+      actor.permissions.includes("VIEW_INVOICES");
+
+    const branches = (hospital.branches || []).map((b: any) => {
+      const obj: any = typeof b?.toObject === "function" ? b.toObject() : { ...b };
+      if (!canSeeDealPrices) {
+        delete obj.donorDealPrice;
+        delete obj.profiledonorDealPrice;
+        delete obj.eggDonorDealPrice;
+        delete obj.eggProfileDonorDealPrice;
+        delete obj.spermDonorDealPrice;
+        delete obj.spermProfileDonorDealPrice;
+        delete obj.serviceCharge;
+        delete obj.tdsPercentage;
+        delete obj.currency;
+      }
+      return obj;
+    });
+
     return NextResponse.json({
       success: true,
-      branches: hospital.branches || []
+      branches,
     });
   } catch (error: any) {
     console.error("Error fetching branches:", error);
@@ -200,7 +250,11 @@ export async function PUT(
       });
     }
 
-    Object.assign(branch, branchData);
+    for (const field of ALLOWED_BRANCH_FIELDS) {
+      if (branchData[field] !== undefined) {
+        (branch as any)[field] = branchData[field];
+      }
+    }
     await hospital.save();
 
     await createAuditLog(
@@ -224,17 +278,14 @@ export async function PUT(
   }
 }
 
-// DELETE — Remove a branch
+// DELETE — Remove a branch (Super Admin Only)
 export async function DELETE(
   req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const reqHeaders = await headers();
-    const session = await auth.api.getSession({ headers: reqHeaders });
-    if (!session || !["ADMIN", "SUPER_ADMIN"].includes((session.user as any).role)) {
-      return NextResponse.json({ success: false, error: "Unauthorized. Admin access required." }, { status: 401 });
-    }
+    const { actor, errorResponse } = await requireSuperAdminForDelete();
+    if (errorResponse) return errorResponse;
 
     await connectToDatabase();
     const { id } = await params;
@@ -262,7 +313,7 @@ export async function DELETE(
       "Hospital Branch Deleted",
       "Hospital",
       hospital._id.toString(),
-      session.user.name || session.user.email,
+      actor.name || actor.email,
       { branchId },
       null
     );

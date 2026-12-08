@@ -1,6 +1,7 @@
 import LedgerPrintViewer from "@/features/ledger/components/LedgerPrintViewer";
-import { auth } from "@/server/auth";
-import { headers } from "next/headers";
+import { getAuthenticatedActor } from "@/lib/rbac/guard";
+import { PERMISSIONS } from "@/lib/rbac/permissions";
+import { UserRole } from "@/models/User";
 
 interface PageProps {
   searchParams: Promise<{
@@ -18,13 +19,26 @@ interface PageProps {
 }
 
 export default async function LedgerPrintPage({ searchParams }: PageProps) {
-  const reqHeaders = await headers();
-  const session = await auth.api.getSession({ headers: reqHeaders });
+  const actor = await getAuthenticatedActor();
 
-  if (!session) {
+  if (!actor) {
     return (
       <div className="p-8 text-center text-red-500 font-bold">
         Unauthorized. Please log in as Administrator.
+      </div>
+    );
+  }
+
+  const hasFinanceAccess =
+    [UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.MANAGER].includes(actor.role) ||
+    actor.permissions.includes(PERMISSIONS.VIEW_LEDGER) ||
+    actor.permissions.includes(PERMISSIONS.MANAGE_LEDGER) ||
+    actor.permissions.includes("VIEW_FINANCE");
+
+  if (!hasFinanceAccess) {
+    return (
+      <div className="p-8 text-center text-red-500 font-bold">
+        Forbidden. Financial ledger access requires Administrator or Finance privileges.
       </div>
     );
   }

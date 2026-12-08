@@ -6,6 +6,7 @@ import { User, UserRole } from "@/models/User";
 import { getAuthenticatedActor } from "@/lib/rbac/guard";
 import { canAssignRole, getRoleDisplayName } from "@/lib/rbac/roles";
 import { sendEmail } from "@/features/email/services/email.service";
+import { escapeHtml } from "@/lib/sanitize";
 
 export async function GET() {
   try {
@@ -14,13 +15,20 @@ export async function GET() {
       return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
     }
 
-    await connectToDatabase();
-    const query: any = {};
-    if (actor.role === UserRole.MANAGER) {
-      query.role = UserRole.EMPLOYEE;
+    const allowedRoles: UserRole[] = [UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.MANAGER];
+    if (!allowedRoles.includes(actor.role)) {
+      return NextResponse.json(
+        { success: false, error: "Forbidden: Insufficient privileges to view invitations." },
+        { status: 403 }
+      );
     }
 
+    await connectToDatabase();
+    const assignableRoles = Object.values(UserRole).filter((r) => canAssignRole(actor.role, r));
+    const query: any = { role: { $in: assignableRoles } };
+
     const invitations = await Invitation.find(query)
+      .select("-token")
       .populate("invitedBy", "name email role")
       .sort({ createdAt: -1 })
       .limit(50);
@@ -121,7 +129,7 @@ export async function POST(req: Request) {
             
             <p style="color: #334155; font-size: 15px; line-height: 1.6;">
               Hello,<br/><br/>
-              You have been invited by <strong>${actor.name}</strong> (${actor.role}) to join the Mediyaz ART Bank system as a <strong>${roleName}</strong>.
+              You have been invited by <strong>${escapeHtml(actor.name)}</strong> (${escapeHtml(actor.role)}) to join the Mediyaz ART Bank system as a <strong>${escapeHtml(roleName)}</strong>.
             </p>
             
             <div style="text-align: center; margin: 32px 0;">

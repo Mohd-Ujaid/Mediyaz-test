@@ -4,6 +4,47 @@ import { Employee, EmployeeDesignation } from "@/models/Employee";
 import { User, UserRole } from "@/models/User";
 import { auth } from "@/server/auth";
 import { headers } from "next/headers";
+import { getAuthenticatedActor, checkUserManagementAccess } from "@/lib/rbac/guard";
+import { canAssignRole } from "@/lib/rbac/roles";
+import { PERMISSIONS } from "@/lib/rbac/permissions";
+import { revokeUserSessions } from "@/lib/sanitize";
+
+const VALID_PERMISSIONS = new Set<string>(Object.values(PERMISSIONS));
+const SUPER_ADMIN_ONLY_PERMISSIONS = new Set<string>([
+  PERMISSIONS.DELETE_RECORDS,
+  PERMISSIONS.REVIEW_DELETION_REQUESTS,
+]);
+
+function filterValidPermissions(raw: unknown, actorRole: string): string[] {
+  const list = Array.isArray(raw)
+    ? raw
+    : typeof raw === "string"
+    ? raw.split(",").map((p) => p.trim())
+    : [];
+  return list.filter((p): p is string => {
+    if (typeof p !== "string" || p === "*" || !VALID_PERMISSIONS.has(p)) return false;
+    if (actorRole !== UserRole.SUPER_ADMIN && SUPER_ADMIN_ONLY_PERMISSIONS.has(p)) return false;
+    return true;
+  });
+}
+
+async function generateNextEmployeeId(): Promise<string> {
+  const year = new Date().getFullYear();
+  const prefix = `EMP-${year}-`;
+  const latest = await Employee.findOne({ employeeId: new RegExp(`^${prefix}\\d+$`) })
+    .sort({ employeeId: -1 })
+    .select("employeeId")
+    .lean();
+
+  let nextNum = 101;
+  if (latest?.employeeId) {
+    const numPart = parseInt(latest.employeeId.slice(prefix.length), 10);
+    if (!Number.isNaN(numPart) && numPart >= 101) {
+      nextNum = numPart + 1;
+    }
+  }
+  return `${prefix}${String(nextNum).padStart(3, "0")}`;
+}
 
 export async function GET(req: Request) {
   try {
@@ -81,16 +122,13 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
-    const reqHeaders = await headers();
-    const session = await auth.api.getSession({ headers: reqHeaders });
-    if (!session) {
+    const actor = await getAuthenticatedActor();
+    if (!actor) {
       return NextResponse.json({ success: false, error: "Unauthorized: Please log in." }, { status: 401 });
     }
-    const userRole = (session.user as any).role;
-    const userPermissions = (session.user as any).permissions || [];
-    const isAuthorized = ["ADMIN", "SUPER_ADMIN", "MANAGER"].includes(userRole);
+    const isAuthorized = ["ADMIN", "SUPER_ADMIN", "MANAGER"].includes(actor.role);
 
-    if (!isAuthorized && !userPermissions.includes("MANAGE_STAFF")) {
+    if (!isAuthorized && !actor.permissions.includes("MANAGE_STAFF") && !actor.permissions.includes(PERMISSIONS.MANAGE_EMPLOYEES)) {
       return NextResponse.json({ success: false, error: "Forbidden: Staff management access required." }, { status: 403 });
     }
 
@@ -117,11 +155,30 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, error: "Missing required fields." }, { status: 400 });
     }
 
+    // Determine target User Role and enforce RBAC hierarchy BEFORE creating any auth user
+    let role = UserRole.STAFF;
+    if (designation === EmployeeDesignation.ADMIN) role = UserRole.ADMIN;
+    if (designation === EmployeeDesignation.DOCTOR) role = UserRole.DOCTOR;
+    if (designation === EmployeeDesignation.RECEPTIONIST) role = UserRole.RECEPTIONIST;
+
+    const effectiveRoleForCheck = role === UserRole.ADMIN ? UserRole.ADMIN : UserRole.EMPLOYEE;
+    if (!canAssignRole(actor.role, effectiveRoleForCheck)) {
+      return NextResponse.json(
+        { success: false, error: `Forbidden: Your role (${actor.role}) cannot create a user with role (${role}).` },
+        { status: 403 }
+      );
+    }
+
     // Check for duplicate employee
     const existingEmployee = await Employee.findOne({ email: email.toLowerCase() });
     if (existingEmployee) {
       return NextResponse.json({ success: false, error: "An employee with this email already exists." }, { status: 400 });
     }
+
+    // Validate requested permissions against allowlist (excluding wildcard "*")
+    const validatedPermissions = filterValidPermissions(permissions, actor.role);
+    const assignedPermissions =
+      validatedPermissions.length > 0 ? validatedPermissions : [PERMISSIONS.VIEW_DASHBOARD];
 
     // Register User account via Better Auth for proper password hashing and login capabilities
     let userRecord = await User.findOne({ email: email.toLowerCase() });
@@ -143,12 +200,6 @@ export async function POST(req: Request) {
         return NextResponse.json({ success: false, error: "Failed to create employee authentication login." }, { status: 500 });
       }
 
-      // Determine User Role
-      let role = UserRole.STAFF;
-      if (designation === EmployeeDesignation.ADMIN) role = UserRole.ADMIN;
-      if (designation === EmployeeDesignation.DOCTOR) role = UserRole.DOCTOR;
-      if (designation === EmployeeDesignation.RECEPTIONIST) role = UserRole.RECEPTIONIST;
-
       userRecord = await User.findByIdAndUpdate(
         authResult.user.id,
         {
@@ -157,34 +208,45 @@ export async function POST(req: Request) {
           avatar: photo || "",
           status: "ACTIVE",
           emailVerified: true,
-          permissions: permissions || ["READ_PORTAL"]
+          permissions: assignedPermissions,
         },
         { new: true }
       );
     }
 
-    // Generate Employee ID
-    const count = await Employee.countDocuments();
-    const employeeId = `EMP-${new Date().getFullYear()}-${String(count + 101).padStart(3, "0")}`;
-
-    // Create Employee record
-    const employee = await Employee.create({
-      user: userRecord?._id,
-      employeeId,
-      name,
-      email: email.toLowerCase(),
-      phone,
-      photo: photo || "",
-      department: department || "General Clinic",
-      designation,
-      qualification,
-      experienceYears: Number(experienceYears),
-      salary: Number(salary),
-      shift: shift || "Morning",
-      attendanceRate: 100,
-      performanceRating: 5,
-      status: "ACTIVE"
-    });
+    // Create Employee record with collision-safe employeeId generation
+    let employee: any = null;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const employeeId =
+        attempt < 4
+          ? await generateNextEmployeeId()
+          : `EMP-${new Date().getFullYear()}-${Date.now().toString().slice(-6)}`;
+      try {
+        employee = await Employee.create({
+          user: userRecord?._id,
+          employeeId,
+          name,
+          email: email.toLowerCase(),
+          phone,
+          photo: photo || "",
+          department: department || "General Clinic",
+          designation,
+          qualification,
+          experienceYears: Number(experienceYears),
+          salary: Number(salary),
+          shift: shift || "Morning",
+          attendanceRate: 100,
+          performanceRating: 5,
+          status: "ACTIVE"
+        });
+        break;
+      } catch (createErr: any) {
+        if (createErr?.code === 11000 && attempt < 4) {
+          continue;
+        }
+        throw createErr;
+      }
+    }
 
     return NextResponse.json({
       success: true,
@@ -200,16 +262,14 @@ export async function POST(req: Request) {
 
 export async function PATCH(req: Request) {
   try {
-    const reqHeaders = await headers();
-    const session = await auth.api.getSession({ headers: reqHeaders });
-    if (!session) {
+    const actor = await getAuthenticatedActor();
+    if (!actor) {
       return NextResponse.json({ success: false, error: "Unauthorized: Please log in." }, { status: 401 });
     }
-    const userRole = (session.user as any).role;
-    const userPermissions = (session.user as any).permissions || [];
+    const userRole = actor.role;
     const isAuthorized = ["ADMIN", "SUPER_ADMIN", "MANAGER"].includes(userRole);
 
-    if (!isAuthorized && !userPermissions.includes("MANAGE_STAFF")) {
+    if (!isAuthorized && !actor.permissions.includes("MANAGE_STAFF") && !actor.permissions.includes(PERMISSIONS.MANAGE_EMPLOYEES)) {
       return NextResponse.json({ success: false, error: "Forbidden: Staff management access required." }, { status: 403 });
     }
 
@@ -217,18 +277,38 @@ export async function PATCH(req: Request) {
     const body = await req.json();
     const { employeeId, ...updateFields } = body;
 
+    const existingEmployee = await Employee.findOne({ employeeId });
+    if (!existingEmployee) {
+      return NextResponse.json({ success: false, error: "Employee not found." }, { status: 404 });
+    }
+
+    let linkedUser: any = null;
+    if (existingEmployee.user) {
+      linkedUser = await User.findById(existingEmployee.user);
+      if (linkedUser) {
+        const access = checkUserManagementAccess(actor.role, linkedUser.role);
+        if (!access.allowed) {
+          return NextResponse.json({ success: false, error: access.error }, { status: 403 });
+        }
+      }
+    }
+
     const allowedEmployeeKeys = [
       "name", "phone", "photo", "department", "designation",
       "qualification", "experienceYears", "salary", "shift", "status"
     ];
-    if (userRole === "SUPER_ADMIN" || userRole === "ADMIN") {
+    if (userRole === UserRole.SUPER_ADMIN || userRole === UserRole.ADMIN) {
       allowedEmployeeKeys.push("permissions");
     }
 
     const sanitizedUpdates: any = {};
     for (const key of allowedEmployeeKeys) {
       if (updateFields[key] !== undefined) {
-        sanitizedUpdates[key] = updateFields[key];
+        if (key === "permissions") {
+          sanitizedUpdates.permissions = filterValidPermissions(updateFields.permissions, actor.role);
+        } else {
+          sanitizedUpdates[key] = updateFields[key];
+        }
       }
     }
 
@@ -242,21 +322,20 @@ export async function PATCH(req: Request) {
       return NextResponse.json({ success: false, error: "Employee not found." }, { status: 404 });
     }
 
-    // Sync status, details, and permissions to associated User if linked
-    if (updatedEmployee.user) {
+    // Sync status and validated permissions to associated User if linked
+    if (updatedEmployee.user && linkedUser) {
       const userUpdate: any = {};
       if (sanitizedUpdates.status) {
         userUpdate.status = sanitizedUpdates.status === "ACTIVE" ? "ACTIVE" : "INACTIVE";
       }
-      if (sanitizedUpdates.permissions) {
-        const linkedUser = await User.findById(updatedEmployee.user);
-        // Admin CANNOT modify another Admin's permissions; Admin only modifies staff permissions
-        if (linkedUser && (linkedUser.role !== "ADMIN" || userRole === "SUPER_ADMIN")) {
-          userUpdate.permissions = sanitizedUpdates.permissions;
-        }
+      if (sanitizedUpdates.permissions !== undefined) {
+        userUpdate.permissions = sanitizedUpdates.permissions;
       }
       if (Object.keys(userUpdate).length > 0) {
         await User.findByIdAndUpdate(updatedEmployee.user, userUpdate);
+      }
+      if (userUpdate.status && userUpdate.status !== "ACTIVE") {
+        await revokeUserSessions(updatedEmployee.user.toString());
       }
     }
 
@@ -314,6 +393,9 @@ export async function DELETE(req: Request) {
       await User.findByIdAndUpdate(employee.user, {
         status: newStatus === "ACTIVE" ? "ACTIVE" : "INACTIVE"
       });
+      if (newStatus !== "ACTIVE") {
+        await revokeUserSessions(employee.user.toString());
+      }
     }
 
     return NextResponse.json({

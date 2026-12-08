@@ -15,6 +15,7 @@ import {
   calculateTds,
 } from "@/lib/tax-finance-utils";
 import { formatDotDate } from "@/lib/invoice-utils";
+import { escapeRegex } from "@/lib/sanitize";
 
 export async function GET(req: Request) {
   try {
@@ -174,6 +175,9 @@ export async function GET(req: Request) {
 
     const filter: any = {};
     if (hospitalId && hospitalId !== "ALL") {
+      if (!mongoose.Types.ObjectId.isValid(hospitalId)) {
+        return NextResponse.json({ success: false, error: "Invalid hospitalId format" }, { status: 400 });
+      }
       filter.hospital = new mongoose.Types.ObjectId(hospitalId);
     }
     if (branch && branch !== "ALL") {
@@ -186,12 +190,13 @@ export async function GET(req: Request) {
       filter.quarter = quarter;
     }
     if (search) {
+      const safeSearch = escapeRegex(search);
       filter.$or = [
-        { paymentNo: { $regex: search, $options: "i" } },
-        { reference: { $regex: search, $options: "i" } },
-        { hospitalName: { $regex: search, $options: "i" } },
-        { "allocations.registrationId": { $regex: search, $options: "i" } },
-        { "allocations.donorName": { $regex: search, $options: "i" } },
+        { paymentNo: { $regex: safeSearch, $options: "i" } },
+        { reference: { $regex: safeSearch, $options: "i" } },
+        { hospitalName: { $regex: safeSearch, $options: "i" } },
+        { "allocations.registrationId": { $regex: safeSearch, $options: "i" } },
+        { "allocations.donorName": { $regex: safeSearch, $options: "i" } },
       ];
     }
 
@@ -286,9 +291,9 @@ export async function POST(req: Request) {
       allocations = [],
     } = body;
 
-    if (!hospitalId || !amount || Number(amount) <= 0) {
+    if (!hospitalId || !mongoose.Types.ObjectId.isValid(hospitalId) || !amount || Number(amount) <= 0) {
       return NextResponse.json(
-        { success: false, error: "hospitalId and positive transaction amount are required" },
+        { success: false, error: "Valid hospitalId and positive transaction amount are required" },
         { status: 400 }
       );
     }

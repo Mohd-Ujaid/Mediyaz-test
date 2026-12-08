@@ -74,22 +74,24 @@ export async function GET(req: Request) {
     const yearParam = searchParams.get("year") || "ALL";
     const monthParam = searchParams.get("month") || "ALL";
 
-    const baseQuery: any = {
-      $or: [
-        { status: { $in: ["FILE_COMPLETED", "COMPLETED", "APPROVED"] } },
-        { pickupDate: { $exists: true, $nin: ["", null] } },
-        { isInvoiceGenerated: true },
-        { "clinicDeal.isInvoiceGenerated": true },
-        { invoiceNumber: { $exists: true, $nin: ["", null] } },
-        { "clinicDeal.invoiceNumber": { $exists: true, $nin: ["", null] } },
-      ],
-    };
+    const andClauses: any[] = [
+      {
+        $or: [
+          { status: { $in: ["FILE_COMPLETED", "COMPLETED", "APPROVED"] } },
+          { pickupDate: { $exists: true, $nin: ["", null] } },
+          { isInvoiceGenerated: true },
+          { "clinicDeal.isInvoiceGenerated": true },
+          { invoiceNumber: { $exists: true, $nin: ["", null] } },
+          { "clinicDeal.invoiceNumber": { $exists: true, $nin: ["", null] } },
+        ],
+      },
+    ];
 
     if (hospitalId && hospitalId !== "ALL") {
       if (mongoose.Types.ObjectId.isValid(hospitalId)) {
-        baseQuery.assignedHospital = new mongoose.Types.ObjectId(hospitalId);
+        andClauses.push({ assignedHospital: new mongoose.Types.ObjectId(hospitalId) });
       } else {
-        baseQuery.assignedHospital = hospitalId;
+        andClauses.push({ assignedHospital: hospitalId });
       }
     }
 
@@ -115,12 +117,12 @@ export async function GET(req: Request) {
       }
     }
 
-    const queryEgg = { ...baseQuery };
-    const querySperm = { ...baseQuery };
     if (orClauses.length > 0) {
-      queryEgg.$or = orClauses;
-      querySperm.$or = orClauses;
+      andClauses.push({ $or: orClauses });
     }
+
+    const queryEgg: any = { $and: andClauses };
+    const querySperm: any = { $and: andClauses };
 
     const ledgerFields =
       "_id registrationId donorId donorType status personalInfo.fullName contactInfo.mobileNumber assignedHospital assignedBranch assignedBranchId pickupLocation opuLocation clinicDeal donorDeal isInvoiceGenerated invoiceNumber invoiceDate pickupDate isDonorPaid paidAt createdAt updatedAt";

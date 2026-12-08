@@ -2,6 +2,7 @@
 
 import { auth } from "@/server/auth";
 import { headers } from "next/headers";
+import { isStaffRole } from "@/lib/rbac/roles";
 import {
   createDraftRegistration,
   createAdminRegistration,
@@ -27,6 +28,11 @@ async function getSession() {
 
 export async function createDraftRegistrationAction(donorType: string, bodyData: any) {
   try {
+    const session = await getSession();
+    const role = (session?.user as any)?.role;
+    if (!session?.user || !isStaffRole(role)) {
+      return { success: false, error: "Unauthorized: Staff authentication required." };
+    }
     const result = await createDraftRegistration(donorType, bodyData);
     return { success: true, ...result };
   } catch (error: any) {

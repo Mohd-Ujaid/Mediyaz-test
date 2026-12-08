@@ -73,37 +73,43 @@ export async function GET(req: Request) {
       query.assignedDoctor = { $regex: escapeRegex(doctorParam), $options: "i" };
     }
 
+    const andClauses: any[] = [];
+
     // Donor payment filter
     if (donorPaymentStatus !== "ALL") {
       if (donorPaymentStatus === "PAID") {
-        query.$or = [
-          { isDonorPaid: true },
-          { "donorDeal.paymentStatus": "PAID" },
-        ];
+        andClauses.push({
+          $or: [
+            { isDonorPaid: true },
+            { "donorDeal.paymentStatus": "PAID" },
+          ],
+        });
       } else if (donorPaymentStatus === "PENDING") {
-        query.$and = [
+        andClauses.push(
           { isDonorPaid: { $ne: true } },
-          { "donorDeal.paymentStatus": { $in: ["PENDING", null, undefined] } },
-        ];
+          { "donorDeal.paymentStatus": { $in: ["PENDING", null, undefined] } }
+        );
       } else if (donorPaymentStatus === "PARTIALLY_PAID") {
-        query["donorDeal.paymentStatus"] = "PARTIALLY_PAID";
+        andClauses.push({ "donorDeal.paymentStatus": "PARTIALLY_PAID" });
       }
     }
 
     // Hospital payment filter
     if (hospitalPaymentStatus !== "ALL") {
       if (hospitalPaymentStatus === "RECEIVED") {
-        query.$or = [
-          { "clinicDeal.isPaymentReceived": true },
-          { "clinicDeal.paymentStatus": "RECEIVED" },
-        ];
+        andClauses.push({
+          $or: [
+            { "clinicDeal.isPaymentReceived": true },
+            { "clinicDeal.paymentStatus": "RECEIVED" },
+          ],
+        });
       } else if (hospitalPaymentStatus === "PENDING") {
-        query.$and = [
+        andClauses.push(
           { "clinicDeal.isPaymentReceived": { $ne: true } },
-          { "clinicDeal.paymentStatus": { $in: ["PENDING", null, undefined] } },
-        ];
+          { "clinicDeal.paymentStatus": { $in: ["PENDING", null, undefined] } }
+        );
       } else if (hospitalPaymentStatus === "PARTIALLY_RECEIVED") {
-        query["clinicDeal.paymentStatus"] = "PARTIALLY_RECEIVED";
+        andClauses.push({ "clinicDeal.paymentStatus": "PARTIALLY_RECEIVED" });
       }
     }
 
@@ -130,12 +136,11 @@ export async function GET(req: Request) {
         orClauses.push({ assignedHospital: { $in: hospitalIds } });
       }
 
-      if (query.$or) {
-        query.$and = [{ $or: query.$or }, { $or: orClauses }];
-        delete query.$or;
-      } else {
-        query.$or = orClauses;
-      }
+      andClauses.push({ $or: orClauses });
+    }
+
+    if (andClauses.length > 0) {
+      query.$and = andClauses;
     }
 
     // Determine collection based on donorType
@@ -343,9 +348,11 @@ export async function PATCH(req: Request) {
     const role = (session.user as any)?.role;
     const permissions = (session.user as any)?.permissions || [];
     const isAllowed =
-      ["ADMIN", "SUPER_ADMIN", "STAFF", "DOCTOR"].includes(role) ||
-      permissions.includes("VIEW_HOSPITALS") ||
-      permissions.includes("VIEW_REGISTRATIONS");
+      ["ADMIN", "SUPER_ADMIN", "MANAGER", "STAFF", "DOCTOR"].includes(role) ||
+      permissions.includes("MANAGE_HOSPITALS") ||
+      permissions.includes("EDIT_REGISTRATIONS") ||
+      permissions.includes("MANAGE_FINANCE") ||
+      permissions.includes("*");
 
     if (!isAllowed) {
       return NextResponse.json({ success: false, error: "Forbidden" }, { status: 403 });
@@ -355,9 +362,9 @@ export async function PATCH(req: Request) {
     const body = await req.json();
     const { registrationId, donorType = "egg", ...updateFields } = body;
 
-    if (!registrationId) {
+    if (typeof registrationId !== "string" || !registrationId.trim()) {
       return NextResponse.json(
-        { success: false, error: "registrationId is required" },
+        { success: false, error: "Valid registrationId is required" },
         { status: 400 }
       );
     }

@@ -4,6 +4,7 @@ import { AffidavitTemplate } from "@/models/AffidavitTemplate";
 import { deleteFromImageKit } from "@/features/file-upload/services/imagekit.service";
 import { auth } from "@/server/auth";
 import { headers } from "next/headers";
+import { requireSuperAdminForDelete } from "@/lib/rbac/guard";
 
 // PATCH — Toggle active state of a template
 export async function PATCH(
@@ -48,17 +49,14 @@ export async function PATCH(
   }
 }
 
-// DELETE — Remove template record and delete physical files from ImageKit
+// DELETE — Remove template record and delete physical files from ImageKit (Super Admin Only)
 export async function DELETE(
   req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const reqHeaders = await headers();
-    const session = await auth.api.getSession({ headers: reqHeaders });
-    if (!session || !["ADMIN", "SUPER_ADMIN"].includes((session.user as any).role)) {
-      return NextResponse.json({ success: false, error: "Unauthorized." }, { status: 401 });
-    }
+    const { errorResponse } = await requireSuperAdminForDelete();
+    if (errorResponse) return errorResponse;
 
     await connectToDatabase();
     const { id } = await params;
