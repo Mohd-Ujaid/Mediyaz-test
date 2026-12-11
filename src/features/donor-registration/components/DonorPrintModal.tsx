@@ -383,7 +383,7 @@ export function DonorPrintModal({
                         <span>{item.label}</span>
                         {item.key === "certificate" && (
                           <span
-                            className={`px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-wider ${
+                            className={`px-1.5 py-0.2 rounded text-[9px] font-bold uppercase tracking-wider ${
                               isCertIssued
                                 ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
                                 : "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
@@ -394,10 +394,10 @@ export function DonorPrintModal({
                         )}
                         {isAffidavit && (
                           <span
-                            className={`px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-wider flex items-center gap-1 ${
+                            className={`px-1.5 py-0.2 rounded text-[9px] font-bold uppercase tracking-wider flex items-center gap-1 ${
                               hasUploadedAffidavit
                                 ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300"
-                                : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border border-slate-200"
+                                : "bg-[#edf5f2] text-[#41595f] dark:bg-slate-800 dark:text-[#536c72] border border-[#1d3840]/12"
                             }`}
                           >
                             {hasUploadedAffidavit ? (
@@ -478,7 +478,7 @@ export function DonorPrintModal({
                     className={`p-2 rounded-lg border text-left text-[11px] transition-all cursor-pointer ${
                       affidavitType === "uploaded"
                         ? "border-teal-600 bg-white dark:bg-teal-900/80 font-bold text-teal-900 dark:text-teal-100 shadow-xs ring-1 ring-teal-500"
-                        : "border-slate-200 dark:border-slate-800 bg-transparent text-muted-foreground hover:bg-white/50"
+                        : "border-[#1d3840]/12 dark:border-slate-800 bg-transparent text-muted-foreground hover:bg-white/50"
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -493,7 +493,7 @@ export function DonorPrintModal({
                     className={`p-2 rounded-lg border text-left text-[11px] transition-all cursor-pointer ${
                       affidavitType === "template"
                         ? "border-teal-600 bg-white dark:bg-teal-900/80 font-bold text-teal-900 dark:text-teal-100 shadow-xs ring-1 ring-teal-500"
-                        : "border-slate-200 dark:border-slate-800 bg-transparent text-muted-foreground hover:bg-white/50"
+                        : "border-[#1d3840]/12 dark:border-slate-800 bg-transparent text-muted-foreground hover:bg-white/50"
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -508,7 +508,7 @@ export function DonorPrintModal({
                     className={`p-2 rounded-lg border text-left text-[11px] transition-all cursor-pointer ${
                       affidavitType === "both"
                         ? "border-teal-600 bg-white dark:bg-teal-900/80 font-bold text-teal-900 dark:text-teal-100 shadow-xs ring-1 ring-teal-500"
-                        : "border-slate-200 dark:border-slate-800 bg-transparent text-muted-foreground hover:bg-white/50"
+                        : "border-[#1d3840]/12 dark:border-slate-800 bg-transparent text-muted-foreground hover:bg-white/50"
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -552,7 +552,7 @@ export function DonorPrintModal({
                 type="button"
                 variant="outline"
                 onClick={() => handleExecutePrint(false)}
-                className="rounded-xl text-xs h-9 px-3 text-slate-700 dark:text-slate-300 hover:text-teal-600"
+                className="rounded-xl text-xs h-9 px-3 text-[#1d3840] dark:text-slate-300 hover:text-teal-600"
                 title="Quick print without letterhead background"
               >
                 Print Without Header

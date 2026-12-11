@@ -26,7 +26,7 @@ export function DataTableSkeleton({
       <div className="overflow-x-auto w-full">
         <table className="w-full min-w-[1100px] text-left text-xs border-collapse">
           <thead>
-            <tr className="border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70">
+            <tr className="border-b border-[#1d3840]/10 dark:border-slate-800 bg-[#faf7f0]/70 dark:bg-slate-900/70">
               {hasCheckbox && (
                 <th className={`${cellPad} w-10`}>
                   <Skeleton className="w-4 h-4 rounded" />
@@ -60,11 +60,11 @@ export function DataTableSkeleton({
               )}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100/80 dark:divide-slate-900">
+          <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-900">
             {rowArray.map((_, rowIndex) => (
               <tr
                 key={rowIndex}
-                className="hover:bg-slate-50/30 transition-colors"
+                className="hover:bg-[#edf5f2] transition-colors"
               >
                 {hasCheckbox && (
                   <td className={cellPad}>
@@ -139,7 +139,7 @@ export function TableSkeletonRows({
   return (
     <>
       {rowList.map((_, rIdx) => (
-        <tr key={rIdx} className="hover:bg-slate-50/30 transition-colors animate-pulse">
+        <tr key={rIdx} className="hover:bg-[#edf5f2] transition-colors animate-pulse">
           {colList.map((_, cIdx) => (
             <td key={cIdx} className={cellPad}>
               {cIdx === 0 ? (

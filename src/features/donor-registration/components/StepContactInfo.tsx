@@ -86,7 +86,7 @@ export function StepContactInfo({ errors }: { errors?: Record<string, string> })
     if (isFieldPrefilled) {
       return `${baseStyle} border-emerald-500 bg-emerald-500/5 ring-1 ring-emerald-500/20 focus-visible:ring-emerald-500`;
     }
-    return `${baseStyle} border-slate-200 dark:border-slate-800 focus-visible:ring-teal-500`;
+    return `${baseStyle} border-[#1d3840]/12 dark:border-slate-800 focus-visible:ring-teal-500`;
   };
 
   const getTextAreaClassName = (fieldKey: string, baseStyle = "w-full px-3 py-2 rounded-xl border bg-white dark:bg-slate-800 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-blue-500") => {
@@ -94,7 +94,7 @@ export function StepContactInfo({ errors }: { errors?: Record<string, string> })
     if (hasError) {
       return `${baseStyle} border-red-500 focus:ring-red-500 focus:border-red-500 ring-1 ring-red-500/20`;
     }
-    return `${baseStyle} border-slate-200 dark:border-slate-700`;
+    return `${baseStyle} border-[#1d3840]/12 dark:border-slate-700`;
   };
 
   const getSelectClassName = (fieldKey: string, baseStyle = "w-full h-9 px-3 rounded-[10px] border bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-1 focus:ring-teal-500 focus:border-teal-500", isFieldPrefilled = false) => {
@@ -105,7 +105,7 @@ export function StepContactInfo({ errors }: { errors?: Record<string, string> })
     if (isFieldPrefilled) {
       return `${baseStyle} border-emerald-500 bg-emerald-500/5 ring-1 ring-emerald-500/20`;
     }
-    return `${baseStyle} border-slate-200 dark:border-slate-800`;
+    return `${baseStyle} border-[#1d3840]/12 dark:border-slate-800`;
   };
 
   const renderError = (fieldKey: string) => {
@@ -117,13 +117,13 @@ export function StepContactInfo({ errors }: { errors?: Record<string, string> })
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-bold text-slate-900 dark:text-white">Contact Information</h3>
-        <p className="text-xs text-slate-500 mt-1">Please provide your contact details for communication.</p>
+        <h3 className="text-lg font-bold text-[#162d34] dark:text-white">Contact Information</h3>
+        <p className="text-xs text-[#536c72] mt-1">Please provide your contact details for communication.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300 flex items-center justify-between">
             <span>Mobile Number <span className="text-red-500">*</span></span>
             {isPrefilled && <span className="text-[9px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-400 font-bold px-1.5 py-0.2 rounded scale-90">Prefilled from Inquiry</span>}
           </label>
@@ -131,17 +131,17 @@ export function StepContactInfo({ errors }: { errors?: Record<string, string> })
             placeholder="+91 XXXXX XXXXX" 
             value={contactInfo.mobileNumber} 
             disabled 
-            className="rounded-[10px] text-xs h-9 bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-800 cursor-not-allowed text-slate-500" 
+            className="rounded-[10px] text-xs h-9 bg-[#edf5f2] dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800 cursor-not-allowed text-[#536c72]" 
           />
           {renderError("mobileNumber")}
         </div>
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Alternate Mobile</label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Alternate Mobile</label>
           <Input placeholder="Optional" value={contactInfo.alternateMobile || ""} onChange={(e) => updateContactInfo({ alternateMobile: e.target.value })} className={getFieldClassName("alternateMobile")} />
           {renderError("alternateMobile")}
         </div>
         <div className="md:col-span-2 space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300 flex items-center justify-between">
             <span>Email Address <span className="text-red-500">*</span></span>
             {isPrefilled && <span className="text-[9px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-400 font-bold px-1.5 py-0.2 rounded scale-90">Prefilled from Inquiry</span>}
           </label>
@@ -157,11 +157,11 @@ export function StepContactInfo({ errors }: { errors?: Record<string, string> })
       </div>
 
       {/* Address Section */}
-      <div className="space-y-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-        <h4 className="text-sm font-bold text-slate-700 dark:text-slate-300">Address Details</h4>
+      <div className="space-y-4 p-4 rounded-xl bg-[#faf7f0]/70 dark:bg-slate-900 border border-[#1d3840]/12 dark:border-slate-800">
+        <h4 className="text-sm font-bold text-[#1d3840] dark:text-slate-300">Address Details</h4>
         <div className="space-y-4">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Current Address <span className="text-red-500">*</span></label>
+            <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Current Address <span className="text-red-500">*</span></label>
             <textarea
               placeholder="Full current address with house number, street, landmark..."
               value={contactInfo.currentAddress}
@@ -180,13 +180,13 @@ export function StepContactInfo({ errors }: { errors?: Record<string, string> })
               onChange={(e) => handleSameAddress(e.target.checked)}
               className="accent-blue-600 rounded"
             />
-            <label htmlFor="sameAddress" className="text-xs text-slate-600 dark:text-slate-400">
+            <label htmlFor="sameAddress" className="text-xs text-[#41595f] dark:text-[#536c72]">
               Same as current address
             </label>
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Permanent Address <span className="text-red-500">*</span></label>
+            <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Permanent Address <span className="text-red-500">*</span></label>
             <textarea
               placeholder="Full permanent address..."
               value={contactInfo.permanentAddress}
@@ -202,7 +202,7 @@ export function StepContactInfo({ errors }: { errors?: Record<string, string> })
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {/* Country */}
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
               Country <span className="text-red-500">*</span>
             </label>
             <select
@@ -245,7 +245,7 @@ export function StepContactInfo({ errors }: { errors?: Record<string, string> })
 
           {/* State */}
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+            <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300 flex items-center justify-between">
               <span>State <span className="text-red-500">*</span></span>
               {isPrefilled && <span className="text-[9px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-400 font-bold px-1.5 py-0.2 rounded scale-90">Prefilled</span>}
             </label>
@@ -299,14 +299,14 @@ export function StepContactInfo({ errors }: { errors?: Record<string, string> })
 
           {/* District */}
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">District <span className="text-red-500">*</span></label>
+            <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">District <span className="text-red-500">*</span></label>
             <Input placeholder="District" value={contactInfo.district} onChange={(e) => updateContactInfo({ district: e.target.value })} className={getFieldClassName("district")} />
             {renderError("district")}
           </div>
 
           {/* City */}
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+            <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300 flex items-center justify-between">
               <span>City <span className="text-red-500">*</span></span>
               {isPrefilled && <span className="text-[9px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-400 font-bold px-1.5 py-0.2 rounded scale-90">Prefilled</span>}
             </label>
@@ -358,7 +358,7 @@ export function StepContactInfo({ errors }: { errors?: Record<string, string> })
 
           {/* Pincode */}
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Pincode <span className="text-red-500">*</span></label>
+            <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Pincode <span className="text-red-500">*</span></label>
             <Input placeholder="Pincode/Zip" value={contactInfo.pincode} onChange={(e) => updateContactInfo({ pincode: e.target.value })} className={getFieldClassName("pincode")} />
             {renderError("pincode")}
           </div>

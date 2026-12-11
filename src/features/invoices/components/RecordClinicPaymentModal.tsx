@@ -296,10 +296,10 @@ export function RecordClinicPaymentModal({
               <CreditCard className="h-5 w-5" />
             </div>
             <div>
-              <DialogTitle className="text-xl font-bold text-slate-900 dark:text-slate-100">
+              <DialogTitle className="text-xl font-bold text-[#162d34] dark:text-slate-100">
                 Record Clinic Payment Transaction
               </DialogTitle>
-              <DialogDescription className="text-sm text-slate-500 mt-0.5">
+              <DialogDescription className="text-sm text-[#536c72] mt-0.5">
                 Record a single transfer or split one transaction across multiple donor bills with automatic TDS reconciliation.
               </DialogDescription>
             </div>
@@ -308,17 +308,17 @@ export function RecordClinicPaymentModal({
 
         <form onSubmit={handleSubmit} className="space-y-6 mt-4">
           {/* Top Form Controls */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-[#faf7f0]/70 dark:bg-slate-800/50 p-4 rounded-xl border border-[#1d3840]/12 dark:border-slate-800">
             {/* Clinic Select */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                 ART Clinic / Hospital *
               </label>
               <select
                 value={selectedHospId}
                 onChange={(e) => setSelectedHospId(e.target.value)}
                 disabled={Boolean(preselectedHospitalId)}
-                className="w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-[#162d34] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
                 required
               >
                 <option value="">Select Clinic...</option>
@@ -355,7 +355,7 @@ export function RecordClinicPaymentModal({
 
             {/* Total Received Amount */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                 Transaction Net Cash Received (₹) *
               </label>
               <Input
@@ -371,7 +371,7 @@ export function RecordClinicPaymentModal({
 
             {/* Payment Date */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                 Payment Received Date *
               </label>
               <Input
@@ -384,13 +384,13 @@ export function RecordClinicPaymentModal({
 
             {/* Payment Mode */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                 Payment Mode
               </label>
               <select
                 value={paymentMode}
                 onChange={(e) => setPaymentMode(e.target.value)}
-                className="w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-[#162d34] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
               >
                 <option value="bank_transfer">Bank Transfer (NEFT/RTGS/IMPS)</option>
                 <option value="upi">UPI</option>
@@ -402,7 +402,7 @@ export function RecordClinicPaymentModal({
 
             {/* Reference (UTR/Cheque) */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                 UTR / Reference / Cheque No.
               </label>
               <Input
@@ -415,13 +415,13 @@ export function RecordClinicPaymentModal({
 
             {/* TDS Section */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                 TDS Section
               </label>
               <select
                 value={tdsSection}
                 onChange={(e) => setTdsSection(e.target.value)}
-                className="w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-[#162d34] dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
               >
                 <option value="194J">194J (Professional / Tech Services - 10%)</option>
                 <option value="194C">194C (Contractor - 1% / 2%)</option>
@@ -434,11 +434,11 @@ export function RecordClinicPaymentModal({
           <div className="space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                <h3 className="text-sm font-bold text-[#162d34] dark:text-slate-100 flex items-center gap-2">
                   <Receipt className="h-4 w-4 text-sky-600" />
                   Split Across Outstanding Donor Bills
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#536c72]">
                   Select which donors this transaction covers (sorted oldest pickup date first).
                 </p>
               </div>
@@ -457,20 +457,20 @@ export function RecordClinicPaymentModal({
             </div>
 
             {loadingDonors ? (
-              <div className="py-12 text-center text-slate-500 text-sm flex items-center justify-center gap-2">
+              <div className="py-12 text-center text-[#536c72] text-sm flex items-center justify-center gap-2">
                 <RefreshCw className="h-4 w-4 animate-spin text-sky-600" />
                 Loading clinic&apos;s outstanding cases...
               </div>
             ) : donors.length === 0 ? (
-              <div className="py-8 text-center bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 text-sm">
+              <div className="py-8 text-center bg-[#faf7f0]/70 dark:bg-slate-800/40 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-[#536c72] text-sm">
                 {selectedHospId
                   ? "No outstanding bills found for this clinic! All completed pickups are fully paid."
                   : "Please choose a clinic above to view its outstanding donor bills."}
               </div>
             ) : (
-              <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden max-h-72 overflow-y-auto">
+              <div className="border border-[#1d3840]/12 dark:border-slate-800 rounded-xl overflow-hidden max-h-72 overflow-y-auto">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 sticky top-0 z-10 font-semibold border-b border-slate-200 dark:border-slate-700">
+                  <thead className="bg-[#edf5f2] dark:bg-slate-800 text-[#41595f] dark:text-slate-300 sticky top-0 z-10 font-semibold border-b border-[#1d3840]/12 dark:border-slate-700">
                     <tr>
                       <th className="p-2.5 w-8">#</th>
                       <th className="p-2.5">Donor / Reg ID</th>
@@ -482,7 +482,7 @@ export function RecordClinicPaymentModal({
                       <th className="p-2.5 text-right w-24 font-bold">Net Cash</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-800">
                     {donors.map((d) => {
                       const alloc = allocations[d.registrationId] || {
                         checked: false,
@@ -493,7 +493,7 @@ export function RecordClinicPaymentModal({
                       return (
                         <tr
                           key={d.registrationId}
-                          className={`hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors ${
+                          className={`hover:bg-[#faf7f0]/70 dark:hover:bg-slate-800/50 transition-colors ${
                             alloc.checked ? "bg-sky-50/40 dark:bg-sky-950/20" : ""
                           }`}
                         >
@@ -508,14 +508,14 @@ export function RecordClinicPaymentModal({
                             />
                           </td>
                           <td className="p-2.5">
-                            <div className="font-semibold text-slate-900 dark:text-slate-100">
+                            <div className="font-semibold text-[#162d34] dark:text-slate-100">
                               {d.donorName}
                             </div>
-                            <div className="text-[10px] text-slate-500 font-mono">
+                            <div className="text-[10px] text-[#536c72] font-mono">
                               {d.registrationId} ({d.donorType})
                             </div>
                           </td>
-                          <td className="p-2.5 text-slate-600 dark:text-slate-300 font-medium">
+                          <td className="p-2.5 text-[#41595f] dark:text-slate-300 font-medium">
                             {d.pickupDate || "-"}
                           </td>
                           <td className="p-2.5">
@@ -560,7 +560,7 @@ export function RecordClinicPaymentModal({
                               placeholder="0"
                             />
                           </td>
-                          <td className="p-2.5 text-right font-bold text-slate-900 dark:text-slate-100">
+                          <td className="p-2.5 text-right font-bold text-[#162d34] dark:text-slate-100">
                             ₹{alloc.net.toLocaleString("en-IN")}
                           </td>
                         </tr>
@@ -576,7 +576,7 @@ export function RecordClinicPaymentModal({
           <div className="bg-slate-900 text-white p-4 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs shadow-md">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full sm:w-auto">
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-semibold">
+                <span className="text-[#536c72] block text-[10px] uppercase font-semibold">
                   Transaction Amount
                 </span>
                 <span className="text-base font-bold text-white">
@@ -584,7 +584,7 @@ export function RecordClinicPaymentModal({
                 </span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-semibold">
+                <span className="text-[#536c72] block text-[10px] uppercase font-semibold">
                   Gross Settled
                 </span>
                 <span className="text-base font-bold text-sky-400">
@@ -592,7 +592,7 @@ export function RecordClinicPaymentModal({
                 </span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-semibold">
+                <span className="text-[#536c72] block text-[10px] uppercase font-semibold">
                   TDS Deducted
                 </span>
                 <span className="text-base font-bold text-amber-400">
@@ -600,7 +600,7 @@ export function RecordClinicPaymentModal({
                 </span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-semibold">
+                <span className="text-[#536c72] block text-[10px] uppercase font-semibold">
                   Advance / Credit Left
                 </span>
                 <span className="text-base font-bold text-emerald-400">

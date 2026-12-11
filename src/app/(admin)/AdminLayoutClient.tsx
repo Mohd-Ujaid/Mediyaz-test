@@ -316,6 +316,10 @@ export default function AdminLayoutClient({
     "/donors": "Donors Directory",
     "/donors/egg": "Egg Donors Directory",
     "/donors/sperm": "Sperm Donors Directory",
+    "/donations": "Donation Logs",
+    "/donor-requests": "Donor Allocation Requests",
+    "/donor-requirements": "Parent Requirements",
+    "/donor-requirements/reports": "Requirements Reports",
     "/hospitals/completed-files": "Completed Files",
     "/inquiries": "Inquiries",
     "/appointments": "Appointments",
@@ -333,17 +337,16 @@ export default function AdminLayoutClient({
 
   return (
     <SidebarProvider defaultOpen={defaultOpen}>
-      <Sidebar collapsible="icon" className="border-r border-slate-200/90 bg-white">
-        
+      <Sidebar collapsible="icon" className="border-r border-[#1d3840]/12 bg-white">
         {/* Official Brand Header */}
-        <SidebarHeader className="border-b border-slate-200/80 px-3 py-3 h-16 shrink-0 flex items-center justify-between bg-white">
+        <SidebarHeader className="border-b border-[#1d3840]/10 px-3.5 py-3 h-16 shrink-0 flex items-center justify-between bg-white">
           <Link
             href={`${basePath}/dashboard`}
-            className="flex items-center gap-2.5 group focus:outline-none w-full min-h-[44px] group-data-[collapsible=icon]:justify-center"
+            className="focus-ring flex items-center gap-2.5 group w-full min-h-[44px] rounded-xl group-data-[collapsible=icon]:justify-center"
             aria-label="Mediyaz Admin Console"
           >
             {/* Crisp Brand Icon */}
-            <div className="flex w-9 h-9 shrink-0 items-center justify-center rounded-xl bg-teal-50/80 border border-teal-100/80 shadow-2xs">
+            <div className="flex w-9 h-9 shrink-0 items-center justify-center rounded-xl bg-[#edf5f2] border border-[#285b63]/20 transition-colors group-hover:bg-[#dcebe5]">
               <Image
                 src="/logo-icon.webp"
                 alt="Mediyaz ART Bank Logo"
@@ -356,29 +359,27 @@ export default function AdminLayoutClient({
 
             {/* Expanded Brand Name & Tag */}
             <div className="flex flex-col min-w-0 overflow-hidden whitespace-nowrap group-data-[collapsible=icon]:hidden">
-              <span className="text-xs font-black tracking-tight text-slate-900 leading-tight truncate">
+              <span className="font-editorial text-[15px] font-semibold tracking-tight text-[#162d34] leading-tight truncate">
                 Mediyaz <span className="text-[#285b63]">ART Bank</span>
               </span>
-              <div className="flex items-center gap-1.5 mt-0.5">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#285b63] font-mono leading-none truncate">
-                  Admin Console
-                </span>
-              </div>
+              <span className="text-[10px] font-semibold tracking-wider text-[#536c72] uppercase leading-none mt-1 truncate">
+                Clinical Admin Console
+              </span>
             </div>
           </Link>
         </SidebarHeader>
-        
+
         {/* Navigation Content */}
-        <SidebarContent className="px-3 group-data-[collapsible=icon]:px-1.5 pt-3 pb-20 space-y-4 group-data-[collapsible=icon]:space-y-2 overflow-x-hidden">
+        <SidebarContent className="px-3 group-data-[collapsible=icon]:px-1.5 pt-4 pb-20 space-y-5 group-data-[collapsible=icon]:space-y-2 overflow-x-hidden">
           {filteredLinks.map((group) => (
             <SidebarGroup key={group.title} className="p-0">
-              <SidebarGroupLabel className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1 truncate whitespace-nowrap group-data-[collapsible=icon]:hidden">
+              <SidebarGroupLabel className="text-[11px] font-semibold tracking-wide text-[#536c72] px-3 mb-1.5 truncate whitespace-nowrap group-data-[collapsible=icon]:hidden">
                 {group.title}
               </SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu className="space-y-1">
                   {group.items.map((item) => {
-                    const isActive = pathname === (basePath + item.href) || pathname === item.href;
+                    const isActive = pathname === basePath + item.href || pathname === item.href;
                     const IconComponent = item.icon;
 
                     return (
@@ -386,19 +387,27 @@ export default function AdminLayoutClient({
                         <SidebarMenuButton
                           isActive={isActive}
                           tooltip={item.label}
-                          className={`w-full min-h-[44px] sm:min-h-[36px] flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-all duration-150 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0 ${
+                          className={`group/nav w-full min-h-[44px] sm:min-h-[38px] flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-all duration-150 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0 ${
                             isActive
-                              ? "bg-[#285b63] text-white font-bold shadow-xs hover:bg-[#204b52] hover:text-white"
-                              : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium"
+                              ? "bg-[#1d3840] text-white font-semibold hover:bg-[#162d34] hover:text-white"
+                              : "text-[#41595f] hover:bg-[#edf5f2] hover:text-[#162d34] font-medium"
                           }`}
                           render={
-                            <Link href={basePath + item.href} aria-label={item.label} className="w-full flex items-center gap-2.5">
+                            <Link
+                              href={basePath + item.href}
+                              aria-label={item.label}
+                              className="w-full flex items-center gap-2.5"
+                            >
                               <IconComponent
                                 className={`w-4 h-4 shrink-0 transition-colors ${
-                                  isActive ? "text-white" : "text-slate-500 group-hover:text-[#285b63]"
+                                  isActive
+                                    ? "text-[#e3c582]"
+                                    : "text-[#536c72] group-hover/nav:text-[#285b63]"
                                 }`}
                               />
-                              <span className="truncate whitespace-nowrap group-data-[collapsible=icon]:hidden flex-1">{item.label}</span>
+                              <span className="truncate whitespace-nowrap group-data-[collapsible=icon]:hidden flex-1">
+                                {item.label}
+                              </span>
                             </Link>
                           }
                         />
@@ -412,27 +421,28 @@ export default function AdminLayoutClient({
         </SidebarContent>
       </Sidebar>
 
-      <SidebarInset className="bg-[#f8fafc] min-w-0 overflow-x-clip">
-        
+      <SidebarInset className="bg-[#f6f8f7] min-w-0 overflow-x-clip">
         {/* Sticky Executive Topbar */}
-        <header className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white/95 backdrop-blur-md px-4 lg:px-6 z-30 sticky top-0 shadow-xs">
-          
+        <header className="flex h-16 shrink-0 items-center justify-between border-b border-[#1d3840]/10 bg-white/95 backdrop-blur-md px-4 lg:px-6 z-30 sticky top-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <SidebarTrigger className="text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg min-h-[44px] min-w-[44px] inline-flex items-center justify-center shrink-0" />
-            <span className="sm:hidden text-xs font-bold text-slate-900 truncate max-w-[140px]">
+            <SidebarTrigger className="text-[#41595f] hover:text-[#162d34] hover:bg-[#edf5f2] rounded-xl min-h-[42px] min-w-[42px] inline-flex items-center justify-center shrink-0 transition-colors" />
+            <span className="sm:hidden text-sm font-semibold text-[#162d34] truncate max-w-[160px]">
               {activeLinkLabel}
             </span>
-            <Separator orientation="vertical" className="h-5 bg-slate-200 hidden sm:block" />
+            <Separator orientation="vertical" className="h-5 bg-[#1d3840]/15 hidden sm:block" />
             <Breadcrumb className="hidden sm:block">
-              <BreadcrumbList className="text-xs font-medium text-slate-500">
+              <BreadcrumbList className="text-xs font-medium text-[#536c72]">
                 <BreadcrumbItem>
-                  <BreadcrumbLink href={`${basePath}/dashboard`} className="hover:text-[#285b63]">
+                  <BreadcrumbLink
+                    href={`${basePath}/dashboard`}
+                    className="hover:text-[#285b63] transition-colors"
+                  >
                     Mediyaz Admin
                   </BreadcrumbLink>
                 </BreadcrumbItem>
-                <BreadcrumbSeparator className="text-slate-300" />
+                <BreadcrumbSeparator className="text-[#536c72]/50" />
                 <BreadcrumbItem>
-                  <BreadcrumbPage className="font-bold text-slate-900">
+                  <BreadcrumbPage className="font-semibold text-[#162d34]">
                     {activeLinkLabel}
                   </BreadcrumbPage>
                 </BreadcrumbItem>
@@ -440,19 +450,18 @@ export default function AdminLayoutClient({
             </Breadcrumb>
           </div>
 
-          {/* Center / Right controls */}
+          {/* Right Controls */}
           <div className="flex items-center gap-2.5 sm:gap-3">
-
             {/* Global Search Trigger (Ctrl+K / ⌘K) */}
             <button
               type="button"
               onClick={() => setIsSearchOpen(true)}
-              className="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80 hover:bg-slate-100 hover:border-slate-300 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-800 text-xs transition-all cursor-pointer shadow-2xs"
-              title="Search donors, clinics, invoices... (Ctrl+K)"
+              className="focus-ring hidden sm:flex min-h-[40px] items-center gap-2.5 px-3.5 py-2 rounded-xl border border-[#1d3840]/15 bg-[#faf7f0]/70 hover:bg-[#edf5f2] hover:border-[#285b63]/35 text-[#41595f] hover:text-[#162d34] text-xs transition-all cursor-pointer"
+              title="Search donors, clinics, invoices… (Ctrl+K)"
             >
-              <Search className="w-3.5 h-3.5 text-slate-400" />
-              <span className="font-medium text-slate-600 dark:text-slate-300">Quick Search...</span>
-              <kbd className="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded shadow-2xs">
+              <Search className="w-3.5 h-3.5 text-[#285b63]" aria-hidden="true" />
+              <span className="font-medium">Quick Search…</span>
+              <kbd className="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-mono text-[#536c72] bg-white border border-[#1d3840]/15 rounded-md">
                 Ctrl K
               </kbd>
             </button>
@@ -462,16 +471,16 @@ export default function AdminLayoutClient({
               type="button"
               onClick={() => setIsSearchOpen(true)}
               aria-label="Open quick search"
-              className="sm:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors"
+              className="focus-ring sm:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#41595f] hover:text-[#162d34] hover:bg-[#edf5f2] transition-colors"
               title="Search (Ctrl+K)"
             >
-              <Search className="w-4 h-4" />
+              <Search className="w-4 h-4" aria-hidden="true" />
             </button>
 
             {/* Notification Bell */}
-            <NotificationBell 
-              initialNotifications={initialNotifications} 
-              initialUnreadCount={initialUnreadCount} 
+            <NotificationBell
+              initialNotifications={initialNotifications}
+              initialUnreadCount={initialUnreadCount}
             />
 
             {/* User Dropdown */}
@@ -481,59 +490,68 @@ export default function AdminLayoutClient({
                 render={
                   <button
                     type="button"
-                    aria-label={session?.user?.name ? `${session.user.name}'s account menu` : "User account menu"}
-                    className="min-h-[44px] min-w-[44px] flex items-center justify-center p-0.5 rounded-full hover:ring-2 hover:ring-[#285b63]/30 transition-all cursor-pointer group"
+                    aria-label={
+                      session?.user?.name
+                        ? `${session.user.name}'s account menu`
+                        : "User account menu"
+                    }
+                    className="focus-ring min-h-[44px] min-w-[44px] flex items-center justify-center p-0.5 rounded-full hover:ring-2 hover:ring-[#285b63]/30 transition-all cursor-pointer group"
                   >
                     {session?.user?.image ? (
                       <img
                         src={session.user.image}
                         alt={session.user.name || "Profile"}
-                        className="w-9 h-9 rounded-full object-cover shadow-xs border border-slate-200 group-hover:scale-105 transition-transform"
+                        className="w-9 h-9 rounded-full object-cover border border-[#1d3840]/15 group-hover:scale-105 transition-transform"
                       />
                     ) : (
-                      <div className="w-9 h-9 rounded-full bg-[#285b63] text-white flex items-center justify-center font-bold text-sm shadow-xs group-hover:scale-105 transition-transform">
+                      <div className="w-9 h-9 rounded-full bg-[#1d3840] text-[#e3c582] flex items-center justify-center font-editorial font-semibold text-sm group-hover:scale-105 transition-transform">
                         {session?.user?.name?.charAt(0).toUpperCase() || "M"}
                       </div>
                     )}
                   </button>
                 }
               />
-              <DropdownMenuContent side="bottom" align="end" className="w-64 rounded-2xl p-2 shadow-xl border-slate-200/90 bg-white">
+              <DropdownMenuContent
+                side="bottom"
+                align="end"
+                className="w-64 rounded-2xl p-2 shadow-xl border-[#1d3840]/15 bg-white"
+              >
                 {/* Account Header */}
-                <div className="p-3 rounded-xl bg-slate-50/90 border border-slate-100 mb-1.5 flex items-center gap-3">
+                <div className="p-3 rounded-xl bg-[#faf7f0] border border-[#1d3840]/10 mb-1.5 flex items-center gap-3">
                   {session?.user?.image ? (
                     <img
                       src={session.user.image}
                       alt={session.user.name || "Profile"}
-                      className="w-10 h-10 rounded-full object-cover border border-slate-200 shadow-2xs shrink-0"
+                      className="w-10 h-10 rounded-full object-cover border border-[#1d3840]/15 shrink-0"
                     />
                   ) : (
-                    <div className="w-10 h-10 rounded-full bg-[#285b63] text-white flex items-center justify-center font-bold text-sm shadow-2xs shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-[#1d3840] text-[#e3c582] flex items-center justify-center font-editorial font-semibold text-sm shrink-0">
                       {session?.user?.name?.charAt(0).toUpperCase() || "M"}
                     </div>
                   )}
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-bold text-slate-900 truncate">
+                    <p className="text-xs font-semibold text-[#162d34] truncate">
                       {session?.user?.name || "Mediyaz Administrator"}
                     </p>
-                    <p className="text-[10px] text-slate-500 font-mono truncate mt-0.5">
-                      {session?.user?.email || "admin@mediyaz.org"}
+                    <p className="text-[11px] text-[#536c72] font-mono truncate mt-0.5">
+                      {session?.user?.email || "admin@mediyazartbank.com"}
                     </p>
                     <div className="mt-1.5">
                       {userRole === "SUPER_ADMIN" ? (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800">
-                          🛡️ Super Admin
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#edf5f2] text-[#1d3840] border border-[#285b63]/20">
+                          <ShieldCheck className="w-3 h-3 text-[#285b63]" aria-hidden="true" />
+                          <span>Super Admin</span>
                         </span>
                       ) : userRole === "ADMIN" ? (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#edf5f2] text-[#285b63] border border-[#285b63]/20">
                           Admin
                         </span>
                       ) : userRole === "MANAGER" ? (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#faf7f0] text-[#1d3840] border border-[#1d3840]/20">
                           Operations Manager
                         </span>
                       ) : (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider bg-teal-50 text-[#285b63] border border-teal-200/70">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#edf5f2] text-[#285b63] border border-[#285b63]/20">
                           {userRole === "DOCTOR" ? "Doctor" : "Clinical Staff"}
                         </span>
                       )}
@@ -544,25 +562,25 @@ export default function AdminLayoutClient({
                 <div className="space-y-0.5">
                   <DropdownMenuItem
                     onClick={() => router.push(`${basePath}/profile`)}
-                    className="cursor-pointer text-xs rounded-xl flex items-center gap-2.5 p-2 font-medium hover:bg-slate-100/80 text-slate-700"
+                    className="cursor-pointer min-h-[38px] text-xs rounded-xl flex items-center gap-2.5 px-2.5 py-2 font-medium hover:bg-[#edf5f2] text-[#162d34]"
                   >
-                    <User2 className="w-4 h-4 text-slate-500" />
+                    <User2 className="w-4 h-4 text-[#536c72]" />
                     <span>My Profile</span>
                   </DropdownMenuItem>
 
                   <DropdownMenuItem
                     onClick={() => router.push(`${basePath}/dashboard`)}
-                    className="cursor-pointer text-xs rounded-xl flex items-center gap-2.5 p-2 font-medium hover:bg-slate-100/80 text-slate-700"
+                    className="cursor-pointer min-h-[38px] text-xs rounded-xl flex items-center gap-2.5 px-2.5 py-2 font-medium hover:bg-[#edf5f2] text-[#162d34]"
                   >
-                    <LayoutDashboard className="w-4 h-4 text-slate-500" />
+                    <LayoutDashboard className="w-4 h-4 text-[#536c72]" />
                     <span>Executive Dashboard</span>
                   </DropdownMenuItem>
 
                   <DropdownMenuItem
                     onClick={() => router.push(`${basePath}/reports`)}
-                    className="cursor-pointer text-xs rounded-xl flex items-center gap-2.5 p-2 font-medium hover:bg-slate-100/80 text-slate-700"
+                    className="cursor-pointer min-h-[38px] text-xs rounded-xl flex items-center gap-2.5 px-2.5 py-2 font-medium hover:bg-[#edf5f2] text-[#162d34]"
                   >
-                    <Sliders className="w-4 h-4 text-slate-500" />
+                    <Sliders className="w-4 h-4 text-[#536c72]" />
                     <span>System Analytics</span>
                   </DropdownMenuItem>
                 </div>
@@ -571,20 +589,18 @@ export default function AdminLayoutClient({
 
                 <DropdownMenuItem
                   onClick={handleLogout}
-                  className="cursor-pointer text-xs rounded-xl flex items-center gap-2.5 p-2 font-medium text-rose-600 hover:bg-rose-50 hover:text-rose-700 focus:bg-rose-50 focus:text-rose-700"
+                  className="cursor-pointer min-h-[38px] text-xs rounded-xl flex items-center gap-2.5 px-2.5 py-2 font-semibold text-[#c53b2c] hover:bg-[#c53b2c]/8 hover:text-[#a82f22] focus:bg-[#c53b2c]/8 focus:text-[#a82f22]"
                 >
-                  <LogOut className="w-4 h-4 text-rose-600" />
+                  <LogOut className="w-4 h-4 text-[#c53b2c]" />
                   <span>Sign Out</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-
           </div>
-
         </header>
 
         {/* Page Content Viewport */}
-        <div className="flex-1 p-4 sm:p-6 w-full min-w-0">
+        <div className="admin-workspace flex-1 p-4 sm:p-6 lg:p-7 w-full max-w-[1600px] mx-auto min-w-0">
           {children}
         </div>
 

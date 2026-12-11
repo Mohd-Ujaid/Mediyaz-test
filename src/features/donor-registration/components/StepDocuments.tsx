@@ -76,10 +76,10 @@ export function StepDocuments({ errors }: { errors?: Record<string, string> }) {
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+        <h3 className="text-lg font-bold text-[#162d34] dark:text-white">
           Document Upload
         </h3>
-        <p className="text-xs text-slate-500 mt-1">
+        <p className="text-xs text-[#536c72] mt-1">
           Upload your photo, Aadhaar card, and signature. Accepted formats: JPG,
           PNG, WEBP (max 10MB each).
         </p>

@@ -1,5 +1,5 @@
-import * as React from "react"
-import { cn } from "@/lib/utils"
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
@@ -10,37 +10,46 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
         {...props}
       />
     </div>
-  )
+  );
 }
 
 function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
       data-slot="table-header"
-      className={cn("[&_tr]:border-b border-slate-200/80 dark:border-slate-800 bg-muted/40", className)}
+      className={cn(
+        "[&_tr]:border-b border-[#1d3840]/12 dark:border-[#1e363c] bg-[#edf5f2]/70 dark:bg-[#172d32]",
+        className
+      )}
       {...props}
     />
-  )
+  );
 }
 
 function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   return (
     <tbody
       data-slot="table-body"
-      className={cn("[&_tr:last-child]:border-0 divide-y divide-slate-100 dark:divide-slate-800/80", className)}
+      className={cn(
+        "[&_tr:last-child]:border-0 divide-y divide-[#1d3840]/10 dark:divide-[#1e363c]",
+        className
+      )}
       {...props}
     />
-  )
+  );
 }
 
 function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   return (
     <tfoot
       data-slot="table-footer"
-      className={cn("border-t bg-muted/50 font-medium [&>tr]:last:border-b-0", className)}
+      className={cn(
+        "border-t border-[#1d3840]/12 bg-[#faf7f0]/70 font-medium [&>tr]:last:border-b-0",
+        className
+      )}
       {...props}
     />
-  )
+  );
 }
 
 function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
@@ -48,12 +57,12 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "border-b border-slate-100 dark:border-slate-800/80 transition-colors hover:bg-muted/30 data-[state=selected]:bg-muted",
+        "border-b border-[#1d3840]/10 dark:border-[#1e363c] transition-colors duration-150 hover:bg-[#faf7f0]/80 dark:hover:bg-[#172d32]/60 data-[state=selected]:bg-[#edf5f2]",
         className
       )}
       {...props}
     />
-  )
+  );
 }
 
 function TableHead({ className, ...props }: React.ComponentProps<"th">) {
@@ -61,12 +70,12 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
     <th
       data-slot="table-head"
       className={cn(
-        "h-11 px-3.5 text-left align-middle font-semibold text-muted-foreground text-[11px] uppercase tracking-wider [&:has([role=checkbox])]:pr-0",
+        "h-11 px-4 text-left align-middle font-semibold text-[#162d34] dark:text-[#cbe0e3] text-xs tracking-wide whitespace-nowrap [&:has([role=checkbox])]:pr-0",
         className
       )}
       {...props}
     />
-  )
+  );
 }
 
 function TableCell({ className, ...props }: React.ComponentProps<"td">) {
@@ -74,22 +83,22 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
     <td
       data-slot="table-cell"
       className={cn(
-        "p-3.5 align-middle text-xs [&:has([role=checkbox])]:pr-0",
+        "px-4 py-3.5 align-middle text-[13px] text-[#162d34] dark:text-[#f4f7f7] [&:has([role=checkbox])]:pr-0",
         className
       )}
       {...props}
     />
-  )
+  );
 }
 
 function TableCaption({ className, ...props }: React.ComponentProps<"caption">) {
   return (
     <caption
       data-slot="table-caption"
-      className={cn("mt-4 text-xs text-muted-foreground", className)}
+      className={cn("mt-4 text-xs text-[#536c72]", className)}
       {...props}
     />
-  )
+  );
 }
 
 export {
@@ -101,4 +110,4 @@ export {
   TableRow,
   TableCell,
   TableCaption,
-}
+};

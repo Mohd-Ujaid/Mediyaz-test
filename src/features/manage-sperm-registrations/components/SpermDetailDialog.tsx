@@ -295,7 +295,7 @@ export default function SpermDetailDialog({
                               ? "bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200"
                               : autoInfo.isEligibleForWaitingForm13
                               ? "bg-amber-50/70 dark:bg-amber-950/20 border-amber-200 ring-1 ring-amber-300"
-                              : "bg-slate-50 dark:bg-slate-900 border-slate-200"
+                              : "bg-[#faf7f0]/70 dark:bg-slate-900 border-[#1d3840]/12"
                           }`}
                         >
                           <div className="flex items-center gap-1.5 font-bold text-[11px]">
@@ -529,8 +529,8 @@ export default function SpermDetailDialog({
                           </div>
                         </div>
                       ) : (
-                        <div className="p-4 rounded-xl border border-dashed bg-muted/30 border-slate-200 dark:border-slate-800 flex items-center gap-2 text-xs">
-                          <AlertCircle className="w-4 h-4 text-slate-400 shrink-0" />
+                        <div className="p-4 rounded-xl border border-dashed bg-muted/30 border-[#1d3840]/12 dark:border-slate-800 flex items-center gap-2 text-xs">
+                          <AlertCircle className="w-4 h-4 text-[#536c72] shrink-0" />
                           <span className="text-muted-foreground font-medium">
                             No Partner Clinic assigned to this donor (hospital is assigned during registration).
                           </span>
@@ -784,7 +784,7 @@ export default function SpermDetailDialog({
                               )}
                             </div>
                           ) : (
-                            <div className="text-slate-600 dark:text-slate-400">
+                            <div className="text-[#41595f] dark:text-[#536c72]">
                               Upload the signed Form 13 PDF to complete this sperm donor clinical file and move to Completed Files.
                             </div>
                           )}
@@ -819,7 +819,7 @@ export default function SpermDetailDialog({
                                 size="sm"
                                 variant="outline"
                                 onClick={() => onOpenForm13Modal(selectedReg)}
-                                className="h-8 rounded-xl text-xs text-slate-700 hover:bg-slate-50"
+                                className="h-8 rounded-xl text-xs text-[#1d3840] hover:bg-[#faf7f0]/70"
                               >
                                 Replace PDF
                               </Button>
@@ -882,7 +882,7 @@ export default function SpermDetailDialog({
                               )}
                             </div>
                           ) : (
-                            <div className="text-slate-600 dark:text-slate-400">
+                            <div className="text-[#41595f] dark:text-[#536c72]">
                               Upload the signed Form 14 screening certificate to accompany this donor file.
                             </div>
                           )}
@@ -909,7 +909,7 @@ export default function SpermDetailDialog({
                               <Button
                                 size="sm"
                                 onClick={() => onPrintForm14(selectedReg)}
-                                className="h-8 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white gap-1.5 shadow-xs"
+                                className="h-8 rounded-xl text-xs font-bold bg-[#1d3840] hover:bg-[#162d34] text-white gap-1.5 shadow-xs"
                               >
                                 <Printer className="w-3.5 h-3.5" /> Print Form 14 PDF
                               </Button>
@@ -917,7 +917,7 @@ export default function SpermDetailDialog({
                                 size="sm"
                                 variant="outline"
                                 onClick={() => onOpenForm14Modal(selectedReg)}
-                                className="h-8 rounded-xl text-xs text-slate-700 hover:bg-slate-50"
+                                className="h-8 rounded-xl text-xs text-[#1d3840] hover:bg-[#faf7f0]/70"
                               >
                                 Replace PDF
                               </Button>
@@ -926,7 +926,7 @@ export default function SpermDetailDialog({
                             <Button
                               size="sm"
                               onClick={() => onOpenForm14Modal(selectedReg)}
-                              className="h-8 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white gap-1.5 shadow-xs"
+                              className="h-8 rounded-xl text-xs font-bold bg-[#1d3840] hover:bg-[#162d34] text-white gap-1.5 shadow-xs"
                             >
                               <Upload className="w-3.5 h-3.5" /> Upload Form 14 PDF
                             </Button>

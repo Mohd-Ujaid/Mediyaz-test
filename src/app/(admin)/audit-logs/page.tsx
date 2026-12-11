@@ -115,7 +115,7 @@ export default function AdminAuditLogsPage() {
     if (a.includes("REJECT") || a.includes("CANCEL") || a.includes("SUSPEND") || a.includes("DELETE")) {
       return "bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800";
     }
-    return "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700";
+    return "bg-[#edf5f2] text-[#1d3840] border-[#1d3840]/12 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700";
   };
 
   const cellPad = tableDensity === "compact" ? "py-2 px-3 text-[11px]" : "py-3.5 px-4 text-xs";
@@ -123,10 +123,10 @@ export default function AdminAuditLogsPage() {
   return (
     <div className="space-y-6 pb-12 max-w-[1600px] mx-auto p-4 md:p-6 lg:p-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1d3840]/12 dark:border-slate-800 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5">
+            <h1 className="text-2xl font-extrabold text-[#162d34] dark:text-white tracking-tight flex items-center gap-2.5">
               <History className="w-7 h-7 text-teal-600" />
               Administrative Activity Audit Trail
             </h1>
@@ -134,7 +134,7 @@ export default function AdminAuditLogsPage() {
               {totalCount} Logs
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-[#536c72] mt-1">
             Forensic trace of doctor assignments, invoice generation, statutory Form 13 uploads, status changes, and client print events.
           </p>
         </div>
@@ -145,7 +145,7 @@ export default function AdminAuditLogsPage() {
             size="sm"
             onClick={loadLogs}
             disabled={loading}
-            className="h-9 px-3 rounded-xl border-slate-200 dark:border-slate-700 text-xs font-medium gap-1.5 cursor-pointer"
+            className="h-9 px-3 rounded-xl border-[#1d3840]/12 dark:border-slate-700 text-xs font-medium gap-1.5 cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-teal-600" : ""}`} />
             Refresh
@@ -157,7 +157,7 @@ export default function AdminAuditLogsPage() {
       <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
         <div className="flex flex-wrap items-center gap-2 flex-1">
           <div className="relative w-full sm:max-w-xs">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#536c72]" />
             <Input
               placeholder="Search by action, actor, details..."
               value={search}
@@ -171,7 +171,7 @@ export default function AdminAuditLogsPage() {
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="absolute right-2.5 top-2.5 text-[#536c72] hover:text-[#41595f] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -185,7 +185,7 @@ export default function AdminAuditLogsPage() {
               setEntityTypeFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium cursor-pointer"
+            className="h-9 px-3 rounded-xl border border-[#1d3840]/12 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium cursor-pointer"
           >
             <option value="ALL">All Modules</option>
             <option value="EggDonorRegistration">Egg Donor Registrations</option>
@@ -197,14 +197,14 @@ export default function AdminAuditLogsPage() {
 
         {/* Density Switcher */}
         <div className="flex items-center self-end md:self-auto gap-2">
-          <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700">
+          <div className="flex items-center bg-[#edf5f2] dark:bg-slate-800 p-0.5 rounded-lg border border-[#1d3840]/12 dark:border-slate-700">
             <button
               type="button"
               onClick={() => setTableDensity("compact")}
               className={`px-2 py-1 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
                 tableDensity === "compact"
                   ? "bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-300 shadow-2xs"
-                  : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+                  : "text-[#536c72] hover:text-[#162d34] dark:hover:text-slate-200"
               }`}
               title="Compact density"
             >
@@ -216,7 +216,7 @@ export default function AdminAuditLogsPage() {
               className={`px-2 py-1 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
                 tableDensity === "comfortable"
                   ? "bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-300 shadow-2xs"
-                  : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+                  : "text-[#536c72] hover:text-[#162d34] dark:hover:text-slate-200"
               }`}
               title="Comfortable density"
             >
@@ -227,35 +227,35 @@ export default function AdminAuditLogsPage() {
       </div>
 
       {/* Main Table */}
-      <Card className="rounded-2xl border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden bg-white dark:bg-slate-950">
+      <Card className="rounded-2xl border-[#1d3840]/12 dark:border-slate-800 shadow-sm overflow-hidden bg-white dark:bg-slate-950">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
-            <thead className="sticky top-0 z-20 backdrop-blur-md bg-slate-50/95 dark:bg-slate-900/95 shadow-2xs border-b border-slate-200 dark:border-slate-800">
-              <tr className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+            <thead className="sticky top-0 z-20 backdrop-blur-md bg-[#edf5f2] dark:bg-slate-900/95 shadow-2xs border-b border-[#1d3840]/12 dark:border-slate-800">
+              <tr className="text-[11px] font-bold text-[#41595f] dark:text-[#536c72] uppercase tracking-wider">
                 <th className={`${cellPad} whitespace-nowrap`}>Event Action</th>
                 <th className={`${cellPad} whitespace-nowrap`}>Module &amp; IP</th>
                 <th className={`${cellPad} whitespace-nowrap`}>Performed By</th>
                 <th className={`${cellPad} whitespace-nowrap`}>Audit Details</th>
                 <th className={`${cellPad} whitespace-nowrap`}>Timestamp</th>
-                <th className={`${cellPad} text-right whitespace-nowrap sticky right-0 bg-slate-50/95 dark:bg-slate-900/95 z-20 shadow-[-4px_0_8px_-2px_rgba(0,0,0,0.06)]`}>
+                <th className={`${cellPad} text-right whitespace-nowrap sticky right-0 bg-[#edf5f2] dark:bg-slate-900/95 z-20 shadow-[-4px_0_8px_-2px_rgba(0,0,0,0.06)]`}>
                   Actions
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-900">
+            <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-900">
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="py-16 text-center text-slate-400">
+                  <td colSpan={6} className="py-16 text-center text-[#536c72]">
                     <Loader2 className="w-7 h-7 animate-spin mx-auto mb-2 text-teal-600" />
                     Loading audit trail activities...
                   </td>
                 </tr>
               ) : logs.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-16 text-center text-slate-400">
-                    <AlertCircle className="w-8 h-8 mx-auto mb-2 text-slate-300 dark:text-slate-700" />
-                    <div className="font-semibold text-slate-700 dark:text-slate-300">No activity logs recorded yet.</div>
-                    <div className="text-xs text-slate-500 mt-1">Actions performed on registrations, doctors, and invoices will be logged here.</div>
+                  <td colSpan={6} className="py-16 text-center text-[#536c72]">
+                    <AlertCircle className="w-8 h-8 mx-auto mb-2 text-slate-300 dark:text-[#1d3840]" />
+                    <div className="font-semibold text-[#1d3840] dark:text-slate-300">No activity logs recorded yet.</div>
+                    <div className="text-xs text-[#536c72] mt-1">Actions performed on registrations, doctors, and invoices will be logged here.</div>
                   </td>
                 </tr>
               ) : (
@@ -264,7 +264,7 @@ export default function AdminAuditLogsPage() {
                   return (
                     <tr
                       key={log._id}
-                      className="group/row hover:bg-slate-50/70 dark:hover:bg-slate-900/50 transition-colors"
+                      className="group/row hover:bg-[#faf7f0]/70 dark:hover:bg-slate-900/50 transition-colors"
                     >
                       <td className={`${cellPad} whitespace-nowrap`}>
                         <div className="flex items-center gap-1.5">
@@ -278,16 +278,16 @@ export default function AdminAuditLogsPage() {
                       </td>
 
                       <td className={`${cellPad} whitespace-nowrap`}>
-                        <div className="font-semibold text-slate-800 dark:text-slate-200">
+                        <div className="font-semibold text-[#162d34] dark:text-slate-200">
                           {log.entityType || "General"}
                         </div>
-                        <div className="text-[10px] text-slate-400 font-mono">
+                        <div className="text-[10px] text-[#536c72] font-mono">
                           {log.ipAddress || "127.0.0.1"}
                         </div>
                       </td>
 
                       <td className={`${cellPad} whitespace-nowrap`}>
-                        <div className="font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                        <div className="font-semibold text-[#162d34] dark:text-slate-100 flex items-center gap-1.5">
                           <div className="w-5 h-5 rounded-full bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300 flex items-center justify-center text-[10px] font-bold">
                             {(log.performedBy || "A")[0].toUpperCase()}
                           </div>
@@ -296,14 +296,14 @@ export default function AdminAuditLogsPage() {
                       </td>
 
                       <td className={`${cellPad} max-w-md`}>
-                        <p className="line-clamp-2 text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
+                        <p className="line-clamp-2 text-[#1d3840] dark:text-slate-300 leading-relaxed font-sans">
                           {log.details}
                         </p>
                       </td>
 
-                      <td className={`${cellPad} whitespace-nowrap text-slate-600 dark:text-slate-400 font-mono text-[11px]`}>
+                      <td className={`${cellPad} whitespace-nowrap text-[#41595f] dark:text-[#536c72] font-mono text-[11px]`}>
                         <div className="flex items-center gap-1.5">
-                          <Clock className="w-3 h-3 text-slate-400" />
+                          <Clock className="w-3 h-3 text-[#536c72]" />
                           <span>
                             {new Date(log.createdAt).toLocaleDateString("en-IN", {
                               day: "2-digit",
@@ -317,7 +317,7 @@ export default function AdminAuditLogsPage() {
                       </td>
 
                       <td
-                        className={`${cellPad} text-right whitespace-nowrap sticky right-0 z-10 shadow-[-4px_0_8px_-2px_rgba(0,0,0,0.06)] bg-white group-hover/row:bg-slate-50 dark:bg-slate-950 dark:group-hover/row:bg-slate-900`}
+                        className={`${cellPad} text-right whitespace-nowrap sticky right-0 z-10 shadow-[-4px_0_8px_-2px_rgba(0,0,0,0.06)] bg-white group-hover/row:bg-[#faf7f0]/70 dark:bg-slate-950 dark:group-hover/row:bg-slate-900`}
                       >
                         <Button
                           size="sm"
@@ -326,7 +326,7 @@ export default function AdminAuditLogsPage() {
                             setSelectedLog(log);
                             setIsDetailOpen(true);
                           }}
-                          className="rounded-xl h-7 px-2.5 text-[11px] gap-1 font-semibold border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-teal-50 hover:text-teal-700 dark:hover:bg-teal-950/50 cursor-pointer"
+                          className="rounded-xl h-7 px-2.5 text-[11px] gap-1 font-semibold border-[#1d3840]/12 dark:border-slate-800 text-[#1d3840] dark:text-slate-300 hover:bg-teal-50 hover:text-teal-700 dark:hover:bg-teal-950/50 cursor-pointer"
                         >
                           <Eye className="w-3 h-3 text-teal-600" />
                           Inspect Values
@@ -360,9 +360,9 @@ export default function AdminAuditLogsPage() {
 
       {/* Audit Log Values Inspector Modal */}
       <Dialog open={isDetailOpen} onOpenChange={setIsDetailOpen}>
-        <DialogContent className="sm:max-w-2xl rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-6 shadow-xl">
+        <DialogContent className="sm:max-w-2xl rounded-2xl bg-white dark:bg-slate-950 border border-[#1d3840]/12 dark:border-slate-800 p-6 shadow-xl">
           <DialogHeader>
-            <DialogTitle className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <DialogTitle className="text-base font-bold text-[#162d34] dark:text-white flex items-center gap-2">
               <ShieldAlert className="w-5 h-5 text-teal-600" />
               Audit Log Details Inspector
             </DialogTitle>
@@ -374,25 +374,25 @@ export default function AdminAuditLogsPage() {
           {selectedLog && (
             <div className="space-y-4 pt-3 text-xs">
               {/* Event Metadata */}
-              <div className="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 space-y-3">
+              <div className="bg-[#faf7f0]/70 dark:bg-slate-900/60 p-4 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 space-y-3">
                 <div className="grid grid-cols-3 gap-3 text-[11px]">
                   <div>
-                    <span className="font-semibold text-slate-400 uppercase tracking-wider text-[10px]">Action</span>
-                    <p className="font-bold text-slate-900 dark:text-white mt-0.5">{selectedLog.action}</p>
+                    <span className="font-semibold text-[#536c72] uppercase tracking-wider text-[10px]">Action</span>
+                    <p className="font-bold text-[#162d34] dark:text-white mt-0.5">{selectedLog.action}</p>
                   </div>
                   <div>
-                    <span className="font-semibold text-slate-400 uppercase tracking-wider text-[10px]">Performed By</span>
-                    <p className="font-bold text-slate-900 dark:text-white mt-0.5">{selectedLog.performedBy}</p>
+                    <span className="font-semibold text-[#536c72] uppercase tracking-wider text-[10px]">Performed By</span>
+                    <p className="font-bold text-[#162d34] dark:text-white mt-0.5">{selectedLog.performedBy}</p>
                   </div>
                   <div>
-                    <span className="font-semibold text-slate-400 uppercase tracking-wider text-[10px]">Entity Type</span>
-                    <p className="font-bold text-slate-900 dark:text-white mt-0.5 font-mono">{selectedLog.entityType}</p>
+                    <span className="font-semibold text-[#536c72] uppercase tracking-wider text-[10px]">Entity Type</span>
+                    <p className="font-bold text-[#162d34] dark:text-white mt-0.5 font-mono">{selectedLog.entityType}</p>
                   </div>
                 </div>
 
                 <div>
-                  <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Trace Description</span>
-                  <p className="text-xs text-slate-800 dark:text-slate-200 leading-relaxed bg-white dark:bg-slate-950 p-3 rounded-lg border border-slate-200 dark:border-slate-800 mt-1">
+                  <span className="text-[10px] font-semibold text-[#536c72] uppercase tracking-wider">Trace Description</span>
+                  <p className="text-xs text-[#162d34] dark:text-slate-200 leading-relaxed bg-white dark:bg-slate-950 p-3 rounded-lg border border-[#1d3840]/12 dark:border-slate-800 mt-1">
                     {selectedLog.details}
                   </p>
                 </div>
@@ -403,7 +403,7 @@ export default function AdminAuditLogsPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Old State Value</span>
+                      <span className="text-[10px] font-bold text-[#536c72] uppercase tracking-wider">Old State Value</span>
                       {selectedLog.oldValue !== undefined && (
                         <button
                           type="button"
@@ -445,7 +445,7 @@ export default function AdminAuditLogsPage() {
                 </div>
               )}
 
-              <div className="flex justify-end pt-3 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex justify-end pt-3 border-t border-[#1d3840]/10 dark:border-slate-800">
                 <Button
                   onClick={() => setIsDetailOpen(false)}
                   className="rounded-xl h-9 text-xs font-bold bg-teal-600 hover:bg-teal-500 text-white px-5 cursor-pointer"

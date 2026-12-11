@@ -23,7 +23,7 @@ const TiptapEditor = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="min-h-[420px] rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center justify-center text-xs text-slate-400">
+      <div className="min-h-[420px] rounded-2xl border border-[#1d3840]/12 dark:border-slate-800 flex items-center justify-center text-xs text-[#536c72]">
         Loading Tiptap Editor Suite...
       </div>
     ),
@@ -247,12 +247,12 @@ export default function AdminBlogPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Clinical Editorial Suite</h1>
+            <h1 className="text-2xl font-bold text-[#162d34] dark:text-white">Clinical Editorial Suite</h1>
             <span className="rounded-full bg-teal-100 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 text-[10px] font-bold px-2 py-0.5 border border-teal-200">
               Tiptap 3.x Engine
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[#536c72] mt-0.5">
             Full-featured WYSIWYG clinical article editor with ART Act 2021 compliance callouts &amp; live SERP preview.
           </p>
         </div>
@@ -261,11 +261,11 @@ export default function AdminBlogPage() {
             href={process.env.NEXT_PUBLIC_USER_APP_URL || "https://mediyaz-art-bank.vercel.app/blogs"}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:text-teal-700 hover:border-teal-300 text-xs font-bold transition shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-900 text-[#1d3840] dark:text-slate-200 hover:text-teal-700 hover:border-teal-300 text-xs font-bold transition shadow-2xs"
           >
             <Globe className="w-3.5 h-3.5 text-teal-600" />
             <span>View Public Blog</span>
-            <ExternalLink className="w-3 h-3 text-slate-400" />
+            <ExternalLink className="w-3 h-3 text-[#536c72]" />
           </a>
           <Button onClick={loadArticles} variant="outline" className="rounded-xl text-xs gap-1">
             <RefreshCw className="w-3.5 h-3.5" /> Refresh Articles
@@ -277,14 +277,14 @@ export default function AdminBlogPage() {
       </div>
 
       {showModal && (
-        <Card className="rounded-3xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-6 sm:p-8 space-y-6 shadow-xl">
-          <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+        <Card className="rounded-3xl border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 p-6 sm:p-8 space-y-6 shadow-xl">
+          <div className="flex items-center justify-between pb-4 border-b border-[#1d3840]/10 dark:border-slate-800">
             <div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h3 className="text-lg font-bold text-[#162d34] dark:text-white flex items-center gap-2">
                 <Edit className="w-4 h-4 text-teal-600" />
                 {isEditing ? "Edit Clinical Article" : "Compose New Clinical Article"}
               </h3>
-              <p className="text-xs text-slate-500">Live MongoDB synchronization across Mediyaz User &amp; Admin portals.</p>
+              <p className="text-xs text-[#536c72]">Live MongoDB synchronization across Mediyaz User &amp; Admin portals.</p>
             </div>
             <div className="flex items-center gap-2">
               <Button
@@ -312,7 +312,7 @@ export default function AdminBlogPage() {
             {/* Title & Category */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="md:col-span-2">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                <label className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                   Article Title <span className="text-rose-500">*</span>
                 </label>
                 <Input
@@ -332,13 +332,13 @@ export default function AdminBlogPage() {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                <label className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                   Clinical Taxonomy / Category
                 </label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full h-11 px-3 mt-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-medium bg-white dark:bg-slate-900"
+                  className="w-full h-11 px-3 mt-1.5 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 text-xs font-medium bg-white dark:bg-slate-900"
                 >
                   {CLINICAL_CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -352,11 +352,11 @@ export default function AdminBlogPage() {
             {/* Status & Cover Image */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Publishing Status</label>
+                <label className="text-xs font-bold text-[#1d3840] dark:text-slate-300">Publishing Status</label>
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value as "DRAFT" | "PUBLISHED")}
-                  className="w-full h-11 px-3 mt-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-medium bg-white dark:bg-slate-900"
+                  className="w-full h-11 px-3 mt-1.5 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 text-xs font-medium bg-white dark:bg-slate-900"
                 >
                   <option value="PUBLISHED">Published (Live on Public Portal)</option>
                   <option value="DRAFT">Draft (Internal Only)</option>
@@ -365,7 +365,7 @@ export default function AdminBlogPage() {
 
               <div className="md:col-span-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                  <label className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                     Cover Image (URL or ImageKit CDN)
                   </label>
                   <button
@@ -396,7 +396,7 @@ export default function AdminBlogPage() {
 
             {/* Tags */}
             <div>
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <label className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                 Medical &amp; Statutory Tags (Type &amp; Press Enter)
               </label>
               <Input
@@ -411,13 +411,13 @@ export default function AdminBlogPage() {
                   {tags.map((tag) => (
                     <span
                       key={tag}
-                      className="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700"
+                      className="inline-flex items-center gap-1 bg-[#edf5f2] dark:bg-slate-800 text-[#1d3840] dark:text-slate-300 text-xs font-medium px-2.5 py-1 rounded-lg border border-[#1d3840]/12 dark:border-slate-700"
                     >
                       #{tag}
                       <button
                         type="button"
                         onClick={() => removeTag(tag)}
-                        className="text-slate-400 hover:text-rose-500 cursor-pointer"
+                        className="text-[#536c72] hover:text-rose-500 cursor-pointer"
                       >
                         <X className="w-3 h-3" />
                       </button>
@@ -429,7 +429,7 @@ export default function AdminBlogPage() {
 
             {/* Tiptap WYSIWYG Editor Suite */}
             <div className="pt-2">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-2">
+              <label className="text-xs font-bold text-[#1d3840] dark:text-slate-300 block mb-2">
                 Article Body Content (Interactive Tiptap WYSIWYG)
               </label>
               <TiptapEditor
@@ -441,23 +441,23 @@ export default function AdminBlogPage() {
             </div>
 
             {/* Live Google Search Snippet Preview */}
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-400 mb-2">
+            <div className="p-4 rounded-2xl bg-[#faf7f0]/70 dark:bg-slate-900 border border-[#1d3840]/12 dark:border-slate-800">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#41595f] dark:text-[#536c72] mb-2">
                 <Globe className="w-3.5 h-3.5 text-teal-600" />
                 <span>Google SERP Live Snippet Preview</span>
               </div>
-              <div className="bg-white dark:bg-slate-950 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 font-sans">
-                <div className="text-[11px] text-slate-500 truncate flex items-center gap-1">
+              <div className="bg-white dark:bg-slate-950 p-4 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 font-sans">
+                <div className="text-[11px] text-[#536c72] truncate flex items-center gap-1">
                   <span>https://mediyaz-art-bank.vercel.app</span>
                   <span>›</span>
                   <span>blogs</span>
                   <span>›</span>
-                  <span className="text-slate-700 dark:text-slate-300 font-semibold">{generatedSlug || "article-slug"}</span>
+                  <span className="text-[#1d3840] dark:text-slate-300 font-semibold">{generatedSlug || "article-slug"}</span>
                 </div>
                 <h4 className="text-base text-blue-700 dark:text-blue-400 hover:underline cursor-pointer font-medium mt-1 truncate">
                   {title || "Article Title | Mediyaz ART Bank"}
                 </h4>
-                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                <p className="text-xs text-[#41595f] dark:text-[#536c72] mt-1 line-clamp-2 leading-relaxed">
                   {plainTextContent.slice(0, 160) ||
                     "Expert clinical articles on Assisted Reproductive Technology (ART) regulations, gamete cryopreservation protocols, donor health safeguards, and genetic screening in India."}
                   ...
@@ -466,7 +466,7 @@ export default function AdminBlogPage() {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex gap-2 justify-end pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex gap-2 justify-end pt-3 border-t border-[#1d3840]/10 dark:border-slate-800">
               <Button
                 type="button"
                 variant="outline"
@@ -478,11 +478,9 @@ export default function AdminBlogPage() {
               <Button
                 id="publish-article-submit-btn"
                 type="submit"
-                onClick={handleSaveArticle}
                 disabled={saving}
-                className="rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs px-6 font-bold shadow-sm cursor-pointer"
               >
-                {saving ? "Saving to MongoDB..." : isEditing ? "Update Article" : "Publish Article"}
+                {saving ? "Saving Article…" : isEditing ? "Update Article" : "Publish Article"}
               </Button>
             </div>
           </form>
@@ -490,28 +488,33 @@ export default function AdminBlogPage() {
       )}
 
 
-      <Card className="rounded-2xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-6">
+      <Card className="p-6">
         {loading ? (
-          <div className="text-center py-12 text-slate-500 text-xs">Loading live articles from MongoDB...</div>
+          <div className="text-center py-12 text-[#536c72] text-sm">Loading published articles…</div>
+        ) : articles.length === 0 ? (
+          <div className="text-center py-14 text-[#536c72] space-y-1.5">
+            <p className="text-sm font-semibold text-[#162d34]">No articles published yet</p>
+            <p className="text-xs">Create a new clinical guide or regulatory article to publish on the Mediyaz portal.</p>
+          </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 dark:bg-slate-900 text-slate-500 font-semibold border-b border-slate-200 dark:border-slate-800">
+              <thead className="bg-[#edf5f2] text-[#162d34] font-semibold border-b border-[#1d3840]/12">
                 <tr>
-                  <th className="p-3">Article Title</th>
-                  <th className="p-3">Category</th>
-                  <th className="p-3">Author</th>
-                  <th className="p-3">Published Date</th>
-                  <th className="p-3 text-right">Actions</th>
+                  <th className="p-3.5">Article Title</th>
+                  <th className="p-3.5">Category</th>
+                  <th className="p-3.5">Author</th>
+                  <th className="p-3.5">Published Date</th>
+                  <th className="p-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-[#1d3840]/10">
                 {articles.map((art) => (
-                  <tr key={art._id} className="hover:bg-slate-50/50 dark:hover:bg-slate-900/50">
-                    <td className="p-3 font-semibold text-slate-900 dark:text-white">{art.title}</td>
-                    <td className="p-3 text-slate-600">{art.category}</td>
-                    <td className="p-3 text-slate-600">{art.author?.name || "Dr. Elena Rostova"}</td>
-                    <td className="p-3 text-slate-400">{new Date(art.createdAt).toLocaleDateString()}</td>
+                  <tr key={art._id} className="hover:bg-[#faf7f0]/70 transition-colors">
+                    <td className="p-3.5 font-semibold text-[#162d34]">{art.title}</td>
+                    <td className="p-3.5 text-[#41595f]">{art.category}</td>
+                    <td className="p-3.5 text-[#41595f]">{art.author?.name || "Mediyaz Clinical Editorial Board"}</td>
+                    <td className="p-3 text-[#536c72]">{new Date(art.createdAt).toLocaleDateString()}</td>
                     <td className="p-3 text-right">
                       <div className="flex justify-end">
                         <DropdownMenu>
@@ -520,7 +523,7 @@ export default function AdminBlogPage() {
                               <Button
                                 size="sm"
                                 variant="ghost"
-                                className="h-8 w-8 p-0 rounded-lg text-slate-500 hover:text-foreground hover:bg-slate-100 dark:hover:bg-slate-800"
+                                className="h-8 w-8 p-0 rounded-lg text-[#536c72] hover:text-foreground hover:bg-[#edf5f2] dark:hover:bg-slate-800"
                                 title="Actions"
                               >
                                 <MoreHorizontal className="w-4 h-4" />

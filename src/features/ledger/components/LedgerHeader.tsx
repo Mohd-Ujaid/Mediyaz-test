@@ -47,21 +47,21 @@ export function LedgerHeader({
 }: LedgerHeaderProps) {
   return (
     <>
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-[#1d3840]/12 dark:border-slate-800 shadow-sm">
         <div className="flex items-center gap-3.5">
           <div className="h-12 w-12 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-600 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
             <BookOpen className="h-6 w-6" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+              <h1 className="text-2xl font-bold tracking-tight text-[#162d34] dark:text-slate-100">
                 Clinic &amp; Donor Accounts Ledger
               </h1>
               <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                 General Ledger
               </span>
             </div>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-sm text-[#536c72] dark:text-[#536c72] mt-0.5">
               Comprehensive ledger tracking: received vs pending payments per clinic, and individual donor compensation.
             </p>
           </div>
@@ -81,7 +81,7 @@ export function LedgerHeader({
             <Button
               onClick={onDownloadAllPdfs}
               disabled={isDownloadingZip || loading || clinicCount === 0}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 gap-2 font-semibold h-10 px-4 cursor-pointer"
+              className="bg-[#1d3840] hover:bg-[#162d34] text-white shadow-md shadow-indigo-600/20 gap-2 font-semibold h-10 px-4 cursor-pointer"
               title="Download all matching invoice PDFs in a single click"
             >
               {isDownloadingZip ? (
@@ -116,7 +116,7 @@ export function LedgerHeader({
             size="sm"
             onClick={() => onDownloadPdf(activeTab)}
             disabled={pdfGenerating || loading}
-            className="border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 gap-1.5 h-10"
+            className="border-[#1d3840]/12 dark:border-slate-700 text-[#1d3840] dark:text-slate-300 gap-1.5 h-10"
             title="Download PDF statement file directly"
           >
             <Download className={`h-4 w-4 text-emerald-600 ${pdfGenerating ? "animate-bounce" : ""}`} />
@@ -128,7 +128,7 @@ export function LedgerHeader({
             size="sm"
             onClick={onRefresh}
             disabled={loading}
-            className="border-slate-200 dark:border-slate-700 gap-1.5 h-10"
+            className="border-[#1d3840]/12 dark:border-slate-700 gap-1.5 h-10"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             Refresh
@@ -138,7 +138,7 @@ export function LedgerHeader({
             variant="outline"
             size="sm"
             onClick={onExportExcel}
-            className="border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 gap-1.5 h-10"
+            className="border-[#1d3840]/12 dark:border-slate-700 text-[#1d3840] dark:text-slate-300 gap-1.5 h-10"
           >
             <FileSpreadsheet className="h-4 w-4" />
             Export Excel
@@ -146,18 +146,18 @@ export function LedgerHeader({
         </div>
       </div>
 
-      <div className="flex border-b border-slate-200 dark:border-slate-800">
+      <div className="flex border-b border-[#1d3840]/12 dark:border-slate-800">
         <button
           onClick={() => setActiveTab("clinic")}
           className={`flex items-center gap-2.5 px-6 py-3.5 font-bold text-sm border-b-2 transition-all ${
             activeTab === "clinic"
               ? "border-emerald-600 text-emerald-600 dark:text-emerald-400"
-              : "border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-200"
+              : "border-transparent text-[#536c72] hover:text-[#162d34] dark:hover:text-slate-200"
           }`}
         >
           <Building2 className="h-4 w-4" />
           Clinic Ledger (According to Clinic)
-          <span className="ml-1.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+          <span className="ml-1.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-[#edf5f2] dark:bg-slate-800 text-[#1d3840] dark:text-slate-300">
             {clinicCount}
           </span>
         </button>
@@ -167,12 +167,12 @@ export function LedgerHeader({
           className={`flex items-center gap-2.5 px-6 py-3.5 font-bold text-sm border-b-2 transition-all ${
             activeTab === "donor"
               ? "border-emerald-600 text-emerald-600 dark:text-emerald-400"
-              : "border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-200"
+              : "border-transparent text-[#536c72] hover:text-[#162d34] dark:hover:text-slate-200"
           }`}
         >
           <Users className="h-4 w-4" />
           Donor Ledger (According to Donor)
-          <span className="ml-1.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+          <span className="ml-1.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-[#edf5f2] dark:bg-slate-800 text-[#1d3840] dark:text-slate-300">
             {donorCount}
           </span>
         </button>

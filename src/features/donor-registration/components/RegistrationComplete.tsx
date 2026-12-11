@@ -48,7 +48,7 @@ export function RegistrationComplete({ id }: RegistrationCompleteProps) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-4">
         <div className="w-10 h-10 border-4 border-t-blue-500 rounded-full animate-spin" />
-        <p className="text-xs text-slate-500 font-semibold">Generating your registration certificate...</p>
+        <p className="text-xs text-[#536c72] font-semibold">Generating your registration certificate...</p>
       </div>
     );
   }
@@ -57,7 +57,7 @@ export function RegistrationComplete({ id }: RegistrationCompleteProps) {
     return (
       <div className="text-center py-20">
         <h3 className="text-lg font-bold text-red-500">Registration Not Found</h3>
-        <p className="text-xs text-slate-500 mt-1">We couldn&apos;t retrieve this registration profile.</p>
+        <p className="text-xs text-[#536c72] mt-1">We couldn&apos;t retrieve this registration profile.</p>
         <Button onClick={() => router.push("/")} className="mt-4 rounded-xl text-xs">
           Return to Home
         </Button>
@@ -69,7 +69,7 @@ export function RegistrationComplete({ id }: RegistrationCompleteProps) {
 
   return (
     <div className="container mx-auto px-4 py-12 max-w-2xl">
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-8 md:p-10 shadow-lg text-center space-y-6">
+      <div className="rounded-2xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 p-8 md:p-10 shadow-lg text-center space-y-6">
         
         {/* Success Icon */}
         <div className="mx-auto w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/10">
@@ -78,30 +78,30 @@ export function RegistrationComplete({ id }: RegistrationCompleteProps) {
 
         {/* Heading */}
         <div className="space-y-2">
-          <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-[#162d34] dark:text-white">
             Registration Submitted Successfully!
           </h2>
-          <p className="text-xs text-slate-500 max-w-md mx-auto">
+          <p className="text-xs text-[#536c72] max-w-md mx-auto">
             Your application is now securely registered at the Mediyaz ART Bank Donor Registry database.
           </p>
         </div>
 
         {/* Info Box */}
-        <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-left space-y-3 font-mono text-xs">
+        <div className="p-4 rounded-xl bg-[#faf7f0]/70 dark:bg-slate-900 border border-[#1d3840]/12 dark:border-slate-800 text-left space-y-3 font-mono text-xs">
           <div className="flex justify-between border-b pb-1.5">
-            <span className="text-slate-500">Registration ID</span>
-            <span className="font-bold text-slate-800 dark:text-slate-200">{reg.registrationId}</span>
+            <span className="text-[#536c72]">Registration ID</span>
+            <span className="font-bold text-[#162d34] dark:text-slate-200">{reg.registrationId}</span>
           </div>
           <div className="flex justify-between border-b pb-1.5">
-            <span className="text-slate-500">Donor Program</span>
+            <span className="text-[#536c72]">Donor Program</span>
             <span className="font-bold capitalize">{reg.donorType} Donor</span>
           </div>
           <div className="flex justify-between border-b pb-1.5">
-            <span className="text-slate-500">FullName</span>
+            <span className="text-[#536c72]">FullName</span>
             <span className="font-bold">{reg.personalInfo?.fullName}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-slate-500">Status</span>
+            <span className="text-[#536c72]">Status</span>
             <span className="text-blue-600 font-bold">UNDER REVIEW</span>
           </div>
         </div>

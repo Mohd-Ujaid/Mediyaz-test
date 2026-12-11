@@ -79,7 +79,7 @@ export function DocumentStatusModal({
 
                   <div className="text-right">
                     <span
-                      className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-black ${
+                      className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold ${
                         uploadedCount === totalDocs
                           ? "bg-emerald-600 text-white"
                           : uploadedCount >= 5
@@ -171,7 +171,7 @@ export function DocumentStatusModal({
                                 <div className="font-bold text-foreground text-xs flex items-center gap-1.5">
                                   <span>{doc.name}</span>
                                   {doc.isSystemPdf && (
-                                    <span className="px-1.5 py-0.2 bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300 rounded text-[9px] font-black uppercase tracking-wider">
+                                    <span className="px-1.5 py-0.2 bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300 rounded text-[9px] font-bold uppercase tracking-wider">
                                       Official PDF
                                     </span>
                                   )}
@@ -225,7 +225,7 @@ export function DocumentStatusModal({
                                   {doc.isSystemPdf ? (
                                     <button
                                       onClick={() => onPrintRegistration(selectedReg)}
-                                      className="px-2 py-1 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-muted flex items-center gap-1 font-semibold text-[11px] border"
+                                      className="px-2 py-1 rounded-lg text-[#1d3840] dark:text-slate-200 hover:bg-muted flex items-center gap-1 font-semibold text-[11px] border"
                                       title="Print Registration Documents"
                                     >
                                       <Printer className="w-3.5 h-3.5 text-teal-600" />
@@ -234,7 +234,7 @@ export function DocumentStatusModal({
                                   ) : (
                                     <button
                                       onClick={() => onDownloadSingleFile(doc.url!, doc.fileName || `${doc.name}.pdf`)}
-                                      className="px-2 py-1 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-muted flex items-center gap-1 font-semibold text-[11px] border"
+                                      className="px-2 py-1 rounded-lg text-[#1d3840] dark:text-slate-200 hover:bg-muted flex items-center gap-1 font-semibold text-[11px] border"
                                       title="Download File"
                                     >
                                       <Download className="w-3.5 h-3.5 text-teal-600" />

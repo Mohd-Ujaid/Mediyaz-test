@@ -216,7 +216,7 @@ export default function AdminInquiriesPage() {
       case "Rejected":
         return "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300";
       default:
-        return "bg-slate-100 text-slate-800 dark:bg-slate-900 dark:text-slate-300";
+        return "bg-[#edf5f2] text-[#162d34] dark:bg-slate-900 dark:text-slate-300";
     }
   };
 
@@ -224,12 +224,12 @@ export default function AdminInquiriesPage() {
     <div className="space-y-6 pb-12">
       
       {/* Page Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#1d3840]/12 dark:border-slate-800 pb-5">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-2xl font-extrabold text-[#162d34] dark:text-white tracking-tight">
             Donor Inquiry Management
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-[#536c72] mt-1">
             Review initial queries, track contact outcomes, schedule consultations, and convert inquiries to full donor registrations.
           </p>
         </div>
@@ -237,26 +237,26 @@ export default function AdminInquiriesPage() {
 
       {/* Inquiries Metric Strip */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card className="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs hover:border-slate-300 transition-colors">
+        <Card className="p-4 rounded-2xl border border-[#1d3840]/12 dark:border-slate-800 shadow-2xs hover:border-slate-300 transition-colors">
           <div className="text-[11px] font-semibold text-teal-600 uppercase tracking-wider">Total Inquiries</div>
           <div className="text-2xl sm:text-3xl font-bold mt-2 text-foreground tabular-nums tracking-tight">{inquiries.length}</div>
           <p className="text-[11px] text-muted-foreground mt-0.5">Prospective donor leads</p>
         </Card>
-        <Card className="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs hover:border-slate-300 transition-colors">
+        <Card className="p-4 rounded-2xl border border-[#1d3840]/12 dark:border-slate-800 shadow-2xs hover:border-slate-300 transition-colors">
           <div className="text-[11px] font-semibold text-rose-600 uppercase tracking-wider">Egg Donor Leads</div>
           <div className="text-2xl sm:text-3xl font-bold text-rose-600 mt-2 tabular-nums tracking-tight">
             {inquiries.filter((i) => i.donationInterest === "egg").length}
           </div>
           <p className="text-[11px] text-muted-foreground mt-0.5">Oocyte inquiries received</p>
         </Card>
-        <Card className="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs hover:border-slate-300 transition-colors">
+        <Card className="p-4 rounded-2xl border border-[#1d3840]/12 dark:border-slate-800 shadow-2xs hover:border-slate-300 transition-colors">
           <div className="text-[11px] font-semibold text-blue-600 uppercase tracking-wider">Sperm Donor Leads</div>
           <div className="text-2xl sm:text-3xl font-bold text-blue-600 mt-2 tabular-nums tracking-tight">
             {inquiries.filter((i) => i.donationInterest === "sperm").length}
           </div>
           <p className="text-[11px] text-muted-foreground mt-0.5">Semen inquiries received</p>
         </Card>
-        <Card className="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs hover:border-slate-300 transition-colors">
+        <Card className="p-4 rounded-2xl border border-[#1d3840]/12 dark:border-slate-800 shadow-2xs hover:border-slate-300 transition-colors">
           <div className="text-[11px] font-semibold text-emerald-600 uppercase tracking-wider">Active Pipeline</div>
           <div className="text-2xl sm:text-3xl font-bold text-emerald-600 mt-2 tabular-nums tracking-tight">
             {inquiries.filter((i) => i.status !== "Rejected" && i.status !== "Registered").length}
@@ -266,11 +266,11 @@ export default function AdminInquiriesPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <Card className="rounded-2xl border-slate-200 dark:border-slate-800 p-4 shadow-sm bg-white dark:bg-slate-950">
+      <Card className="rounded-2xl border-[#1d3840]/12 dark:border-slate-800 p-4 shadow-sm bg-white dark:bg-slate-950">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
           {/* Search bar */}
           <div className="relative col-span-1 sm:col-span-2">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#536c72]" />
             <Input
               placeholder="Search Name, Phone, Email, City..."
               value={search}
@@ -284,7 +284,7 @@ export default function AdminInquiriesPage() {
             <select
               value={interestFilter}
               onChange={(e) => setInterestFilter(e.target.value)}
-              className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-1 focus:ring-teal-500"
+              className="w-full h-9 px-3 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-1 focus:ring-teal-500"
             >
               <option value="">All Interests</option>
               <option value="sperm">Sperm Donors</option>
@@ -297,7 +297,7 @@ export default function AdminInquiriesPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-1 focus:ring-teal-500"
+              className="w-full h-9 px-3 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-1 focus:ring-teal-500"
             >
               <option value="">All Statuses</option>
               {STATUS_FLOW.map(s => <option key={s} value={s}>{s}</option>)}
@@ -307,15 +307,15 @@ export default function AdminInquiriesPage() {
       </Card>
 
       {/* Inquiries List */}
-      <Card className="rounded-2xl border-slate-200 dark:border-slate-800 shadow-sm bg-white dark:bg-slate-950 overflow-hidden">
+      <Card className="rounded-2xl border-[#1d3840]/12 dark:border-slate-800 shadow-sm bg-white dark:bg-slate-950 overflow-hidden">
         <CardHeader className="py-4 px-6 border-b dark:border-slate-800">
-          <CardTitle className="text-sm font-bold text-slate-800 dark:text-slate-200">Inquiry Telemetry</CardTitle>
+          <CardTitle className="text-sm font-bold text-[#162d34] dark:text-slate-200">Inquiry Telemetry</CardTitle>
         </CardHeader>
         <CardContent className="p-0">
           {loading ? (
             <DataTableSkeleton rows={6} hasCheckbox={false} />
           ) : inquiries.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-20 gap-2 text-xs text-slate-500">
+            <div className="flex flex-col items-center justify-center py-20 gap-2 text-xs text-[#536c72]">
               <AlertCircle className="w-8 h-8 text-slate-300" />
               <span>No inquiries found matching criteria.</span>
             </div>
@@ -323,7 +323,7 @@ export default function AdminInquiriesPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-slate-50/50 dark:bg-slate-900/50 text-[10px] font-bold text-slate-500 uppercase tracking-wider border-b dark:border-slate-800">
+                  <tr className="bg-[#faf7f0]/70 dark:bg-slate-900/50 text-[10px] font-bold text-[#536c72] uppercase tracking-wider border-b dark:border-slate-800">
                     <th className="py-3 px-4">Name & Contact</th>
                     <th className="py-3 px-4">Donation Interest</th>
                     <th className="py-3 px-4">Location</th>
@@ -333,14 +333,14 @@ export default function AdminInquiriesPage() {
                     <th className="py-3 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-850 text-xs">
+                <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-800 text-xs">
                   {inquiries.map((inq) => (
-                    <tr key={inq._id} className="hover:bg-slate-50/30 dark:hover:bg-slate-900/30 transition-colors">
+                    <tr key={inq._id} className="hover:bg-[#edf5f2] dark:hover:bg-slate-900/30 transition-colors">
                       
                       {/* Name & Contact */}
                       <td className="py-3 px-4 space-y-1">
-                        <div className="font-bold text-slate-900 dark:text-white">{inq.fullName}</div>
-                        <div className="flex items-center gap-3 text-[10px] text-slate-500">
+                        <div className="font-bold text-[#162d34] dark:text-white">{inq.fullName}</div>
+                        <div className="flex items-center gap-3 text-[10px] text-[#536c72]">
                           <span className="flex items-center gap-0.5"><Phone className="w-3 h-3" /> {inq.mobileNumber}</span>
                           <span className="flex items-center gap-0.5"><Mail className="w-3 h-3" /> {inq.emailAddress}</span>
                         </div>
@@ -358,12 +358,12 @@ export default function AdminInquiriesPage() {
                       </td>
 
                       {/* Location */}
-                      <td className="py-3 px-4 text-slate-700 dark:text-slate-300">
-                        <span className="flex items-center gap-0.5"><MapPin className="w-3.5 h-3.5 text-slate-400" /> {inq.city}, {inq.state}</span>
+                      <td className="py-3 px-4 text-[#1d3840] dark:text-slate-300">
+                        <span className="flex items-center gap-0.5"><MapPin className="w-3.5 h-3.5 text-[#536c72]" /> {inq.city}, {inq.state}</span>
                       </td>
 
                       {/* Contact Time */}
-                      <td className="py-3 px-4 text-slate-600 dark:text-slate-400">
+                      <td className="py-3 px-4 text-[#41595f] dark:text-[#536c72]">
                         {inq.preferredContactTime}
                       </td>
 
@@ -381,7 +381,7 @@ export default function AdminInquiriesPage() {
                               setHistoryInquiry(inq);
                               setIsHistoryOpen(true);
                             }}
-                            className="text-[9px] text-slate-500 hover:text-teal-650 block text-left font-semibold cursor-pointer"
+                            className="text-[9px] text-[#536c72] hover:text-[#285b63] block text-left font-semibold cursor-pointer"
                             title="Click to view history chain"
                           >
                             Changed by: <span className="font-bold">{inq.statusHistory[inq.statusHistory.length - 1].updatedBy || "System"}</span>
@@ -396,7 +396,7 @@ export default function AdminInquiriesPage() {
                             {inq.registrationId} <ExternalLink className="w-3 h-3" />
                           </Link>
                         ) : (
-                          <span className="text-slate-400 italic">Unconverted</span>
+                          <span className="text-[#536c72] italic">Unconverted</span>
                         )}
                       </td>
 
@@ -409,7 +409,7 @@ export default function AdminInquiriesPage() {
                                 <Button
                                   size="sm"
                                   variant="ghost"
-                                  className="h-8 w-8 p-0 rounded-lg text-slate-500 hover:text-foreground hover:bg-slate-100 dark:hover:bg-slate-800"
+                                  className="h-8 w-8 p-0 rounded-lg text-[#536c72] hover:text-foreground hover:bg-[#edf5f2] dark:hover:bg-slate-800"
                                   title="Actions"
                                 >
                                   <MoreHorizontal className="w-4 h-4" />
@@ -424,7 +424,7 @@ export default function AdminInquiriesPage() {
                                 }}
                                 className="cursor-pointer gap-2 text-xs font-semibold py-2"
                               >
-                                <Eye className="w-4 h-4 text-slate-600 dark:text-slate-300" />
+                                <Eye className="w-4 h-4 text-[#41595f] dark:text-slate-300" />
                                 View Details
                               </DropdownMenuItem>
                               <DropdownMenuItem
@@ -483,67 +483,67 @@ export default function AdminInquiriesPage() {
       <Dialog open={isDetailOpen} onOpenChange={setIsDetailOpen}>
         <DialogContent className="max-w-lg rounded-xl border dark:border-slate-800 bg-white dark:bg-slate-950 p-6">
           <DialogHeader>
-            <DialogTitle className="text-base font-bold text-slate-900 dark:text-white">Inquiry Detailed Summary</DialogTitle>
+            <DialogTitle className="text-base font-bold text-[#162d34] dark:text-white">Inquiry Detailed Summary</DialogTitle>
             <DialogDescription className="text-xs">Comprehensive log details for the selected donor candidate.</DialogDescription>
           </DialogHeader>
           {selectedInquiry && (
             <div className="space-y-4 text-xs">
               <div className="grid grid-cols-2 gap-4 border-b pb-4 dark:border-slate-800">
                 <div className="space-y-0.5">
-                  <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Full Name</span>
-                  <div className="font-bold text-slate-800 dark:text-slate-200">{selectedInquiry.fullName}</div>
+                  <span className="text-[#536c72] font-bold uppercase tracking-wider text-[9px]">Full Name</span>
+                  <div className="font-bold text-[#162d34] dark:text-slate-200">{selectedInquiry.fullName}</div>
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Interest Choice</span>
-                  <div className="font-bold capitalize text-slate-800 dark:text-slate-200">{selectedInquiry.donationInterest} Donor</div>
+                  <span className="text-[#536c72] font-bold uppercase tracking-wider text-[9px]">Interest Choice</span>
+                  <div className="font-bold capitalize text-[#162d34] dark:text-slate-200">{selectedInquiry.donationInterest} Donor</div>
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Age / DOB</span>
-                  <div className="font-bold text-slate-800 dark:text-slate-200">{selectedInquiry.dateOfBirth} ({selectedInquiry.age || "N/A"} yrs)</div>
+                  <span className="text-[#536c72] font-bold uppercase tracking-wider text-[9px]">Age / DOB</span>
+                  <div className="font-bold text-[#162d34] dark:text-slate-200">{selectedInquiry.dateOfBirth} ({selectedInquiry.age || "N/A"} yrs)</div>
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Gender</span>
-                  <div className="font-bold text-slate-800 dark:text-slate-200">{selectedInquiry.gender}</div>
+                  <span className="text-[#536c72] font-bold uppercase tracking-wider text-[9px]">Gender</span>
+                  <div className="font-bold text-[#162d34] dark:text-slate-200">{selectedInquiry.gender}</div>
                 </div>
               </div>
 
               {/* Physical Attributes Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 border-b pb-4 dark:border-slate-800">
                 <div className="space-y-0.5">
-                  <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Height</span>
-                  <div className="font-bold text-slate-800 dark:text-slate-200">
+                  <span className="text-[#536c72] font-bold uppercase tracking-wider text-[9px]">Height</span>
+                  <div className="font-bold text-[#162d34] dark:text-slate-200">
                     {selectedInquiry.height ? `${selectedInquiry.height} cm` : "N/A"}
                   </div>
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Weight</span>
-                  <div className="font-bold text-slate-800 dark:text-slate-200">
+                  <span className="text-[#536c72] font-bold uppercase tracking-wider text-[9px]">Weight</span>
+                  <div className="font-bold text-[#162d34] dark:text-slate-200">
                     {selectedInquiry.weight ? `${selectedInquiry.weight} kg` : "N/A"}
                   </div>
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Hair Color</span>
-                  <div className="font-bold text-slate-800 dark:text-slate-200">
+                  <span className="text-[#536c72] font-bold uppercase tracking-wider text-[9px]">Hair Color</span>
+                  <div className="font-bold text-[#162d34] dark:text-slate-200">
                     {selectedInquiry.hairColor || "N/A"}
                   </div>
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Eye Color</span>
-                  <div className="font-bold text-slate-800 dark:text-slate-200">
+                  <span className="text-[#536c72] font-bold uppercase tracking-wider text-[9px]">Eye Color</span>
+                  <div className="font-bold text-[#162d34] dark:text-slate-200">
                     {selectedInquiry.eyeColor || "N/A"}
                   </div>
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Skin Tone</span>
-                  <div className="font-bold text-slate-800 dark:text-slate-200">
+                  <span className="text-[#536c72] font-bold uppercase tracking-wider text-[9px]">Skin Tone</span>
+                  <div className="font-bold text-[#162d34] dark:text-slate-200">
                     {selectedInquiry.skinTone || "N/A"}
                   </div>
                 </div>
               </div>
 
               <div className="space-y-1">
-                <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Contact & Preferred Time</span>
-                <div className="p-2.5 rounded bg-slate-50 dark:bg-slate-900 space-y-1 text-[11px] text-slate-700 dark:text-slate-300">
+                <span className="text-[#536c72] font-bold uppercase tracking-wider text-[9px]">Contact & Preferred Time</span>
+                <div className="p-2.5 rounded bg-[#faf7f0]/70 dark:bg-slate-900 space-y-1 text-[11px] text-[#1d3840] dark:text-slate-300">
                   <div>Mobile: <strong>{selectedInquiry.mobileNumber}</strong></div>
                   <div>Email: <strong>{selectedInquiry.emailAddress}</strong></div>
                   <div>Preferred Contact Time: <strong>{selectedInquiry.preferredContactTime}</strong></div>
@@ -552,29 +552,29 @@ export default function AdminInquiriesPage() {
 
               {selectedInquiry.message && (
                 <div className="space-y-1">
-                  <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Candidate Message</span>
-                  <div className="p-2.5 rounded bg-slate-50 dark:bg-slate-900 italic text-slate-600 dark:text-slate-400">
+                  <span className="text-[#536c72] font-bold uppercase tracking-wider text-[9px]">Candidate Message</span>
+                  <div className="p-2.5 rounded bg-[#faf7f0]/70 dark:bg-slate-900 italic text-[#41595f] dark:text-[#536c72]">
                     &quot;{selectedInquiry.message}&quot;
                   </div>
                 </div>
               )}
 
               {selectedInquiry.adminNotes && (
-                <div className="space-y-1 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/30 p-2.5 rounded text-amber-800 dark:text-amber-350">
+                <div className="space-y-1 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/30 p-2.5 rounded text-amber-800 dark:text-amber-300">
                   <span className="font-bold uppercase tracking-wider text-[9px]">Admin Notes:</span>
                   <div>{selectedInquiry.adminNotes}</div>
                 </div>
               )}
 
               <div className="space-y-1 border-t dark:border-slate-800 pt-3">
-                <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px] mb-1 block">Workflow Status History Logs</span>
-                <div className="space-y-1.5 max-h-32 overflow-y-auto pl-1 border-l-2 border-slate-200 dark:border-slate-800">
+                <span className="text-[#536c72] font-bold uppercase tracking-wider text-[9px] mb-1 block">Workflow Status History Logs</span>
+                <div className="space-y-1.5 max-h-32 overflow-y-auto pl-1 border-l-2 border-[#1d3840]/12 dark:border-slate-800">
                   {selectedInquiry.statusHistory?.map((hist: any, index: number) => (
                     <div key={index} className="text-[10px] pl-3 relative">
                       <div className="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-slate-400" />
-                      <div className="font-bold text-slate-700 dark:text-slate-300">{hist.status}</div>
-                      <div className="text-[9px] text-slate-400">{new Date(hist.updatedAt).toLocaleString()} {hist.updatedBy ? `by ${hist.updatedBy}` : ""}</div>
-                      {hist.notes && <div className="text-slate-500 italic mt-0.5">{hist.notes}</div>}
+                      <div className="font-bold text-[#1d3840] dark:text-slate-300">{hist.status}</div>
+                      <div className="text-[9px] text-[#536c72]">{new Date(hist.updatedAt).toLocaleString()} {hist.updatedBy ? `by ${hist.updatedBy}` : ""}</div>
+                      {hist.notes && <div className="text-[#536c72] italic mt-0.5">{hist.notes}</div>}
                     </div>
                   ))}
                 </div>
@@ -588,18 +588,18 @@ export default function AdminInquiriesPage() {
       <Dialog open={isStatusModalOpen} onOpenChange={setIsStatusModalOpen}>
         <DialogContent className="max-w-md rounded-xl border dark:border-slate-800 bg-white dark:bg-slate-950 p-6">
           <DialogHeader>
-            <DialogTitle className="text-base font-bold text-slate-900 dark:text-white">Track Workflow & Status Action</DialogTitle>
+            <DialogTitle className="text-base font-bold text-[#162d34] dark:text-white">Track Workflow & Status Action</DialogTitle>
             <DialogDescription className="text-xs">Adjust the workflow progression and write logs for counseling/consultation audit.</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 text-xs mt-2">
             
             {/* Status selector */}
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">New Workflow Status</label>
+              <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">New Workflow Status</label>
               <select
                 value={newStatus}
                 onChange={(e) => setNewStatus(e.target.value)}
-                className="w-full h-9 px-3 rounded-[10px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-1 focus:ring-teal-500"
+                className="w-full h-9 px-3 rounded-[10px] border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-1 focus:ring-teal-500"
               >
                 {STATUS_FLOW.map(s => <option key={s} value={s}>{s}</option>)}
               </select>
@@ -608,14 +608,14 @@ export default function AdminInquiriesPage() {
             {/* Consultation DateTime picker (Visible if Consultation Scheduled) */}
             {newStatus === "Consultation Scheduled" && (
               <div className="space-y-1 animate-in fade-in duration-200">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Scheduled Date & Time <span className="text-red-500">*</span></label>
+                <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Scheduled Date & Time <span className="text-red-500">*</span></label>
                 <div className="relative">
-                  <Calendar className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                  <Calendar className="absolute left-3 top-2.5 h-4 w-4 text-[#536c72]" />
                   <input
                     type="datetime-local"
                     value={consultationTime}
                     onChange={(e) => setConsultationTime(e.target.value)}
-                    className="w-full h-9 pl-10 pr-3 rounded-[10px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-1 focus:ring-teal-500"
+                    className="w-full h-9 pl-10 pr-3 rounded-[10px] border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-1 focus:ring-teal-500"
                   />
                 </div>
               </div>
@@ -623,7 +623,7 @@ export default function AdminInquiriesPage() {
 
             {/* Admin Notes */}
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Admin Notes / Discussion Details</label>
+              <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Admin Notes / Discussion Details</label>
               <textarea
                 placeholder="Log discussion points, candidate fitness, or reason for status update..."
                 value={adminNotes}
@@ -635,22 +635,22 @@ export default function AdminInquiriesPage() {
             {/* Status History Logs (Chain of changes) */}
             {selectedInquiry && selectedInquiry.statusHistory && selectedInquiry.statusHistory.length > 0 && (
               <div className="space-y-1.5 border-t dark:border-slate-800 pt-3">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Workflow Status History Chain</span>
-                <div className="space-y-3 max-h-36 overflow-y-auto pl-1 border-l-2 border-slate-200 dark:border-slate-800">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#536c72] block mb-1">Workflow Status History Chain</span>
+                <div className="space-y-3 max-h-36 overflow-y-auto pl-1 border-l-2 border-[#1d3840]/12 dark:border-slate-800">
                   {selectedInquiry.statusHistory.map((hist: any, index: number) => (
                     <div key={index} className="text-[10px] pl-3 relative">
                       <div className="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-teal-500" />
-                      <div className="font-bold text-slate-800 dark:text-slate-200">{hist.status}</div>
-                      <div className="text-[9px] text-slate-500">
+                      <div className="font-bold text-[#162d34] dark:text-slate-200">{hist.status}</div>
+                      <div className="text-[9px] text-[#536c72]">
                         {new Date(hist.updatedAt).toLocaleString("en-IN", {
                           day: "2-digit",
                           month: "short",
                           year: "numeric",
                           hour: "2-digit",
                           minute: "2-digit"
-                        })} by <span className="font-semibold text-slate-700 dark:text-slate-350">{hist.updatedBy || "System"}</span>
+                        })} by <span className="font-semibold text-[#1d3840] dark:text-slate-300">{hist.updatedBy || "System"}</span>
                       </div>
-                      {hist.notes && <div className="text-slate-500 italic mt-0.5 leading-relaxed">{hist.notes}</div>}
+                      {hist.notes && <div className="text-[#536c72] italic mt-0.5 leading-relaxed">{hist.notes}</div>}
                     </div>
                   ))}
                 </div>
@@ -685,8 +685,8 @@ export default function AdminInquiriesPage() {
       <Dialog open={isHistoryOpen} onOpenChange={setIsHistoryOpen}>
         <DialogContent className="max-w-md rounded-2xl bg-white dark:bg-slate-950 p-6 border dark:border-slate-800">
           <DialogHeader>
-            <DialogTitle className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <Clock className="w-5 h-5 text-teal-650" />
+            <DialogTitle className="text-base font-bold text-[#162d34] dark:text-white flex items-center gap-1.5">
+              <Clock className="w-5 h-5 text-[#285b63]" />
               Inquiry Status History Chain
             </DialogTitle>
             <DialogDescription className="text-xs">
@@ -696,17 +696,17 @@ export default function AdminInquiriesPage() {
 
           <div className="space-y-4 pt-3 text-xs">
             {historyInquiry?.statusHistory && historyInquiry.statusHistory.length > 0 ? (
-              <div className="space-y-3 max-h-[350px] overflow-y-auto pl-1 border-l-2 border-slate-200 dark:border-slate-800">
+              <div className="space-y-3 max-h-[350px] overflow-y-auto pl-1 border-l-2 border-[#1d3840]/12 dark:border-slate-800">
                 {historyInquiry.statusHistory.map((hist: any, index: number) => (
                   <div key={index} className="text-xs pl-4 relative">
                     <div className="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-teal-500" />
-                    <div className="font-bold text-slate-850 dark:text-slate-200">{hist.status}</div>
+                    <div className="font-bold text-[#162d34] dark:text-slate-200">{hist.status}</div>
                     {hist.notes && (
-                      <p className="text-[11px] text-slate-650 dark:text-slate-400 mt-0.5 leading-relaxed italic">
+                      <p className="text-[11px] text-[#41595f] dark:text-[#536c72] mt-0.5 leading-relaxed italic">
                         &quot;{hist.notes}&quot;
                       </p>
                     )}
-                    <div className="text-[10px] text-slate-400 mt-1 flex justify-between">
+                    <div className="text-[10px] text-[#536c72] mt-1 flex justify-between">
                       <span>Changed by: <strong>{hist.updatedBy || "System"}</strong></span>
                       <span>{new Date(hist.updatedAt).toLocaleString("en-IN")}</span>
                     </div>
@@ -714,15 +714,15 @@ export default function AdminInquiriesPage() {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-10 text-slate-400 italic">
+              <div className="text-center py-10 text-[#536c72] italic">
                 No workflow status history records found.
               </div>
             )}
 
-            <div className="flex justify-end pt-2 border-t dark:border-slate-850">
+            <div className="flex justify-end pt-2 border-t dark:border-slate-800">
               <Button
                 onClick={() => setIsHistoryOpen(false)}
-                className="rounded-xl text-xs h-9 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-slate-350 cursor-pointer border dark:border-slate-800"
+                className="rounded-xl text-xs h-9 px-4 bg-[#edf5f2] hover:bg-slate-200 text-[#1d3840] dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-slate-300 cursor-pointer border dark:border-slate-800"
               >
                 Close History
               </Button>
@@ -737,7 +737,7 @@ export default function AdminInquiriesPage() {
           open={isDeleteModalOpen}
           onOpenChange={setIsDeleteModalOpen}
           resourceType="INQUIRY"
-          resourceTitle={`Inquiry: ${deleteTargetInquiry.name} (${deleteTargetInquiry.phone || deleteTargetInquiry.email || deleteTargetInquiry.interest || "Donor Inquiry"})`}
+          resourceTitle={`Inquiry: ${deleteTargetInquiry.fullName || "Donor Applicant"} (${deleteTargetInquiry.mobileNumber || deleteTargetInquiry.emailAddress || deleteTargetInquiry.donationInterest || "Donor Inquiry"})`}
           resourceId={deleteTargetInquiry._id}
           deleteEndpoint={`/api/donor-queries/${deleteTargetInquiry._id}`}
           onSuccess={loadInquiries}

@@ -415,15 +415,15 @@ export default function AdminUsersPage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 print:hidden">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+          <h1 className="text-2xl font-extrabold text-[#162d34] dark:text-white tracking-tight flex items-center gap-2">
             <Shield className="w-6 h-6 text-blue-500 fill-blue-500/10" /> User Credentials Console
           </h1>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#536c72]">
             Control center to modify platform roles, RBAC access groups, departments, and inspect login histories.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Button onClick={loadUsers} variant="outline" className="rounded-xl text-xs gap-1 border-slate-200">
+          <Button onClick={loadUsers} variant="outline" className="rounded-xl text-xs gap-1 border-[#1d3840]/12">
             <RefreshCw className="w-3.5 h-3.5" /> Refresh Accounts
           </Button>
           <Button onClick={() => setIsInviteOpen(true)} variant="outline" className="rounded-xl text-xs gap-1.5 font-bold border-teal-200 text-[#285b63] hover:bg-teal-50">
@@ -458,24 +458,24 @@ export default function AdminUsersPage() {
       )}
 
       {/* Filter and Search Panel */}
-      <Card className="rounded-2xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-5 space-y-4 print:hidden">
+      <Card className="rounded-2xl border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 p-5 space-y-4 print:hidden">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {/* Global search */}
           <div className="relative md:col-span-2">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#536c72] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search by candidate name, email, phone..."
               value={search}
               onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-blue-500"
+              className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#faf7f0]/70 dark:bg-slate-900 border border-[#1d3840]/12 dark:border-slate-800 text-xs focus:outline-none focus:border-blue-500"
             />
           </div>
 
           {/* Role selection */}
           <div>
             <select
-              className="w-full h-8.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="w-full h-8.5 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-[#faf7f0]/70 dark:bg-slate-900 px-3 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500"
               value={roleFilter}
               onChange={(e) => { setRoleFilter(e.target.value); setPage(1); }}
             >
@@ -489,7 +489,7 @@ export default function AdminUsersPage() {
           {/* Status filter */}
           <div>
             <select
-              className="w-full h-8.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="w-full h-8.5 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-[#faf7f0]/70 dark:bg-slate-900 px-3 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500"
               value={statusFilter}
               onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
             >
@@ -502,15 +502,15 @@ export default function AdminUsersPage() {
         </div>
 
         {/* Action Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-100 dark:border-slate-900">
-          <div className="text-xs font-semibold text-slate-500">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-[#1d3840]/10 dark:border-slate-900">
+          <div className="text-xs font-semibold text-[#536c72]">
             Displaying {paginatedUsers.length} of {sortedUsers.length} matches
           </div>
           <div className="flex items-center gap-2">
-            <Button onClick={handleExportCSV} variant="outline" className="h-8 rounded-lg text-xs gap-1 border-slate-200">
+            <Button onClick={handleExportCSV} variant="outline" className="h-8 rounded-lg text-xs gap-1 border-[#1d3840]/12">
               <Download className="w-3.5 h-3.5" /> Export CSV / Excel
             </Button>
-            <Button onClick={() => window.print()} variant="outline" className="h-8 rounded-lg text-xs gap-1 border-slate-200">
+            <Button onClick={() => window.print()} variant="outline" className="h-8 rounded-lg text-xs gap-1 border-[#1d3840]/12">
               <Printer className="w-3.5 h-3.5" /> Print Records
             </Button>
           </div>
@@ -518,15 +518,15 @@ export default function AdminUsersPage() {
       </Card>
 
       {/* Main Table Card */}
-      <Card className="rounded-2xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden shadow-sm">
+      <Card className="rounded-2xl border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden shadow-sm">
         {loading ? (
           <DataTableSkeleton rows={6} />
         ) : paginatedUsers.length === 0 ? (
-          <div className="text-center py-20 text-slate-400 text-xs">No matching user accounts found.</div>
+          <div className="text-center py-20 text-[#536c72] text-xs">No matching user accounts found.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
-              <thead className="bg-slate-50 dark:bg-slate-900 text-slate-500 font-semibold border-b border-slate-100 dark:border-slate-800 print:bg-slate-100">
+              <thead className="bg-[#faf7f0]/70 dark:bg-slate-900 text-[#536c72] font-semibold border-b border-[#1d3840]/10 dark:border-slate-800 print:bg-[#edf5f2]">
                 <tr>
                   <th className="p-3.5 w-10 text-center print:hidden">
                     <input 
@@ -537,19 +537,19 @@ export default function AdminUsersPage() {
                     />
                   </th>
                   <th className="p-3.5 w-16">Profile</th>
-                  <th className="p-3.5 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-900" onClick={() => handleSort("name")}>Name</th>
+                  <th className="p-3.5 cursor-pointer hover:bg-[#edf5f2] dark:hover:bg-slate-900" onClick={() => handleSort("name")}>Name</th>
                   <th className="p-3.5">Email Address</th>
                   <th className="p-3.5">Phone Mobile</th>
-                  <th className="p-3.5 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-900" onClick={() => handleSort("role")}>Role (RBAC)</th>
+                  <th className="p-3.5 cursor-pointer hover:bg-[#edf5f2] dark:hover:bg-slate-900" onClick={() => handleSort("role")}>Role (RBAC)</th>
                   <th className="p-3.5">Department</th>
                   <th className="p-3.5">Status</th>
                   <th className="p-3.5">Last Login</th>
                   <th className="p-3.5 text-right print:hidden">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-900">
+              <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-900">
                 {paginatedUsers.map((user) => (
-                  <tr key={user._id} className="hover:bg-slate-50/50 dark:hover:bg-slate-900/50 group">
+                  <tr key={user._id} className="hover:bg-[#faf7f0]/70 dark:hover:bg-slate-900/50 group">
                     <td className="p-3.5 text-center print:hidden">
                       <input 
                         type="checkbox" 
@@ -562,18 +562,18 @@ export default function AdminUsersPage() {
                       <img loading="lazy" 
                         src={user.avatar || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=80&h=80&q=80"} 
                         alt={user.name}
-                        className="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-slate-800"
+                        className="w-8 h-8 rounded-full object-cover border border-[#1d3840]/12 dark:border-slate-800"
                       />
                     </td>
-                    <td className="p-3.5 font-bold text-slate-900 dark:text-white">{user.name}</td>
-                    <td className="p-3.5 text-slate-600">{user.email}</td>
-                    <td className="p-3.5 text-slate-500 font-medium">{user.phone || "N/A"}</td>
+                    <td className="p-3.5 font-bold text-[#162d34] dark:text-white">{user.name}</td>
+                    <td className="p-3.5 text-[#41595f]">{user.email}</td>
+                    <td className="p-3.5 text-[#536c72] font-medium">{user.phone || "N/A"}</td>
                     <td className="p-3.5">
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-400">
                         {user.role}
                       </span>
                     </td>
-                    <td className="p-3.5 text-slate-600 font-semibold">{user.department || "General"}</td>
+                    <td className="p-3.5 text-[#41595f] font-semibold">{user.department || "General"}</td>
                     <td className="p-3.5">
                       <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                         user.status === "ACTIVE" ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400" :
@@ -583,7 +583,7 @@ export default function AdminUsersPage() {
                         {user.status || "ACTIVE"}
                       </span>
                     </td>
-                    <td className="p-3.5 text-slate-500">
+                    <td className="p-3.5 text-[#536c72]">
                       {user.lastLogin ? new Date(user.lastLogin).toLocaleDateString() : "Never"}
                     </td>
                     <td className="p-3.5 text-right print:hidden">
@@ -594,7 +594,7 @@ export default function AdminUsersPage() {
                               <Button 
                                 size="sm" 
                                 variant="ghost" 
-                                className="h-8 w-8 p-0 rounded-lg text-slate-500 hover:text-foreground hover:bg-slate-100 dark:hover:bg-slate-800"
+                                className="h-8 w-8 p-0 rounded-lg text-[#536c72] hover:text-foreground hover:bg-[#edf5f2] dark:hover:bg-slate-800"
                                 title="Actions"
                               >
                                 <MoreHorizontal className="w-4 h-4" />
@@ -659,21 +659,21 @@ export default function AdminUsersPage() {
             <div className="space-y-6">
               
               {/* Header profile info */}
-              <div className="flex items-center gap-5 border-b pb-5 border-slate-100 dark:border-slate-900">
+              <div className="flex items-center gap-5 border-b pb-5 border-[#1d3840]/10 dark:border-slate-900">
                 <img loading="lazy" 
                   src={selectedUser.avatar || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&h=150&q=80"} 
                   alt={selectedUser.name}
-                  className="w-14 h-14 rounded-full object-cover border border-slate-200 dark:border-slate-800"
+                  className="w-14 h-14 rounded-full object-cover border border-[#1d3840]/12 dark:border-slate-800"
                 />
                 <div>
-                  <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <h2 className="text-lg font-bold text-[#162d34] dark:text-white flex items-center gap-2">
                     {selectedUser.name}
                     <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-400 text-[10px] font-bold">
                       {selectedUser.role}
                     </span>
                   </h2>
-                  <p className="text-xs text-slate-500">User ID: {selectedUser._id}</p>
-                  <p className="text-xs font-semibold text-slate-400 mt-0.5">Status: <span className="text-emerald-500">{selectedUser.status}</span></p>
+                  <p className="text-xs text-[#536c72]">User ID: {selectedUser._id}</p>
+                  <p className="text-xs font-semibold text-[#536c72] mt-0.5">Status: <span className="text-emerald-500">{selectedUser.status}</span></p>
                 </div>
               </div>
 
@@ -681,24 +681,24 @@ export default function AdminUsersPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
                 
                 {/* 1. Personal & Account */}
-                <div className="p-4 rounded-xl border border-slate-100 dark:border-slate-900 bg-slate-50/50 dark:bg-slate-900/30 space-y-3">
-                  <h3 className="font-bold text-slate-900 dark:text-white border-b pb-1 border-slate-100 dark:border-slate-800 text-sm">Account Information</h3>
+                <div className="p-4 rounded-xl border border-[#1d3840]/10 dark:border-slate-900 bg-[#faf7f0]/70 dark:bg-slate-900/30 space-y-3">
+                  <h3 className="font-bold text-[#162d34] dark:text-white border-b pb-1 border-[#1d3840]/10 dark:border-slate-800 text-sm">Account Information</h3>
                   <div className="space-y-2">
                     <div>
-                      <span className="text-slate-400">Email Address:</span>
-                      <p className="font-semibold text-slate-800 dark:text-slate-200">{selectedUser.email}</p>
+                      <span className="text-[#536c72]">Email Address:</span>
+                      <p className="font-semibold text-[#162d34] dark:text-slate-200">{selectedUser.email}</p>
                     </div>
                     <div>
-                      <span className="text-slate-400">Mobile Phone:</span>
-                      <p className="font-semibold text-slate-800 dark:text-slate-200">{selectedUser.phone || "N/A"}</p>
+                      <span className="text-[#536c72]">Mobile Phone:</span>
+                      <p className="font-semibold text-[#162d34] dark:text-slate-200">{selectedUser.phone || "N/A"}</p>
                     </div>
                     <div>
-                      <span className="text-slate-400">Department Assign:</span>
-                      <p className="font-semibold text-slate-800 dark:text-slate-200">{selectedUser.department || "General"}</p>
+                      <span className="text-[#536c72]">Department Assign:</span>
+                      <p className="font-semibold text-[#162d34] dark:text-slate-200">{selectedUser.department || "General"}</p>
                     </div>
                     <div>
-                      <span className="text-slate-400">Registration Date:</span>
-                      <p className="font-semibold text-slate-800 dark:text-slate-200">
+                      <span className="text-[#536c72]">Registration Date:</span>
+                      <p className="font-semibold text-[#162d34] dark:text-slate-200">
                         {selectedUser.createdAt ? new Date(selectedUser.createdAt).toLocaleString() : "N/A"}
                       </p>
                     </div>
@@ -706,16 +706,16 @@ export default function AdminUsersPage() {
                 </div>
 
                 {/* 2. Role & Permissions */}
-                <div className="p-4 rounded-xl border border-slate-100 dark:border-slate-900 bg-slate-50/50 dark:bg-slate-900/30 space-y-3">
-                  <h3 className="font-bold text-slate-900 dark:text-white border-b pb-1 border-slate-100 dark:border-slate-800 text-sm">Roles & Key Permissions</h3>
+                <div className="p-4 rounded-xl border border-[#1d3840]/10 dark:border-slate-900 bg-[#faf7f0]/70 dark:bg-slate-900/30 space-y-3">
+                  <h3 className="font-bold text-[#162d34] dark:text-white border-b pb-1 border-[#1d3840]/10 dark:border-slate-800 text-sm">Roles & Key Permissions</h3>
                   <div className="space-y-2">
                     <div>
-                      <span className="text-slate-400">Role level:</span>
+                      <span className="text-[#536c72]">Role level:</span>
                       <p className="font-bold text-blue-600 mt-0.5">{selectedUser.role}</p>
                     </div>
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-400">Access Permissions:</span>
+                        <span className="text-[#536c72]">Access Permissions:</span>
                         {selectedUser.role === "ADMIN" && (
                           <span className="text-[10px] font-bold text-teal-700 dark:text-teal-300">
                             Full Operations Authority
@@ -743,8 +743,8 @@ export default function AdminUsersPage() {
                                 key={p}
                                 className={`px-2 py-0.5 rounded font-bold text-[9px] ${
                                   selectedUser.role === "ADMIN"
-                                    ? "bg-teal-50 text-teal-800 dark:bg-teal-950/40 dark:text-teal-300 border border-teal-200/80 dark:border-teal-850"
-                                    : "bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                                    ? "bg-teal-50 text-teal-800 dark:bg-teal-950/40 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800"
+                                    : "bg-slate-200 text-[#1d3840] dark:bg-slate-800 dark:text-slate-300"
                                 }`}
                               >
                                 {p}
@@ -752,7 +752,7 @@ export default function AdminUsersPage() {
                             ))}
                           </div>
                           {selectedUser.role === "ADMIN" && (
-                            <p className="text-[10px] text-slate-400 mt-2 italic">
+                            <p className="text-[10px] text-[#536c72] mt-2 italic">
                               * All operational modules enabled by default. Permanent record deletion is exclusively reserved for Super Admin.
                             </p>
                           )}
@@ -763,51 +763,51 @@ export default function AdminUsersPage() {
                 </div>
 
                 {/* 3. Login History */}
-                <div className="p-4 rounded-xl border border-slate-100 dark:border-slate-900 bg-slate-50/50 dark:bg-slate-900/30 space-y-3">
-                  <h3 className="font-bold text-slate-900 dark:text-white border-b pb-1 border-slate-100 dark:border-slate-800 text-sm flex items-center gap-1">
+                <div className="p-4 rounded-xl border border-[#1d3840]/10 dark:border-slate-900 bg-[#faf7f0]/70 dark:bg-slate-900/30 space-y-3">
+                  <h3 className="font-bold text-[#162d34] dark:text-white border-b pb-1 border-[#1d3840]/10 dark:border-slate-800 text-sm flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5 text-blue-500" /> Recent Logins History
                   </h3>
                   <div className="space-y-2 max-h-[140px] overflow-y-auto">
                     {selectedUser.loginHistory && selectedUser.loginHistory.length > 0 ? (
                       selectedUser.loginHistory.map((hist, idx) => (
-                        <div key={idx} className="flex items-center justify-between pb-1.5 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                        <div key={idx} className="flex items-center justify-between pb-1.5 border-b border-[#1d3840]/10 dark:border-slate-800 last:border-0">
                           <div>
-                            <p className="font-semibold text-slate-700 dark:text-slate-300">{hist.device || "Browser Session"}</p>
-                            <span className="text-[10px] text-slate-400">{hist.ip || "127.0.0.1"}</span>
+                            <p className="font-semibold text-[#1d3840] dark:text-slate-300">{hist.device || "Browser Session"}</p>
+                            <span className="text-[10px] text-[#536c72]">{hist.ip || "127.0.0.1"}</span>
                           </div>
-                          <span className="text-[10px] text-slate-400">{new Date(hist.date).toLocaleDateString()}</span>
+                          <span className="text-[10px] text-[#536c72]">{new Date(hist.date).toLocaleDateString()}</span>
                         </div>
                       ))
                     ) : (
-                      <div className="text-slate-400 italic py-2">No login logs recorded.</div>
+                      <div className="text-[#536c72] italic py-2">No login logs recorded.</div>
                     )}
                   </div>
                 </div>
 
                 {/* 4. Activity Logs */}
-                <div className="p-4 rounded-xl border border-slate-100 dark:border-slate-900 bg-slate-50/50 dark:bg-slate-900/30 space-y-3">
-                  <h3 className="font-bold text-slate-900 dark:text-white border-b pb-1 border-slate-100 dark:border-slate-800 text-sm flex items-center gap-1">
+                <div className="p-4 rounded-xl border border-[#1d3840]/10 dark:border-slate-900 bg-[#faf7f0]/70 dark:bg-slate-900/30 space-y-3">
+                  <h3 className="font-bold text-[#162d34] dark:text-white border-b pb-1 border-[#1d3840]/10 dark:border-slate-800 text-sm flex items-center gap-1">
                     <History className="w-3.5 h-3.5 text-blue-500" /> User Activity Logs
                   </h3>
                   <div className="space-y-2 max-h-[140px] overflow-y-auto">
                     {selectedUser.activityLogs && selectedUser.activityLogs.length > 0 ? (
                       selectedUser.activityLogs.map((log, idx) => (
-                        <div key={idx} className="space-y-0.5 pb-1.5 border-b border-slate-100 dark:border-slate-800 last:border-0">
-                          <p className="font-bold text-slate-700 dark:text-slate-300 leading-tight">{log.action}</p>
-                          <p className="text-[10px] text-slate-400 leading-none">
+                        <div key={idx} className="space-y-0.5 pb-1.5 border-b border-[#1d3840]/10 dark:border-slate-800 last:border-0">
+                          <p className="font-bold text-[#1d3840] dark:text-slate-300 leading-tight">{log.action}</p>
+                          <p className="text-[10px] text-[#536c72] leading-none">
                             {log.timestamp ? new Date(log.timestamp).toLocaleString() : "N/A"}
                           </p>
                         </div>
                       ))
                     ) : (
-                      <div className="text-slate-400 italic py-2">No activities logged yet.</div>
+                      <div className="text-[#536c72] italic py-2">No activities logged yet.</div>
                     )}
                   </div>
                 </div>
 
               </div>
               <div className="flex justify-end pt-2">
-                <Button onClick={() => setIsDetailOpen(false)} className="rounded-xl text-xs bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">
+                <Button onClick={() => setIsDetailOpen(false)} className="rounded-xl text-xs bg-slate-900 text-white dark:bg-[#edf5f2] dark:text-[#162d34]">
                   Close panel
                 </Button>
               </div>
@@ -821,20 +821,20 @@ export default function AdminUsersPage() {
         <DialogContent className="rounded-2xl max-w-2xl max-h-[90vh] overflow-y-auto bg-white dark:bg-slate-900 border dark:border-slate-800 p-6">
           <DialogHeader>
             <DialogTitle className="text-lg font-bold">Edit User Details</DialogTitle>
-            <DialogDescription className="text-xs text-slate-500">Update account credentials or security roles.</DialogDescription>
+            <DialogDescription className="text-xs text-[#536c72]">Update account credentials or security roles.</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleEditSubmit} className="space-y-4 text-xs">
             <div className="space-y-1">
-              <label className="font-semibold text-slate-700 dark:text-slate-300">Full Name</label>
+              <label className="font-semibold text-[#1d3840] dark:text-slate-300">Full Name</label>
               <Input value={editForm.name || ""} onChange={(e) => setEditForm({ ...editForm, name: e.target.value })} required />
             </div>
             <div className="space-y-1">
-              <label className="font-semibold text-slate-700 dark:text-slate-300">Email Address</label>
+              <label className="font-semibold text-[#1d3840] dark:text-slate-300">Email Address</label>
               <Input type="email" value={editForm.email || ""} onChange={(e) => setEditForm({ ...editForm, email: e.target.value })} required />
             </div>
             <div className="space-y-1">
               <div className="flex items-center justify-between">
-                <label className="font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                <label className="font-semibold text-[#1d3840] dark:text-slate-300 flex items-center gap-1.5">
                   <KeyRound className="w-3.5 h-3.5 text-amber-600" />
                   Reset Password (Optional)
                 </label>
@@ -865,14 +865,14 @@ export default function AdminUsersPage() {
               <p className="text-[10px] text-gray-500">Only fill this if you want to reset the user's login password.</p>
             </div>
             <div className="space-y-1">
-              <label className="font-semibold text-slate-700 dark:text-slate-300">Phone Number</label>
+              <label className="font-semibold text-[#1d3840] dark:text-slate-300">Phone Number</label>
               <Input value={editForm.phone || ""} onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })} />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="font-semibold text-slate-700 dark:text-slate-300">Role</label>
+                <label className="font-semibold text-[#1d3840] dark:text-slate-300">Role</label>
                 <select 
-                  className="w-full h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 focus:outline-none disabled:bg-slate-100 dark:disabled:bg-slate-900 disabled:opacity-75 disabled:cursor-not-allowed"
+                  className="w-full h-9 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 focus:outline-none disabled:bg-[#edf5f2] dark:disabled:bg-slate-900 disabled:opacity-75 disabled:cursor-not-allowed"
                   value={editForm.role || ""}
                   disabled={!isSuperAdmin && (editForm.targetRole === "ADMIN" || editForm.targetRole === "SUPER_ADMIN" || !canManagePermissions)}
                   onChange={(e) => setEditForm({ ...editForm, role: e.target.value })}
@@ -890,7 +890,7 @@ export default function AdminUsersPage() {
                 </select>
               </div>
               <div className="space-y-1">
-                <label className="font-semibold text-slate-700 dark:text-slate-300">Department</label>
+                <label className="font-semibold text-[#1d3840] dark:text-slate-300">Department</label>
                 <Input value={editForm.department || ""} onChange={(e) => setEditForm({ ...editForm, department: e.target.value })} />
               </div>
             </div>
@@ -923,7 +923,7 @@ export default function AdminUsersPage() {
         <DialogContent className="rounded-2xl max-w-2xl max-h-[90vh] overflow-y-auto bg-white dark:bg-slate-900 border dark:border-slate-800 p-6">
           <DialogHeader>
             <DialogTitle className="text-lg font-bold">Register Admin / Staff User</DialogTitle>
-            <DialogDescription className="text-xs text-slate-500">
+            <DialogDescription className="text-xs text-[#536c72]">
               Create an administrative or staff account with full Better-Auth portal login credentials.
             </DialogDescription>
           </DialogHeader>
@@ -976,7 +976,7 @@ export default function AdminUsersPage() {
               <div className="space-y-1">
                 <label className="font-semibold">Role</label>
                 <select 
-                  className="w-full h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 focus:outline-none font-medium"
+                  className="w-full h-9 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 focus:outline-none font-medium"
                   value={createForm.role}
                   onChange={(e) => {
                     const newRole = e.target.value;
@@ -1026,7 +1026,7 @@ export default function AdminUsersPage() {
               <Send className="w-5 h-5 text-[#285b63]" />
               Invite Team Member
             </DialogTitle>
-            <DialogDescription className="text-xs text-slate-500">
+            <DialogDescription className="text-xs text-[#536c72]">
               Send a cryptographically signed invitation link with role pre-configuration. The recipient will set their password to activate their account.
             </DialogDescription>
           </DialogHeader>
@@ -1035,7 +1035,7 @@ export default function AdminUsersPage() {
               <label className="font-semibold">Recipient Email Address</label>
               <Input
                 type="email"
-                placeholder="staff.member@mediyaz.org"
+                placeholder="staff.member@mediyazartbank.com"
                 value={inviteForm.email}
                 onChange={(e) => setInviteForm({ ...inviteForm, email: e.target.value })}
                 required
@@ -1045,7 +1045,7 @@ export default function AdminUsersPage() {
               <div className="space-y-1">
                 <label className="font-semibold">Assigned Role</label>
                 <select
-                  className="w-full h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 focus:outline-none font-medium"
+                  className="w-full h-9 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 focus:outline-none font-medium"
                   value={inviteForm.role}
                   onChange={(e) => setInviteForm({ ...inviteForm, role: e.target.value })}
                 >

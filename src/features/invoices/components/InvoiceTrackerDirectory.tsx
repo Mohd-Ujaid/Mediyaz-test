@@ -456,21 +456,21 @@ export function InvoiceTrackerDirectory() {
   return (
     <div className="space-y-6 pb-12">
       {/* Top Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-[#1d3840]/12 dark:border-slate-800 shadow-sm">
         <div className="flex items-center gap-3.5">
           <div className="h-12 w-12 rounded-xl bg-gradient-to-tr from-sky-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-sky-500/20">
             <Receipt className="h-6 w-6" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+              <h1 className="text-2xl font-bold tracking-tight text-[#162d34] dark:text-slate-100">
                 Invoice & Billing Manager
               </h1>
               <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200">
                 TDS & GST Audited
               </span>
             </div>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-sm text-[#536c72] dark:text-[#536c72] mt-0.5">
               Pickup date billing queue, invoice generator, clinic multi-donor transactions, and tax tracking.
             </p>
           </div>
@@ -503,7 +503,7 @@ export function InvoiceTrackerDirectory() {
             size="sm"
             onClick={loadInvoices}
             disabled={loading}
-            className="text-xs h-9 gap-1.5 border-slate-200 dark:border-slate-700"
+            className="text-xs h-9 gap-1.5 border-[#1d3840]/12 dark:border-slate-700"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             Refresh
@@ -533,22 +533,22 @@ export function InvoiceTrackerDirectory() {
       </div>
 
       {/* Main Mode Navigation Tabs */}
-      <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-1">
+      <div className="flex items-center justify-between border-b border-[#1d3840]/12 dark:border-slate-800 pb-1">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setMainTab("BILLING")}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition-all ${
               mainTab === "BILLING"
-                ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/20"
-                : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                ? "bg-[#1d3840] text-white shadow-md shadow-indigo-500/20"
+                : "text-[#41595f] dark:text-[#536c72] hover:bg-[#edf5f2] dark:hover:bg-slate-800"
             }`}
           >
             <Receipt className="h-4 w-4" />
             Billing Queue & Invoices
             <span
               className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
-                mainTab === "BILLING" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"
+                mainTab === "BILLING" ? "bg-white/20 text-white" : "bg-slate-200 text-[#1d3840]"
               }`}
             >
               {stats.totalInvoices}
@@ -560,8 +560,8 @@ export function InvoiceTrackerDirectory() {
             onClick={() => setMainTab("TRANSACTIONS")}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition-all ${
               mainTab === "TRANSACTIONS"
-                ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/20"
-                : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                ? "bg-[#1d3840] text-white shadow-md shadow-indigo-500/20"
+                : "text-[#41595f] dark:text-[#536c72] hover:bg-[#edf5f2] dark:hover:bg-slate-800"
             }`}
           >
             <CreditCard className="h-4 w-4" />
@@ -584,65 +584,65 @@ export function InvoiceTrackerDirectory() {
           {/* KPI Stats Overview */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
             {/* Total Billed */}
-            <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
-              <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">
+            <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 shadow-sm">
+              <span className="text-[11px] font-semibold text-[#536c72] uppercase tracking-wider block">
                 Total Billed
               </span>
-              <div className="text-xl font-bold text-slate-900 dark:text-slate-100 mt-1">
+              <div className="text-xl font-bold text-[#162d34] dark:text-slate-100 mt-1">
                 {formatInr(stats.totalBilledAmount)}
               </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">{stats.totalInvoices} Total Billable Donors</p>
+              <p className="text-[11px] text-[#536c72] mt-0.5">{stats.totalInvoices} Total Billable Donors</p>
             </div>
 
             {/* Total Received */}
-            <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 shadow-sm">
               <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block">
                 Net Cash Received
               </span>
               <div className="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">
                 {formatInr(stats.totalReceivedAmount)}
               </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">{stats.paidInvoicesCount} Fully Settled</p>
+              <p className="text-[11px] text-[#536c72] mt-0.5">{stats.paidInvoicesCount} Fully Settled</p>
             </div>
 
             {/* Total TDS */}
-            <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 shadow-sm">
               <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wider block">
                 TDS Deducted
               </span>
               <div className="text-xl font-bold text-amber-600 dark:text-amber-400 mt-1">
                 {formatInr(stats.totalTdsAmount)}
               </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">Form 16A Deductions</p>
+              <p className="text-[11px] text-[#536c72] mt-0.5">Form 16A Deductions</p>
             </div>
 
             {/* Total GST */}
-            <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 shadow-sm">
               <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider block">
                 GST Output
               </span>
               <div className="text-xl font-bold text-indigo-600 dark:text-indigo-400 mt-1">
                 {formatInr(stats.totalGstAmount)}
               </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">18% On Service Charges</p>
+              <p className="text-[11px] text-[#536c72] mt-0.5">18% On Service Charges</p>
             </div>
 
             {/* Outstanding Due */}
-            <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 shadow-sm">
               <span className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 uppercase tracking-wider block">
                 Outstanding Balance
               </span>
               <div className="text-xl font-bold text-rose-600 dark:text-rose-400 mt-1">
                 {formatInr(stats.totalPendingAmount)}
               </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">{stats.pendingInvoicesCount} Due Cases</p>
+              <p className="text-[11px] text-[#536c72] mt-0.5">{stats.pendingInvoicesCount} Due Cases</p>
             </div>
           </div>
 
           {/* Unified Sub-Navigation & Partner Clinic Category Toolbar */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-2.5 rounded-2xl border border-[#1d3840]/12 dark:border-slate-800 shadow-xs">
             {/* Billing Mode Status Tabs */}
-            <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl w-fit">
+            <div className="flex flex-wrap items-center gap-1.5 bg-[#edf5f2] dark:bg-slate-800/80 p-1 rounded-xl w-fit">
               <button
                 type="button"
                 onClick={() => {
@@ -651,8 +651,8 @@ export function InvoiceTrackerDirectory() {
                 }}
                 className={`px-3 py-1.5 rounded-lg font-semibold text-xs transition-all ${
                   modeTab === "ALL"
-                    ? "bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 shadow-xs"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900"
+                    ? "bg-white dark:bg-slate-700 text-[#162d34] dark:text-slate-100 shadow-xs"
+                    : "text-[#41595f] dark:text-[#536c72] hover:text-[#162d34]"
                 }`}
               >
                 All Billable ({stats.totalInvoices})
@@ -709,10 +709,10 @@ export function InvoiceTrackerDirectory() {
 
             {/* Partner Clinic Category Filter */}
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider hidden sm:inline-block">
+              <span className="text-[11px] font-bold text-[#536c72] uppercase tracking-wider hidden sm:inline-block">
                 Clinic Model:
               </span>
-              <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl">
+              <div className="flex items-center gap-1 bg-[#edf5f2] dark:bg-slate-800/80 p-1 rounded-xl">
                 <button
                   type="button"
                   id="btn-filter-clinic-all"
@@ -724,8 +724,8 @@ export function InvoiceTrackerDirectory() {
                   }}
                   className={`px-2.5 py-1 rounded-lg font-semibold text-xs transition-all ${
                     clinicInvoiceFilter === "ALL"
-                      ? "bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 shadow-xs"
-                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900"
+                      ? "bg-white dark:bg-slate-700 text-[#162d34] dark:text-slate-100 shadow-xs"
+                      : "text-[#41595f] dark:text-[#536c72] hover:text-[#162d34]"
                   }`}
                 >
                   All Clinics ({clinicBreakdown.length})
@@ -771,12 +771,12 @@ export function InvoiceTrackerDirectory() {
           </div>
 
           {/* TABLE CONTAINER */}
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-[#1d3840]/12 dark:border-slate-800 shadow-sm overflow-hidden">
             {/* Filter Bar */}
-            <div className="p-4 border-b border-slate-200 dark:border-slate-800 space-y-3 bg-slate-50/50 dark:bg-slate-900/50">
+            <div className="p-4 border-b border-[#1d3840]/12 dark:border-slate-800 space-y-3 bg-[#faf7f0]/70 dark:bg-slate-900/50">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="relative min-w-[260px] flex-1 max-w-md">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#536c72]" />
                   <Input
                     type="text"
                     placeholder="Search by Donor, Reg ID, Invoice #, Bill Ref, Clinic..."
@@ -796,7 +796,7 @@ export function InvoiceTrackerDirectory() {
                       setSelectedBranch("ALL");
                       setCurrentPage(1);
                     }}
-                    className="h-8.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-800 dark:text-slate-200"
+                    className="h-8.5 px-3 rounded-xl border border-[#1d3840]/12 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-[#162d34] dark:text-slate-200"
                   >
                     <option value="ALL">
                       {clinicInvoiceFilter === "ALL"
@@ -833,7 +833,7 @@ export function InvoiceTrackerDirectory() {
                       setSelectedYear(e.target.value);
                       setCurrentPage(1);
                     }}
-                    className="h-8.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200"
+                    className="h-8.5 px-3 rounded-xl border border-[#1d3840]/12 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-[#162d34] dark:text-slate-200"
                   >
                     <option value="ALL">All Years</option>
                     {availableYears.map((yr) => (
@@ -849,7 +849,7 @@ export function InvoiceTrackerDirectory() {
                       setSelectedMonth(e.target.value);
                       setCurrentPage(1);
                     }}
-                    className="h-8.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200"
+                    className="h-8.5 px-3 rounded-xl border border-[#1d3840]/12 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-[#162d34] dark:text-slate-200"
                   >
                     {MONTH_OPTIONS.map((m) => (
                       <option key={m.value} value={m.value}>{m.label}</option>
@@ -877,7 +877,7 @@ export function InvoiceTrackerDirectory() {
                       setSelectedFy(e.target.value);
                       setCurrentPage(1);
                     }}
-                    className="h-8.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-800 dark:text-slate-200"
+                    className="h-8.5 px-3 rounded-xl border border-[#1d3840]/12 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-[#162d34] dark:text-slate-200"
                   >
                     <option value="ALL">All Financial Years</option>
                     <option value="2027-28">FY 2027-28</option>
@@ -893,7 +893,7 @@ export function InvoiceTrackerDirectory() {
                       setSelectedQuarter(e.target.value);
                       setCurrentPage(1);
                     }}
-                    className="h-8.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-800 dark:text-slate-200"
+                    className="h-8.5 px-3 rounded-xl border border-[#1d3840]/12 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-[#162d34] dark:text-slate-200"
                   >
                     <option value="ALL">All Quarters</option>
                     <option value="Q1">Q1 (Apr - Jun)</option>
@@ -909,7 +909,7 @@ export function InvoiceTrackerDirectory() {
                       setStatusFilter(e.target.value);
                       setCurrentPage(1);
                     }}
-                    className="h-8.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-800 dark:text-slate-200"
+                    className="h-8.5 px-3 rounded-xl border border-[#1d3840]/12 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-[#162d34] dark:text-slate-200"
                   >
                     <option value="ALL">All Payment Statuses</option>
                     <option value="PAID">Fully Received</option>
@@ -918,12 +918,12 @@ export function InvoiceTrackerDirectory() {
                   </select>
 
                   {/* Donor Type */}
-                  <div className="flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200">
+                  <div className="flex bg-[#edf5f2] dark:bg-slate-800 p-0.5 rounded-xl border border-[#1d3840]/12">
                     <button
                       type="button"
                       onClick={() => setDonorTypeFilter("all")}
                       className={`px-2.5 py-1 text-xs font-semibold rounded-lg ${
-                        donorTypeFilter === "all" ? "bg-white text-slate-900 shadow-xs" : "text-slate-500"
+                        donorTypeFilter === "all" ? "bg-white text-[#162d34] shadow-xs" : "text-[#536c72]"
                       }`}
                     >
                       All
@@ -932,7 +932,7 @@ export function InvoiceTrackerDirectory() {
                       type="button"
                       onClick={() => setDonorTypeFilter("egg")}
                       className={`px-2.5 py-1 text-xs font-semibold rounded-lg ${
-                        donorTypeFilter === "egg" ? "bg-white text-pink-600 shadow-xs" : "text-slate-500"
+                        donorTypeFilter === "egg" ? "bg-white text-pink-600 shadow-xs" : "text-[#536c72]"
                       }`}
                     >
                       Egg
@@ -941,7 +941,7 @@ export function InvoiceTrackerDirectory() {
                       type="button"
                       onClick={() => setDonorTypeFilter("sperm")}
                       className={`px-2.5 py-1 text-xs font-semibold rounded-lg ${
-                        donorTypeFilter === "sperm" ? "bg-white text-indigo-600 shadow-xs" : "text-slate-500"
+                        donorTypeFilter === "sperm" ? "bg-white text-indigo-600 shadow-xs" : "text-[#536c72]"
                       }`}
                     >
                       Sperm
@@ -954,7 +954,7 @@ export function InvoiceTrackerDirectory() {
             {/* Table */}
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
-                <thead className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold uppercase text-[10px] tracking-wider">
+                <thead className="bg-[#faf7f0]/70 dark:bg-slate-800/80 border-b border-[#1d3840]/12 dark:border-slate-700 text-[#41595f] dark:text-slate-300 font-semibold uppercase text-[10px] tracking-wider">
                   <tr>
                     <th className="py-3 px-3 w-8 text-center">
                       <input
@@ -979,12 +979,12 @@ export function InvoiceTrackerDirectory() {
                     <th className="py-3 px-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-800">
                   {loading ? (
                     <TableSkeletonRows columns={11} rows={6} density={tableDensity} />
                   ) : invoices.length === 0 ? (
                     <tr>
-                      <td colSpan={11} className="py-16 text-center text-slate-500">
+                      <td colSpan={11} className="py-16 text-center text-[#536c72]">
                         <Receipt className="h-10 w-10 mx-auto text-slate-300 mb-2" />
                         No donors or invoices found matching your filters.
                       </td>
@@ -999,7 +999,7 @@ export function InvoiceTrackerDirectory() {
                       return (
                         <tr
                           key={inv.registrationId}
-                          className={`hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors ${
+                          className={`hover:bg-[#faf7f0]/70 dark:hover:bg-slate-800/40 transition-colors ${
                             isSelected ? "bg-indigo-50/40 dark:bg-indigo-950/20" : ""
                           }`}
                         >
@@ -1040,17 +1040,17 @@ export function InvoiceTrackerDirectory() {
 
                           {/* Donor & Reg */}
                           <td className="py-3 px-3">
-                            <div className="font-semibold text-slate-900 dark:text-slate-100">
+                            <div className="font-semibold text-[#162d34] dark:text-slate-100">
                               {inv.donorName}
                             </div>
-                            <div className="text-[10px] text-slate-500 font-mono">
+                            <div className="text-[10px] text-[#536c72] font-mono">
                               {inv.registrationId} ({inv.donorType})
                             </div>
                           </td>
 
                           {/* Clinic & Branch */}
                           <td className="py-3 px-3">
-                            <div className="font-medium text-slate-900 dark:text-slate-100 flex items-center gap-1.5 flex-wrap">
+                            <div className="font-medium text-[#162d34] dark:text-slate-100 flex items-center gap-1.5 flex-wrap">
                               <span>{inv.assignedHospital?.name || "Unassigned Clinic"}</span>
                               {inv.assignedHospital?.wantInvoice !== false ? (
                                 <span className="inline-flex items-center gap-0.5 text-[9px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 px-1.5 py-0.2 rounded border border-emerald-200 dark:border-emerald-800">
@@ -1062,22 +1062,22 @@ export function InvoiceTrackerDirectory() {
                                 </span>
                               )}
                             </div>
-                            <div className="text-[10px] text-slate-500">{inv.assignedBranch}</div>
+                            <div className="text-[10px] text-[#536c72]">{inv.assignedBranch}</div>
                           </td>
 
                           {/* Pickup Date */}
-                          <td className="py-3 px-3 font-medium text-slate-700 dark:text-slate-300">
+                          <td className="py-3 px-3 font-medium text-[#1d3840] dark:text-slate-300">
                             {inv.pickupDate || "-"}
                           </td>
 
                           {/* Deal Price */}
-                          <td className="py-3 px-3 text-right font-medium text-slate-900 dark:text-slate-100">
+                          <td className="py-3 px-3 text-right font-medium text-[#162d34] dark:text-slate-100">
                             ₹{inv.dealPrice?.toLocaleString("en-IN")}
                           </td>
 
                           {/* TDS */}
                           <td className={`py-3 px-3 text-right font-medium ${
-                            (inv.tdsAmount || 0) > 0 ? "text-amber-600 dark:text-amber-400 font-semibold" : "text-slate-400 dark:text-slate-500"
+                            (inv.tdsAmount || 0) > 0 ? "text-amber-600 dark:text-amber-400 font-semibold" : "text-[#536c72] dark:text-[#536c72]"
                           }`}>
                             ₹{(inv.tdsAmount || 0).toLocaleString("en-IN")}
                           </td>
@@ -1089,7 +1089,7 @@ export function InvoiceTrackerDirectory() {
 
                           {/* Pending */}
                           <td className={`py-3 px-3 text-right font-bold ${
-                            (inv.pendingAmount || 0) > 0 ? "text-rose-600 dark:text-rose-400" : "text-slate-400 dark:text-slate-500"
+                            (inv.pendingAmount || 0) > 0 ? "text-rose-600 dark:text-rose-400" : "text-[#536c72] dark:text-[#536c72]"
                           }`}>
                             ₹{(inv.pendingAmount || 0).toLocaleString("en-IN")}
                           </td>
@@ -1156,7 +1156,7 @@ export function InvoiceTrackerDirectory() {
                                 variant="ghost"
                                 size="sm"
                                 onClick={() => setHistoryModalDonor(inv)}
-                                className="h-7 px-2 text-slate-500 hover:text-slate-800 text-xs font-medium gap-1"
+                                className="h-7 px-2 text-[#536c72] hover:text-[#162d34] text-xs font-medium gap-1"
                                 title="View Payment History"
                               >
                                 <History className="h-3.5 w-3.5" />
@@ -1173,7 +1173,7 @@ export function InvoiceTrackerDirectory() {
 
             {/* Pagination */}
             {totalPages > 1 && (
-              <div className="p-4 border-t border-slate-200 dark:border-slate-800">
+              <div className="p-4 border-t border-[#1d3840]/12 dark:border-slate-800">
                 <CustomPagination
                   currentPage={currentPage}
                   totalPages={totalPages}
@@ -1205,7 +1205,7 @@ export function InvoiceTrackerDirectory() {
             size="sm"
             onClick={() => handleDownloadAllPdfs()}
             disabled={isDownloadingZip}
-            className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs h-8 gap-1.5"
+            className="bg-[#1d3840] hover:bg-[#162d34] text-white font-semibold text-xs h-8 gap-1.5"
           >
             <Download className="h-3.5 w-3.5" />
             Download Invoices (.ZIP)
@@ -1215,7 +1215,7 @@ export function InvoiceTrackerDirectory() {
             variant="ghost"
             size="sm"
             onClick={() => setSelectedIds([])}
-            className="text-xs text-slate-400 hover:text-white h-8 px-2"
+            className="text-xs text-[#536c72] hover:text-white h-8 px-2"
           >
             Clear
           </Button>

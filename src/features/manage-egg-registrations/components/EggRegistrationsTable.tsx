@@ -82,9 +82,7 @@ interface EggRegistrationsTableProps {
 export function EggRegistrationsTable({
   paginatedRegs,
   loading,
-  actionLoading,
   selectedIds,
-  setSelectedIds,
   tableDensity,
   setTableDensity,
   visibleColumns,
@@ -97,10 +95,6 @@ export function EggRegistrationsTable({
   onPageSizeChange,
   onSelectAll,
   onSelectRow,
-  onOpenBulkAssign,
-  onBulkPrint,
-  onExportCsv,
-  onBulkStatusChange,
   onOpenPaymentModal,
   onOpenForm13Modal,
   onOpenForm14Modal,
@@ -114,101 +108,24 @@ export function EggRegistrationsTable({
 }: EggRegistrationsTableProps) {
   return (
     <>
-      {selectedIds.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-teal-50 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-900 px-4 py-3 rounded-2xl animate-fade-in">
-          <div className="font-semibold text-teal-800 dark:text-teal-400">
-            Selected <span className="font-bold">{selectedIds.length}</span> registries
-          </div>
-          <div className="flex items-center gap-2">
-            <Button
-              onClick={onOpenBulkAssign}
-              className="bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs gap-1 py-1 px-3 h-8 cursor-pointer"
-            >
-              <Building2 className="w-3.5 h-3.5" /> Assign Hospital
-            </Button>
-            <Button
-              onClick={onBulkPrint}
-              variant="outline"
-              className="rounded-xl text-xs gap-1 py-1 px-3 h-8 border-teal-200 text-teal-700 hover:bg-teal-100"
-            >
-              <Printer className="w-3.5 h-3.5" /> Print PDFs
-            </Button>
-            <Button
-              variant="outline"
-              onClick={onExportCsv}
-              className="border-teal-250 text-teal-800 dark:text-teal-300 rounded-xl text-xs gap-1 py-1 px-3 h-8"
-            >
-              <FileSpreadsheet className="w-3.5 h-3.5" /> Export Selected
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => onBulkStatusChange("FILE_COMPLETED")}
-              disabled={actionLoading}
-              className="border-blue-200 text-blue-700 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/50 rounded-xl text-xs gap-1 py-1 px-3 h-8"
-            >
-              <FileCheck className="w-3.5 h-3.5" /> File Completed
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => onBulkStatusChange("COMPLETED")}
-              disabled={actionLoading}
-              className="border-purple-200 text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-950/50 rounded-xl text-xs gap-1 py-1 px-3 h-8"
-            >
-              <CheckCircle2 className="w-3.5 h-3.5" /> Completed
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => onBulkStatusChange("APPROVED")}
-              disabled={actionLoading}
-              className="border-emerald-200 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 rounded-xl text-xs gap-1 py-1 px-3 h-8"
-            >
-              <Check className="w-3.5 h-3.5" /> Approve
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => onBulkStatusChange("SUSPENDED")}
-              disabled={actionLoading}
-              className="border-amber-250 text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/50 rounded-xl text-xs gap-1 py-1 px-3 h-8"
-            >
-              <AlertCircle className="w-3.5 h-3.5" /> Suspend
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => onBulkStatusChange("CANCELLED")}
-              disabled={actionLoading}
-              className="border-rose-250 text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-xl text-xs gap-1 py-1 px-3 h-8"
-            >
-              <XCircle className="w-3.5 h-3.5" /> Cancel
-            </Button>
-            <Button
-              variant="ghost"
-              onClick={() => setSelectedIds([])}
-              className="text-slate-500 rounded-xl text-xs py-1 px-2 h-8 hover:bg-slate-100 dark:hover:bg-slate-900"
-            >
-              Clear Selection
-            </Button>
-          </div>
-        </div>
-      )}
-
       <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
-        <div className="text-slate-500 font-medium text-[11px] flex items-center gap-1.5">
+        <div className="text-[#536c72] font-medium text-[11px] flex items-center gap-1.5">
           <span>
             Showing{" "}
-            <strong className="text-slate-900 dark:text-slate-100">{paginatedRegs.length}</strong>{" "}
+            <strong className="text-[#162d34] dark:text-slate-100">{paginatedRegs.length}</strong>{" "}
             donor registries
           </span>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700">
+          <div className="flex items-center bg-[#edf5f2] dark:bg-slate-800 p-0.5 rounded-lg border border-[#1d3840]/12 dark:border-slate-700">
             <button
               type="button"
               onClick={() => setTableDensity("compact")}
               className={`px-2 py-1 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
                 tableDensity === "compact"
                   ? "bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-300 shadow-2xs"
-                  : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+                  : "text-[#536c72] hover:text-[#162d34] dark:hover:text-slate-200"
               }`}
               title="Compact view - fit more rows"
             >
@@ -220,7 +137,7 @@ export function EggRegistrationsTable({
               className={`px-2 py-1 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
                 tableDensity === "comfortable"
                   ? "bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-300 shadow-2xs"
-                  : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+                  : "text-[#536c72] hover:text-[#162d34] dark:hover:text-slate-200"
               }`}
               title="Comfortable view - default spacing"
             >
@@ -234,15 +151,15 @@ export function EggRegistrationsTable({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-7 px-2.5 text-[11px] rounded-lg gap-1.5 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 cursor-pointer"
+                  className="h-7 px-2.5 text-[11px] rounded-lg gap-1.5 border-[#1d3840]/12 dark:border-slate-700 text-[#41595f] dark:text-slate-300 cursor-pointer"
                 >
-                  <SlidersHorizontal className="w-3 h-3 text-slate-400" />
+                  <SlidersHorizontal className="w-3 h-3 text-[#536c72]" />
                   <span>Columns</span>
                 </Button>
               }
             />
             <DropdownMenuContent align="end" className="w-48 p-2 rounded-xl text-xs space-y-1">
-              <div className="font-bold text-[10px] text-slate-400 uppercase px-2 py-1">
+              <div className="font-bold text-[10px] text-[#536c72] uppercase px-2 py-1">
                 Visible Columns
               </div>
               {[
@@ -257,7 +174,7 @@ export function EggRegistrationsTable({
               ].map((col) => (
                 <label
                   key={col.key}
-                  className="flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer select-none text-[11px] font-medium"
+                  className="flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-[#edf5f2] dark:hover:bg-slate-800 cursor-pointer select-none text-[11px] font-medium"
                 >
                   <input
                     type="checkbox"
@@ -275,17 +192,17 @@ export function EggRegistrationsTable({
         </div>
       </div>
 
-      <Card className="rounded-2xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden shadow-sm">
+      <Card className="rounded-2xl border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden shadow-sm">
         {loading ? (
           <DataTableSkeleton rows={8} density={tableDensity} />
         ) : paginatedRegs.length === 0 ? (
-          <div className="text-center py-20 text-slate-400 text-xs">
+          <div className="text-center py-20 text-[#536c72] text-xs">
             No approved donor records found.
           </div>
         ) : (
           <div className="overflow-x-auto w-full">
             <table className="w-full min-w-[1440px] text-left text-xs border-collapse">
-              <thead className="sticky top-0 z-20 backdrop-blur-md bg-slate-50/95 dark:bg-slate-900/95 text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-800 shadow-2xs">
+              <thead className="sticky top-0 z-20 bg-[#edf5f2] text-[#162d34] font-semibold border-b border-[#1d3840]/12">
                 <tr>
                   <th
                     className={`${
@@ -387,14 +304,14 @@ export function EggRegistrationsTable({
                   )}
                   <th
                     className={`${
-                      tableDensity === "compact" ? "py-2 px-2.5" : "p-3.5"
-                    } text-right whitespace-nowrap sticky right-0 bg-slate-50/95 dark:bg-slate-900/95 z-20 shadow-[-4px_0_8px_-2px_rgba(0,0,0,0.06)]`}
+                      tableDensity === "compact" ? "py-2.5 px-3" : "p-3.5"
+                    } text-right whitespace-nowrap sticky right-0 bg-[#edf5f2] z-30 border-l border-[#1d3840]/10 shadow-[-6px_0_12px_-4px_rgba(22,45,52,0.08)]`}
                   >
                     Actions
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-900">
+              <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-900">
                 {paginatedRegs.map((reg) => {
                   const dealInfo = getDonorDealInfo(reg);
                   const cellPad =
@@ -402,7 +319,7 @@ export function EggRegistrationsTable({
                   return (
                     <tr
                       key={reg._id}
-                      className={`group/row hover:bg-slate-50/50 dark:hover:bg-slate-900/50 ${
+                      className={`group/row hover:bg-[#faf7f0]/70 dark:hover:bg-slate-900/50 ${
                         selectedIds.includes(reg.registrationId) ? "bg-teal-50/20" : ""
                       }`}
                     >
@@ -426,20 +343,20 @@ export function EggRegistrationsTable({
                                 toast.success(`Donor ID ${reg.donorId} copied to clipboard`);
                               }}
                               title="Copy Donor ID"
-                              className="text-slate-400 hover:text-teal-600 transition-colors cursor-pointer p-0.5 rounded hover:bg-teal-100/50 dark:hover:bg-teal-900/50"
+                              className="text-[#536c72] hover:text-teal-600 transition-colors cursor-pointer p-0.5 rounded hover:bg-teal-100/50 dark:hover:bg-teal-900/50"
                             >
                               <Copy className="w-3 h-3" />
                             </button>
                           </div>
                         ) : (
-                          <span className="text-slate-400 font-mono text-[11px]">—</span>
+                          <span className="text-[#536c72] font-mono text-[11px]">—</span>
                         )}
                       </td>
                       <td className={`${cellPad} whitespace-nowrap`}>
-                        <div className="font-semibold text-slate-800 dark:text-slate-200">
+                        <div className="font-semibold text-[#162d34] dark:text-slate-200">
                           {reg.personalInfo?.fullName || "—"}
                         </div>
-                        <div className="text-[11px] text-slate-500 whitespace-nowrap">
+                        <div className="text-[11px] text-[#536c72] whitespace-nowrap">
                           {reg.personalInfo?.age ? `${reg.personalInfo.age} Yrs` : ""}{" "}
                           {reg.personalInfo?.gender ? `• ${reg.personalInfo.gender}` : ""}{" "}
                           {reg.personalInfo?.bloodGroup ? `• ${reg.personalInfo.bloodGroup}` : ""}
@@ -496,7 +413,7 @@ export function EggRegistrationsTable({
                               </span>
                             </div>
                           ) : (
-                            <span className="text-slate-400 dark:text-slate-500 font-medium text-[11px] italic">
+                            <span className="text-[#536c72] dark:text-[#536c72] font-medium text-[11px] italic">
                               Unassigned
                             </span>
                           )}
@@ -505,14 +422,14 @@ export function EggRegistrationsTable({
 
                       {visibleColumns.approvedBy && (
                         <td className={`${cellPad} whitespace-nowrap`}>
-                          <div className="font-medium text-slate-800 dark:text-slate-200">
+                          <div className="font-medium text-[#162d34] dark:text-slate-200">
                             {reg.reviewedBy
                               ? reg.reviewedBy.split("@")[0]
                               : reg.status === "APPROVED"
                               ? "Admin"
                               : "—"}
                           </div>
-                          <div className="text-[10px] text-slate-400 whitespace-nowrap">
+                          <div className="text-[10px] text-[#536c72] whitespace-nowrap">
                             {reg.reviewedAt
                               ? new Date(reg.reviewedAt).toLocaleDateString()
                               : reg.updatedAt
@@ -528,7 +445,7 @@ export function EggRegistrationsTable({
                             <span className="font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 rounded text-[11px] inline-block font-mono border border-emerald-200 dark:border-emerald-800">
                               ₹{dealInfo.amount.toLocaleString()}
                             </span>
-                            <div className="text-[10px] text-slate-500 capitalize whitespace-nowrap">
+                            <div className="text-[10px] text-[#536c72] capitalize whitespace-nowrap">
                               {dealInfo.category} Deal • {dealInfo.terms}
                             </div>
                           </div>
@@ -549,19 +466,19 @@ export function EggRegistrationsTable({
                                   <CheckCircle2 className="w-3 h-3 text-emerald-600" /> PAID
                                 </button>
                                 <div className="mt-1 space-y-0.5 text-[10px] whitespace-nowrap">
-                                  <div className="text-slate-600 dark:text-slate-400">
+                                  <div className="text-[#41595f] dark:text-[#536c72]">
                                     Paid:{" "}
-                                    <span className="font-semibold text-slate-800 dark:text-slate-200">
+                                    <span className="font-semibold text-[#162d34] dark:text-slate-200">
                                       {formatDisplayDate(dealInfo.paidAt) || "Recorded"}
                                     </span>
                                   </div>
                                   {dealInfo.paidBy && (
                                     <div
-                                      className="text-slate-500 truncate max-w-[130px]"
+                                      className="text-[#536c72] truncate max-w-[130px]"
                                       title={dealInfo.paidBy}
                                     >
                                       By:{" "}
-                                      <span className="font-bold text-slate-700 dark:text-slate-300">
+                                      <span className="font-bold text-[#1d3840] dark:text-slate-300">
                                         {dealInfo.paidBy}
                                       </span>
                                     </div>
@@ -592,7 +509,7 @@ export function EggRegistrationsTable({
                             return (
                               <div className="space-y-1.5">
                                 <div className="flex items-center gap-1.5">
-                                  <span className="text-[10px] font-bold text-slate-500 w-13">
+                                  <span className="text-[10px] font-bold text-[#536c72] w-13">
                                     Form 13:
                                   </span>
                                   {form13.isUploaded ? (
@@ -634,14 +551,14 @@ export function EggRegistrationsTable({
                                       <Upload className="w-2.5 h-2.5 text-rose-600" /> + Upload
                                     </button>
                                   ) : (
-                                    <span className="inline-flex items-center gap-1 font-bold text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full text-[10px] border border-slate-200 dark:border-slate-700 select-none">
+                                    <span className="inline-flex items-center gap-1 font-bold text-[#536c72] bg-[#edf5f2] dark:bg-slate-800 px-2 py-0.5 rounded-full text-[10px] border border-[#1d3840]/12 dark:border-slate-700 select-none">
                                       <Lock className="w-2.5 h-2.5 text-amber-500" /> Locked
                                     </span>
                                   )}
                                 </div>
 
                                 <div className="flex items-center gap-1.5">
-                                  <span className="text-[10px] font-bold text-slate-500 w-13">
+                                  <span className="text-[10px] font-bold text-[#536c72] w-13">
                                     Form 14:
                                   </span>
                                   {form14.isUploaded ? (
@@ -683,7 +600,7 @@ export function EggRegistrationsTable({
                                       <Upload className="w-2.5 h-2.5 text-rose-600" /> + Upload
                                     </button>
                                   ) : (
-                                    <span className="inline-flex items-center gap-1 font-bold text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full text-[10px] border border-slate-200 dark:border-slate-700 select-none">
+                                    <span className="inline-flex items-center gap-1 font-bold text-[#536c72] bg-[#edf5f2] dark:bg-slate-800 px-2 py-0.5 rounded-full text-[10px] border border-[#1d3840]/12 dark:border-slate-700 select-none">
                                       <Lock className="w-2.5 h-2.5 text-amber-500" /> Locked
                                     </span>
                                   )}
@@ -774,7 +691,7 @@ export function EggRegistrationsTable({
                                   <button
                                     type="button"
                                     onClick={() => onOpenHistory(reg)}
-                                    className="text-[9px] text-slate-500 hover:text-teal-600 block text-left font-semibold cursor-pointer mt-0.5 truncate max-w-[130px] whitespace-nowrap"
+                                    className="text-[9px] text-[#536c72] hover:text-teal-600 block text-left font-semibold cursor-pointer mt-0.5 truncate max-w-[130px] whitespace-nowrap"
                                     title="Click to view history chain"
                                   >
                                     By: <span className="font-bold">{reg.updatedBy}</span>
@@ -790,7 +707,7 @@ export function EggRegistrationsTable({
                         className={`${cellPad} text-right whitespace-nowrap sticky right-0 z-10 shadow-[-4px_0_8px_-2px_rgba(0,0,0,0.06)] ${
                           selectedIds.includes(reg.registrationId)
                             ? "bg-[#f5fbfb] dark:bg-slate-900"
-                            : "bg-white group-hover/row:bg-slate-50 dark:bg-slate-950 dark:group-hover/row:bg-slate-900"
+                            : "bg-white group-hover/row:bg-[#faf7f0]/70 dark:bg-slate-950 dark:group-hover/row:bg-slate-900"
                         }`}
                       >
                         <div className="flex items-center justify-end gap-1">
@@ -809,7 +726,7 @@ export function EggRegistrationsTable({
                                 <Button
                                   size="sm"
                                   variant="ghost"
-                                  className="h-7 w-7 p-0 rounded-lg text-slate-500 hover:text-foreground hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                                  className="h-7 w-7 p-0 rounded-lg text-[#536c72] hover:text-foreground hover:bg-[#edf5f2] dark:hover:bg-slate-800 cursor-pointer"
                                   title="Actions"
                                 >
                                   <MoreHorizontal className="w-4 h-4" />

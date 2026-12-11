@@ -115,11 +115,11 @@ export function FileUploadField({
 
   return (
     <div className="space-y-2">
-      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+      <label className="block text-xs font-semibold text-[#1d3840] dark:text-slate-300">
         {label} {required && <span className="text-red-500">*</span>}
       </label>
       {description && (
-        <p className="text-[10px] text-slate-400">{description}</p>
+        <p className="text-[10px] text-[#536c72]">{description}</p>
       )}
 
       <input
@@ -140,7 +140,7 @@ export function FileUploadField({
             <img
               src={value.url}
               alt={value.name || value.fileName || "Uploaded Image"}
-              className="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0"
+              className="w-12 h-12 rounded-lg object-cover border border-[#1d3840]/12 shrink-0"
             />
           ) : (
             <div className="w-12 h-12 rounded-lg bg-blue-100 dark:bg-blue-950 flex items-center justify-center shrink-0">
@@ -148,7 +148,7 @@ export function FileUploadField({
             </div>
           )}
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 truncate">
+            <p className="text-xs font-semibold text-[#1d3840] dark:text-slate-300 truncate">
               {value.name || value.fileName || "Uploaded File"}
             </p>
             <p className="text-[10px] text-emerald-600 font-medium flex items-center gap-1">
@@ -168,7 +168,7 @@ export function FileUploadField({
               variant="outline"
               onClick={() => !uploading && fileInputRef.current?.click()}
               disabled={uploading}
-              className="h-8 text-xs px-2.5 rounded-lg border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer gap-1.5 font-medium shadow-2xs"
+              className="h-8 text-xs px-2.5 rounded-lg border-slate-300 dark:border-slate-700 text-[#1d3840] dark:text-slate-200 hover:bg-[#edf5f2] dark:hover:bg-slate-800 cursor-pointer gap-1.5 font-medium shadow-2xs"
               title="Upload new file to replace"
             >
               {uploading ? (
@@ -183,7 +183,7 @@ export function FileUploadField({
               size="sm"
               variant="ghost"
               onClick={() => setViewerOpen(true)}
-              className="h-8 w-8 p-0 rounded-lg cursor-pointer text-slate-500 hover:text-slate-900 dark:hover:text-slate-100"
+              className="h-8 w-8 p-0 rounded-lg cursor-pointer text-[#536c72] hover:text-[#162d34] dark:hover:text-slate-100"
               title="Preview Document"
             >
               <Eye className="w-4 h-4" />
@@ -209,18 +209,18 @@ export function FileUploadField({
           className={`w-full p-4 rounded-xl border-2 border-dashed transition-colors text-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
             error 
               ? "border-red-500 hover:border-red-600 bg-red-500/5 text-red-600" 
-              : "border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-600"
+              : "border-[#1d3840]/12 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-600"
           }`}
         >
           {uploading ? (
             <Loader2 className="w-6 h-6 text-blue-500 mx-auto animate-spin" />
           ) : (
-            <Upload className={`w-6 h-6 mx-auto ${error ? "text-red-400" : "text-slate-400"}`} />
+            <Upload className={`w-6 h-6 mx-auto ${error ? "text-red-400" : "text-[#536c72]"}`} />
           )}
-          <p className="text-xs font-medium text-slate-500 mt-2">
+          <p className="text-xs font-medium text-[#536c72] mt-2">
             {uploading ? "Uploading..." : `Click to upload ${label}`}
           </p>
-          <p className="text-[10px] text-slate-400 mt-0.5">PDF, JPG, PNG up to 10MB</p>
+          <p className="text-[10px] text-[#536c72] mt-0.5">PDF, JPG, PNG up to 10MB</p>
         </button>
       )}
 

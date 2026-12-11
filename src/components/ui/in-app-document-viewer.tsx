@@ -269,7 +269,7 @@ export function InAppDocumentViewer({
             transform: `translate(calc(-50% + ${position.x}px), calc(-50% + ${position.y}px))`,
           }}
           className={cn(
-            "fixed top-1/2 left-1/2 z-50 flex flex-col rounded-3xl bg-background border border-slate-200 dark:border-slate-800 shadow-2xl outline-none duration-75 overflow-hidden pointer-events-auto",
+            "fixed top-1/2 left-1/2 z-50 flex flex-col rounded-3xl bg-background border border-[#1d3840]/12 dark:border-slate-800 shadow-2xl outline-none duration-75 overflow-hidden pointer-events-auto",
             isMaximized
               ? "w-[96vw] max-w-6xl h-[92vh]"
               : isImage
@@ -288,13 +288,13 @@ export function InAppDocumentViewer({
             title="Click and drag to move window anywhere on screen"
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="p-1.5 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0" title="Draggable window">
+              <div className="p-1.5 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-[#1d3840] dark:text-slate-300 shrink-0" title="Draggable window">
                 <Move className="w-3.5 h-3.5" />
               </div>
               <div className="min-w-0">
                 <DialogTitle className="text-sm sm:text-base font-bold text-foreground flex items-center gap-2 truncate">
                   <span className="truncate">{title}</span>
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border uppercase shrink-0">
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#edf5f2] dark:bg-slate-800 text-[#1d3840] dark:text-slate-300 border uppercase shrink-0">
                     {isPdf ? "PDF" : "Image"}
                   </span>
                 </DialogTitle>
@@ -308,12 +308,12 @@ export function InAppDocumentViewer({
             {/* Action Toolbar */}
             <div className="flex items-center gap-1 sm:gap-1.5 flex-wrap">
               {isImage && (
-                <div className="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 border border-slate-200 dark:border-slate-700 mr-0.5">
+                <div className="flex items-center bg-[#edf5f2] dark:bg-slate-800 rounded-lg p-0.5 border border-[#1d3840]/12 dark:border-slate-700 mr-0.5">
                   <Button
                     size="sm"
                     variant="ghost"
                     onClick={handleZoomIn}
-                    className="h-6 w-6 p-0 rounded text-slate-600 dark:text-slate-300"
+                    className="h-6 w-6 p-0 rounded text-[#41595f] dark:text-slate-300"
                     title="Zoom In"
                   >
                     <ZoomIn className="w-3 h-3" />
@@ -322,7 +322,7 @@ export function InAppDocumentViewer({
                     size="sm"
                     variant="ghost"
                     onClick={handleZoomOut}
-                    className="h-6 w-6 p-0 rounded text-slate-600 dark:text-slate-300"
+                    className="h-6 w-6 p-0 rounded text-[#41595f] dark:text-slate-300"
                     title="Zoom Out"
                   >
                     <ZoomOut className="w-3 h-3" />
@@ -331,7 +331,7 @@ export function InAppDocumentViewer({
                     size="sm"
                     variant="ghost"
                     onClick={handleRotate}
-                    className="h-6 w-6 p-0 rounded text-slate-600 dark:text-slate-300"
+                    className="h-6 w-6 p-0 rounded text-[#41595f] dark:text-slate-300"
                     title="Rotate 90°"
                   >
                     <RotateCw className="w-3 h-3" />
@@ -355,7 +355,7 @@ export function InAppDocumentViewer({
                 size="sm"
                 variant="ghost"
                 onClick={() => setIsMaximized(!isMaximized)}
-                className="h-7 w-7 p-0 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="h-7 w-7 p-0 rounded-lg text-[#41595f] dark:text-slate-300 hover:bg-[#edf5f2] dark:hover:bg-slate-800"
                 title={isMaximized ? "Restore compact size" : "Maximize view"}
               >
                 {isMaximized ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -365,7 +365,7 @@ export function InAppDocumentViewer({
                 size="sm"
                 variant="outline"
                 onClick={handlePrint}
-                className="h-7 px-2 rounded-lg text-[11px] gap-1 shadow-2xs text-slate-700 dark:text-slate-200 border-slate-200 hover:bg-slate-100"
+                className="h-7 px-2 rounded-lg text-[11px] gap-1 shadow-2xs text-[#1d3840] dark:text-slate-200 border-[#1d3840]/12 hover:bg-[#edf5f2]"
                 title="Print document"
               >
                 <Printer className="w-3 h-3 text-rose-600" />
@@ -376,7 +376,7 @@ export function InAppDocumentViewer({
                 <Button
                   size="sm"
                   variant="outline"
-                  className="h-7 px-2 rounded-lg text-[11px] gap-1 shadow-2xs text-slate-700 dark:text-slate-200 border-slate-200 hover:bg-slate-100"
+                  className="h-7 px-2 rounded-lg text-[11px] gap-1 shadow-2xs text-[#1d3840] dark:text-slate-200 border-[#1d3840]/12 hover:bg-[#edf5f2]"
                   title="Download file"
                 >
                   <Download className="w-3 h-3 text-teal-600" />
@@ -394,7 +394,7 @@ export function InAppDocumentViewer({
                 <Button
                   size="sm"
                   variant="outline"
-                  className="h-7 px-2 rounded-lg text-[11px] gap-1 shadow-2xs text-slate-700 dark:text-slate-200 border-slate-200 hover:bg-slate-100"
+                  className="h-7 px-2 rounded-lg text-[11px] gap-1 shadow-2xs text-[#1d3840] dark:text-slate-200 border-[#1d3840]/12 hover:bg-[#edf5f2]"
                 >
                   <ExternalLink className="w-3 h-3 text-blue-600" />
                 </Button>
@@ -404,7 +404,7 @@ export function InAppDocumentViewer({
                 size="sm"
                 variant="ghost"
                 onClick={onClose}
-                className="h-7 w-7 p-0 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer ml-0.5"
+                className="h-7 w-7 p-0 rounded-lg text-[#536c72] hover:bg-[#edf5f2] dark:hover:bg-slate-800 cursor-pointer ml-0.5"
                 title="Close viewer"
               >
                 <X className="w-4 h-4" />
@@ -415,7 +415,7 @@ export function InAppDocumentViewer({
           {/* Viewport */}
           <div
             className={cn(
-              "w-full bg-slate-100/60 dark:bg-slate-950/60 overflow-hidden relative flex items-center justify-center p-2 sm:p-3",
+              "w-full bg-[#edf5f2]/60 dark:bg-slate-950/60 overflow-hidden relative flex items-center justify-center p-2 sm:p-3",
               isMaximized
                 ? "flex-1 h-full min-h-[500px]"
                 : isImage
@@ -434,7 +434,7 @@ export function InAppDocumentViewer({
               <div className="flex flex-col items-center justify-center gap-3 p-5 text-center max-w-sm bg-white dark:bg-slate-900 rounded-2xl border border-red-200 shadow-xs z-10">
                 <AlertCircle className="w-8 h-8 text-red-500" />
                 <div>
-                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">Unable to display document</h4>
+                  <h4 className="text-xs font-bold text-[#162d34] dark:text-white">Unable to display document</h4>
                   <p className="text-[11px] text-muted-foreground mt-0.5">
                     The file can still be downloaded or opened directly in a new tab.
                   </p>
@@ -461,7 +461,7 @@ export function InAppDocumentViewer({
             )}
 
             {isPdf ? (
-              <div className="w-full h-full overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
+              <div className="w-full h-full overflow-hidden rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
                 <ReactPdfViewer
                   pdfUrl={internalProxyUrl}
                   title={title}
@@ -488,7 +488,7 @@ export function InAppDocumentViewer({
                     transform: `scale(${zoomLevel}) rotate(${rotation}deg)`,
                     transition: "transform 0.15s ease-in-out",
                   }}
-                  className="max-w-full max-h-[50vh] object-contain rounded-xl border border-slate-200 dark:border-slate-800 shadow-md bg-white dark:bg-slate-900 pointer-events-auto"
+                  className="max-w-full max-h-[50vh] object-contain rounded-xl border border-[#1d3840]/12 dark:border-slate-800 shadow-md bg-white dark:bg-slate-900 pointer-events-auto"
                 />
               </div>
             )}

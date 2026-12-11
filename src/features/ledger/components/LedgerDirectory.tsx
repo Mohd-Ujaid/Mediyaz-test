@@ -11,11 +11,11 @@ const ReactPdfViewer = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex flex-col h-screen w-screen justify-center items-center font-sans gap-3.5 bg-slate-50 select-none">
+      <div className="flex flex-col h-screen w-screen justify-center items-center font-sans gap-3.5 bg-[#faf7f0]/70 select-none">
         <div className="w-11 h-11 border-4 border-teal-600 border-t-transparent rounded-full animate-spin" />
         <div className="text-center">
-          <div className="text-slate-800 font-semibold text-sm">Preparing Document</div>
-          <div className="text-slate-500 text-xs mt-1">Loading PDF Statement...</div>
+          <div className="text-[#162d34] font-semibold text-sm">Preparing Document</div>
+          <div className="text-[#536c72] text-xs mt-1">Loading PDF Statement...</div>
         </div>
       </div>
     ),
@@ -136,13 +136,13 @@ export function LedgerDirectory() {
       )}
 
       {l.isPdfViewerOpen && (
-        <div className="fixed inset-0 z-[9999] bg-slate-100 flex flex-col overflow-hidden">
+        <div className="fixed inset-0 z-[9999] bg-[#edf5f2] flex flex-col overflow-hidden">
           {l.isPdfLoading ? (
-            <div className="flex flex-col h-screen w-screen justify-center items-center font-sans gap-3.5 bg-slate-50 select-none">
+            <div className="flex flex-col h-screen w-screen justify-center items-center font-sans gap-3.5 bg-[#faf7f0]/70 select-none">
               <div className="w-11 h-11 border-4 border-teal-600 border-t-transparent rounded-full animate-spin" />
               <div className="text-center">
-                <div className="text-slate-800 font-semibold text-sm">Preparing Document</div>
-                <div className="text-slate-500 text-xs mt-1">Generating {l.pdfViewerData.title}...</div>
+                <div className="text-[#162d34] font-semibold text-sm">Preparing Document</div>
+                <div className="text-[#536c72] text-xs mt-1">Generating {l.pdfViewerData.title}...</div>
               </div>
             </div>
           ) : (

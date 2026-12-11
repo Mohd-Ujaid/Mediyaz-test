@@ -66,7 +66,7 @@ export default async function AdminLayout({
         user: {
           id: session.user?.id || "",
           name: session.user?.name || "Mediyaz Administrator",
-          email: session.user?.email || "admin@mediyaz.org",
+          email: session.user?.email || "admin@mediyazartbank.com",
           role: (session.user as any)?.role || "ADMIN",
           image: session.user?.image || null,
           permissions: (session.user as any)?.permissions || [],

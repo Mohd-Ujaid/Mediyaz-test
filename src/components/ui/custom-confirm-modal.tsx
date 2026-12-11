@@ -85,7 +85,7 @@ export function CustomConfirmModal() {
 
   return (
     <Dialog open={open} onOpenChange={(val) => { if (!val) handleCancel(); }}>
-      <DialogContent className="max-w-md rounded-3xl p-6 sm:p-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+      <DialogContent className="max-w-md rounded-3xl p-6 sm:p-7 bg-white dark:bg-slate-900 border border-[#1d3840]/12 dark:border-slate-800 shadow-2xl space-y-4">
         <DialogHeader className="space-y-3">
           <div className="flex items-center gap-3">
             <div
@@ -106,21 +106,21 @@ export function CustomConfirmModal() {
               )}
             </div>
             <div>
-              <DialogTitle className="text-xl font-extrabold text-slate-900 dark:text-white">
+              <DialogTitle className="text-xl font-extrabold text-[#162d34] dark:text-white">
                 {title}
               </DialogTitle>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#536c72]">
                 Action Confirmation
               </span>
             </div>
           </div>
 
-          <DialogDescription className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+          <DialogDescription className="text-xs sm:text-sm text-[#41595f] dark:text-slate-300 leading-relaxed pt-1">
             {options.message}
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#1d3840]/10 dark:border-slate-800">
           <Button
             type="button"
             variant="outline"

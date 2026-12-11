@@ -48,7 +48,7 @@ export function FloatingBulkBar({
           onClick={onClear}
           variant="ghost"
           size="sm"
-          className="h-7 px-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg text-xs"
+          className="h-7 px-2 text-[#536c72] hover:text-white hover:bg-slate-800 rounded-lg text-xs"
           title="Clear selection"
         >
           <X className="w-3.5 h-3.5 mr-1" />

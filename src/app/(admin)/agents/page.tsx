@@ -472,10 +472,10 @@ export default function AdminAgentsPage() {
       {/* Page Title & Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
+          <h1 className="text-2xl font-bold tracking-tight text-[#162d34] flex items-center gap-2">
             <Users className="w-6 h-6 text-teal-600" /> Sourcing Agents & Affiliates
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-[#536c72] mt-1">
             Track donor coordinators, monitor referred candidates, and administer commission payouts.
           </p>
         </div>
@@ -490,44 +490,44 @@ export default function AdminAgentsPage() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="rounded-2xl border-slate-200">
+        <Card className="rounded-2xl border-[#1d3840]/12">
           <CardContent className="p-4 space-y-1">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Partners</p>
-            <p className="text-2xl font-black text-slate-900">{totalAgents}</p>
-            <p className="text-[11px] text-slate-500">Registered Sourcing Agents</p>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#536c72]">Total Partners</p>
+            <p className="text-2xl font-bold text-[#162d34]">{totalAgents}</p>
+            <p className="text-[11px] text-[#536c72]">Registered Sourcing Agents</p>
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl border-slate-200">
+        <Card className="rounded-2xl border-[#1d3840]/12">
           <CardContent className="p-4 space-y-1">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Donors Sourced</p>
-            <p className="text-2xl font-black text-teal-700">{totalSourced}</p>
-            <p className="text-[11px] text-slate-500">Egg & Sperm candidacies</p>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#536c72]">Donors Sourced</p>
+            <p className="text-2xl font-bold text-teal-700">{totalSourced}</p>
+            <p className="text-[11px] text-[#536c72]">Egg & Sperm candidacies</p>
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl border-slate-200">
+        <Card className="rounded-2xl border-[#1d3840]/12">
           <CardContent className="p-4 space-y-1">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Commission Due</p>
-            <p className="text-2xl font-black text-amber-600">₹{totalPayable.toLocaleString()}</p>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#536c72]">Commission Due</p>
+            <p className="text-2xl font-bold text-amber-600">₹{totalPayable.toLocaleString()}</p>
             <p className="text-[11px] text-amber-700/80 font-medium">Pending payout disbursement</p>
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl border-slate-200">
+        <Card className="rounded-2xl border-[#1d3840]/12">
           <CardContent className="p-4 space-y-1">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Commission Settled</p>
-            <p className="text-2xl font-black text-emerald-600">₹{totalPaid.toLocaleString()}</p>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#536c72]">Commission Settled</p>
+            <p className="text-2xl font-bold text-emerald-600">₹{totalPaid.toLocaleString()}</p>
             <p className="text-[11px] text-emerald-700/80 font-medium">Completed payouts</p>
           </CardContent>
         </Card>
       </div>
 
       {/* Filters & Search */}
-      <Card className="rounded-2xl border-slate-200">
+      <Card className="rounded-2xl border-[#1d3840]/12">
         <CardContent className="p-4 flex flex-col sm:flex-row gap-3 items-center justify-between">
           <div className="relative w-full sm:w-80">
-            <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+            <Search className="w-4 h-4 absolute left-3 top-3 text-[#536c72]" />
             <Input
               placeholder="Search by name, code, phone, city..."
               value={search}
@@ -540,7 +540,7 @@ export default function AdminAgentsPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none"
+              className="h-10 px-3 rounded-xl border border-[#1d3840]/12 bg-white text-xs font-semibold text-[#1d3840] focus:outline-none"
             >
               <option value="">All Statuses</option>
               <option value="ACTIVE">Active</option>
@@ -552,10 +552,10 @@ export default function AdminAgentsPage() {
       </Card>
 
       {/* Agents Table */}
-      <Card className="rounded-2xl border-slate-200 overflow-hidden">
+      <Card className="rounded-2xl border-[#1d3840]/12 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-400 font-bold uppercase tracking-wider text-[10px] border-b border-slate-100">
+            <thead className="bg-[#faf7f0]/70 text-[#536c72] font-bold uppercase tracking-wider text-[10px] border-b border-[#1d3840]/10">
               <tr>
                 <th className="py-3.5 px-4">Agent Code</th>
                 <th className="py-3.5 px-4">Coordinator / Agency</th>
@@ -567,17 +567,17 @@ export default function AdminAgentsPage() {
                 <th className="py-3.5 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-slate-700">
+            <tbody className="divide-y divide-[#1d3840]/10 text-[#1d3840]">
               {loading ? (
                 <tr>
-                  <td colSpan={8} className="text-center py-10 text-slate-400">
+                  <td colSpan={8} className="text-center py-10 text-[#536c72]">
                     <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2" />
                     Loading agents...
                   </td>
                 </tr>
               ) : agents.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="text-center py-12 text-slate-400">
+                  <td colSpan={8} className="text-center py-12 text-[#536c72]">
                     No agents found matching your query.
                   </td>
                 </tr>
@@ -585,16 +585,16 @@ export default function AdminAgentsPage() {
                 agents.map((ag) => {
                   const st = ag.liveStats || {};
                   return (
-                    <tr key={ag._id} className="hover:bg-slate-50/60 transition-colors">
+                    <tr key={ag._id} className="hover:bg-[#faf7f0]/70 transition-colors">
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-mono font-black text-teal-800 bg-teal-50 px-2 py-0.5 rounded-lg border border-teal-200">
+                          <span className="font-mono font-bold text-teal-800 bg-teal-50 px-2 py-0.5 rounded-lg border border-teal-200">
                             {ag.agentCode}
                           </span>
                           <button
                             type="button"
                             onClick={() => copyCode(ag.agentCode)}
-                            className="text-slate-400 hover:text-teal-600 p-1"
+                            className="text-[#536c72] hover:text-teal-600 p-1"
                           >
                             {copiedCode === ag.agentCode ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                           </button>
@@ -602,19 +602,19 @@ export default function AdminAgentsPage() {
                       </td>
 
                       <td className="py-3.5 px-4">
-                        <p className="font-bold text-slate-900">{ag.fullName}</p>
-                        <p className="text-[10px] text-slate-400">{ag.agencyName || "Independent"}</p>
+                        <p className="font-bold text-[#162d34]">{ag.fullName}</p>
+                        <p className="text-[10px] text-[#536c72]">{ag.agencyName || "Independent"}</p>
                       </td>
 
                       <td className="py-3.5 px-4">
-                        <p className="font-mono text-slate-800">+91 {ag.mobileNumber}</p>
-                        <p className="text-[10px] text-slate-400">{ag.city || "—"}</p>
+                        <p className="font-mono text-[#162d34]">+91 {ag.mobileNumber}</p>
+                        <p className="text-[10px] text-[#536c72]">{ag.city || "—"}</p>
                       </td>
 
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-1.5 font-bold">
-                          <span className="text-slate-900">{st.totalDonors || 0}</span>
-                          <span className="text-[10px] font-normal text-slate-400">
+                          <span className="text-[#162d34]">{st.totalDonors || 0}</span>
+                          <span className="text-[10px] font-normal text-[#536c72]">
                             ({st.totalEggDonors || 0}E / {st.totalSpermDonors || 0}S)
                           </span>
                         </div>
@@ -649,7 +649,7 @@ export default function AdminAgentsPage() {
                                 <Button
                                   size="sm"
                                   variant="ghost"
-                                  className="h-8 w-8 p-0 rounded-lg text-slate-500 hover:text-foreground hover:bg-slate-100 dark:hover:bg-slate-800"
+                                  className="h-8 w-8 p-0 rounded-lg text-[#536c72] hover:text-foreground hover:bg-[#edf5f2] dark:hover:bg-slate-800"
                                   title="Actions"
                                 >
                                   <MoreHorizontal className="w-4 h-4" />
@@ -697,7 +697,7 @@ export default function AdminAgentsPage() {
       <Dialog open={isViewDonorsOpen} onOpenChange={setIsViewDonorsOpen}>
         <DialogContent className="max-w-4xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-lg font-black flex items-center gap-2">
+            <DialogTitle className="text-lg font-bold flex items-center gap-2">
               <Users className="w-5 h-5 text-teal-600" />
               Donors Attributed to Agent: {selectedAgent?.fullName} ({selectedAgent?.agentCode})
             </DialogTitle>
@@ -723,14 +723,14 @@ export default function AdminAgentsPage() {
             }, { total: 0, due: 0, paid: 0 });
 
             return (
-              <div className="grid grid-cols-3 gap-3 p-3 bg-slate-50/90 rounded-2xl border border-slate-200/80 my-1">
+              <div className="grid grid-cols-3 gap-3 p-3 bg-[#faf7f0]/70 rounded-2xl border border-[#1d3840]/12 my-1">
                 <div className="flex items-center gap-2.5">
                   <div className="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center border border-teal-100 font-bold shrink-0">
                     <Users className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Donors</p>
-                    <p className="text-sm font-black text-slate-900">{agentDonors.length} <span className="text-[10px] font-medium text-slate-400">₹{totals.total.toLocaleString()}</span></p>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#536c72]">Total Donors</p>
+                    <p className="text-sm font-bold text-[#162d34]">{agentDonors.length} <span className="text-[10px] font-medium text-[#536c72]">₹{totals.total.toLocaleString()}</span></p>
                   </div>
                 </div>
 
@@ -740,7 +740,7 @@ export default function AdminAgentsPage() {
                   </div>
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-wider text-amber-600">Due Payment</p>
-                    <p className="text-sm font-black text-amber-700">₹{totals.due.toLocaleString()}</p>
+                    <p className="text-sm font-bold text-amber-700">₹{totals.due.toLocaleString()}</p>
                   </div>
                 </div>
 
@@ -750,7 +750,7 @@ export default function AdminAgentsPage() {
                   </div>
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Paid Payment</p>
-                    <p className="text-sm font-black text-emerald-700">₹{totals.paid.toLocaleString()}</p>
+                    <p className="text-sm font-bold text-emerald-700">₹{totals.paid.toLocaleString()}</p>
                   </div>
                 </div>
               </div>
@@ -758,18 +758,18 @@ export default function AdminAgentsPage() {
           })()}
 
           {donorsLoading ? (
-            <div className="py-12 text-center text-slate-400">
+            <div className="py-12 text-center text-[#536c72]">
               <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2" />
               Loading referred candidates...
             </div>
           ) : agentDonors.length === 0 ? (
-            <div className="py-12 text-center text-slate-400">
+            <div className="py-12 text-center text-[#536c72]">
               No donors have registered with this Agent Code yet.
             </div>
           ) : (
-            <div className="overflow-x-auto border border-slate-200 rounded-2xl">
+            <div className="overflow-x-auto border border-[#1d3840]/12 rounded-2xl">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 text-slate-400 font-bold uppercase tracking-wider text-[10px] border-b border-slate-200">
+                <thead className="bg-[#faf7f0]/70 text-[#536c72] font-bold uppercase tracking-wider text-[10px] border-b border-[#1d3840]/12">
                   <tr>
                     <th className="py-3 px-3">Registration ID</th>
                     <th className="py-3 px-3">Candidate Name</th>
@@ -780,7 +780,7 @@ export default function AdminAgentsPage() {
                     <th className="py-3 px-3 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-slate-700">
+                <tbody className="divide-y divide-[#1d3840]/10 text-[#1d3840]">
                   {agentDonors.map((d: any) => {
                     const isEgg = d.donorType === "egg";
                     const payout = d.agentPayout || {};
@@ -788,13 +788,13 @@ export default function AdminAgentsPage() {
                     const status = payout.status || "PENDING";
 
                     return (
-                      <tr key={d.registrationId} className="hover:bg-slate-50/50">
-                        <td className="py-3 px-3 font-mono font-bold text-slate-900">
+                      <tr key={d.registrationId} className="hover:bg-[#faf7f0]/70">
+                        <td className="py-3 px-3 font-mono font-bold text-[#162d34]">
                           {d.registrationId}
                         </td>
                         <td className="py-3 px-3">
-                          <p className="font-bold text-slate-800">{d.personalInfo?.fullName || "Candidate"}</p>
-                          <p className="text-[10px] text-slate-400">{d.contactInfo?.mobileNumber || "—"}</p>
+                          <p className="font-bold text-[#162d34]">{d.personalInfo?.fullName || "Candidate"}</p>
+                          <p className="text-[10px] text-[#536c72]">{d.contactInfo?.mobileNumber || "—"}</p>
                         </td>
                         <td className="py-3 px-3">
                           <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
@@ -814,7 +814,7 @@ export default function AdminAgentsPage() {
                             {d.status}
                           </span>
                         </td>
-                        <td className="py-3 px-3 font-bold text-slate-900">
+                        <td className="py-3 px-3 font-bold text-[#162d34]">
                           ₹{amount.toLocaleString()}
                         </td>
                         <td className="py-3 px-3">
@@ -872,7 +872,7 @@ export default function AdminAgentsPage() {
                               size="sm"
                               variant="outline"
                               onClick={() => handleOpenPayout(d)}
-                              className="rounded-xl text-xs h-7 border-slate-200 text-slate-700 hover:bg-slate-100 font-bold"
+                              className="rounded-xl text-xs h-7 border-[#1d3840]/12 text-[#1d3840] hover:bg-[#edf5f2] font-bold"
                               title="Update commission amount or transaction reference"
                             >
                               Edit
@@ -899,7 +899,7 @@ export default function AdminAgentsPage() {
       <Dialog open={isPayoutModalOpen} onOpenChange={setIsPayoutModalOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-base font-black flex items-center gap-2">
+            <DialogTitle className="text-base font-bold flex items-center gap-2">
               <CreditCard className="w-5 h-5 text-teal-600" />
               Admin Payout Settlement
             </DialogTitle>
@@ -910,21 +910,21 @@ export default function AdminAgentsPage() {
 
           <div className="space-y-4 py-2">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700">Commission Amount (₹)</label>
+              <label className="text-xs font-bold text-[#1d3840]">Commission Amount (₹)</label>
               <Input
                 type="number"
                 value={payoutAmount !== undefined && payoutAmount !== null ? payoutAmount : ""}
                 onChange={(e) => setPayoutAmount(e.target.value === "" ? "" : Number(e.target.value))}
-                className="rounded-xl text-xs font-bold text-slate-900"
+                className="rounded-xl text-xs font-bold text-[#162d34]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700">Payout Status</label>
+              <label className="text-xs font-bold text-[#1d3840]">Payout Status</label>
               <select
                 value={payoutStatus}
                 onChange={(e) => setPayoutStatus(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-800 focus:outline-none"
+                className="w-full h-10 px-3 rounded-xl border border-[#1d3840]/12 bg-white text-xs font-bold text-[#162d34] focus:outline-none"
               >
                 <option value="PAID">PAID (Disbursed to agent)</option>
                 <option value="UNPAID">UNPAID (Pending disbursement)</option>
@@ -935,7 +935,7 @@ export default function AdminAgentsPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700">Transaction / UTR Reference</label>
+              <label className="text-xs font-bold text-[#1d3840]">Transaction / UTR Reference</label>
               <Input
                 placeholder="e.g. UTR-9821739123 or IMPS-4821"
                 value={paymentRef}
@@ -945,7 +945,7 @@ export default function AdminAgentsPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700">Internal Admin Notes</label>
+              <label className="text-xs font-bold text-[#1d3840]">Internal Admin Notes</label>
               <Input
                 placeholder="e.g. Paid via NEFT from Mediyaz Main A/C"
                 value={payoutNotes}
@@ -974,7 +974,7 @@ export default function AdminAgentsPage() {
       <Dialog open={isAddAgentOpen} onOpenChange={setIsAddAgentOpen}>
         <DialogContent className="max-w-lg max-h-[85vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-base font-black flex items-center gap-2">
+            <DialogTitle className="text-base font-bold flex items-center gap-2">
               <Plus className="w-5 h-5 text-teal-600" />
               Onboard Sourcing Agent / Partner
             </DialogTitle>
@@ -986,7 +986,7 @@ export default function AdminAgentsPage() {
           <form onSubmit={handleCreateAgent} className="space-y-4 py-2">
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1 col-span-2">
-                <label className="text-xs font-bold text-slate-700">Full Name *</label>
+                <label className="text-xs font-bold text-[#1d3840]">Full Name *</label>
                 <Input
                   required
                   placeholder="e.g. Dr. A. K. Sharma"
@@ -997,7 +997,7 @@ export default function AdminAgentsPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-700">Mobile Phone *</label>
+                <label className="text-xs font-bold text-[#1d3840]">Mobile Phone *</label>
                 <Input
                   required
                   placeholder="e.g. 9876543210"
@@ -1008,7 +1008,7 @@ export default function AdminAgentsPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-700">Email Address</label>
+                <label className="text-xs font-bold text-[#1d3840]">Email Address</label>
                 <Input
                   type="email"
                   placeholder="partner@clinic.com"
@@ -1019,7 +1019,7 @@ export default function AdminAgentsPage() {
               </div>
 
               <div className="space-y-1 col-span-2">
-                <label className="text-xs font-bold text-slate-700">Agency / Organization Name</label>
+                <label className="text-xs font-bold text-[#1d3840]">Agency / Organization Name</label>
                 <Input
                   placeholder="e.g. Care Fertility Agency"
                   value={newAgency}
@@ -1029,7 +1029,7 @@ export default function AdminAgentsPage() {
               </div>
 
               <div className="space-y-1 col-span-2">
-                <label className="text-xs font-bold text-slate-700">City / District</label>
+                <label className="text-xs font-bold text-[#1d3840]">City / District</label>
                 <Input
                   placeholder="e.g. Lucknow, UP"
                   value={newCity}
@@ -1039,7 +1039,7 @@ export default function AdminAgentsPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-700">Egg Donor Comm. (₹)</label>
+                <label className="text-xs font-bold text-[#1d3840]">Egg Donor Comm. (₹)</label>
                 <Input
                   type="number"
                   value={newEggComm}
@@ -1049,7 +1049,7 @@ export default function AdminAgentsPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-700">Sperm Donor Comm. (₹)</label>
+                <label className="text-xs font-bold text-[#1d3840]">Sperm Donor Comm. (₹)</label>
                 <Input
                   type="number"
                   value={newSpermComm}
@@ -1059,8 +1059,8 @@ export default function AdminAgentsPage() {
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-100 space-y-3">
-              <p className="text-xs font-bold text-slate-700 uppercase tracking-wider">Bank Details (Optional)</p>
+            <div className="pt-2 border-t border-[#1d3840]/10 space-y-3">
+              <p className="text-xs font-bold text-[#1d3840] uppercase tracking-wider">Bank Details (Optional)</p>
               <div className="grid grid-cols-2 gap-3">
                 <Input
                   placeholder="Bank Name"
@@ -1107,11 +1107,11 @@ export default function AdminAgentsPage() {
           <DialogHeader>
             <div className="flex items-start justify-between gap-4">
               <div>
-                <DialogTitle className="text-lg font-black flex items-center gap-2">
+                <DialogTitle className="text-lg font-bold flex items-center gap-2">
                   <Info className="w-5 h-5 text-teal-600" />
                   Agent Profile & Partner Details
                 </DialogTitle>
-                <DialogDescription className="text-xs text-slate-500">
+                <DialogDescription className="text-xs text-[#536c72]">
                   Comprehensive profile, clinical milestones, disbursement configuration, and agreed commissions.
                 </DialogDescription>
               </div>
@@ -1132,25 +1132,25 @@ export default function AdminAgentsPage() {
               {/* Agent Hero Banner Card */}
               <div className="bg-gradient-to-br from-teal-50/70 via-slate-50 to-white p-4 rounded-2xl border border-teal-100/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-teal-600 text-white font-black text-lg flex items-center justify-center shadow-md shadow-teal-600/20">
+                  <div className="w-12 h-12 rounded-2xl bg-teal-600 text-white font-bold text-lg flex items-center justify-center shadow-md shadow-teal-600/20">
                     {detailsAgent.fullName?.charAt(0)?.toUpperCase() || "A"}
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-slate-900">{detailsAgent.fullName}</h3>
-                    <p className="text-xs text-slate-500 font-medium">
+                    <h3 className="text-base font-bold text-[#162d34]">{detailsAgent.fullName}</h3>
+                    <p className="text-xs text-[#536c72] font-medium">
                       {detailsAgent.agencyName ? `${detailsAgent.agencyName} • ` : ""}Sourcing Coordinator
                     </p>
                   </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <div className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-2xs">
-                    <span className="text-[11px] text-slate-400 font-bold uppercase">Code:</span>
-                    <span className="font-mono font-black text-teal-700 text-xs">{detailsAgent.agentCode}</span>
+                  <div className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-[#1d3840]/12 shadow-2xs">
+                    <span className="text-[11px] text-[#536c72] font-bold uppercase">Code:</span>
+                    <span className="font-mono font-bold text-teal-700 text-xs">{detailsAgent.agentCode}</span>
                     <button
                       type="button"
                       onClick={() => copyDetailText(detailsAgent.agentCode, "Agent Code")}
-                      className="text-slate-400 hover:text-teal-600 p-0.5 ml-1"
+                      className="text-[#536c72] hover:text-teal-600 p-0.5 ml-1"
                       title="Copy Agent Code"
                     >
                       {detailsCopied === "Agent Code" ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
@@ -1173,19 +1173,19 @@ export default function AdminAgentsPage() {
 
               {/* Performance Milestone KPI Cards */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Sourced</p>
-                  <p className="text-xl font-black text-slate-900 mt-0.5">
+                <div className="bg-[#faf7f0]/70 border border-[#1d3840]/12 rounded-xl p-3">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#536c72]">Total Sourced</p>
+                  <p className="text-xl font-bold text-[#162d34] mt-0.5">
                     {detailsAgent.liveStats?.totalDonors ?? ((detailsAgent.stats?.totalEggDonors || 0) + (detailsAgent.stats?.totalSpermDonors || 0))}
                   </p>
-                  <p className="text-[10px] text-slate-500 mt-0.5">
+                  <p className="text-[10px] text-[#536c72] mt-0.5">
                     {detailsAgent.liveStats?.totalEggDonors ?? detailsAgent.stats?.totalEggDonors ?? 0} Egg / {detailsAgent.liveStats?.totalSpermDonors ?? detailsAgent.stats?.totalSpermDonors ?? 0} Sperm
                   </p>
                 </div>
 
-                <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Approved Donors</p>
-                  <p className="text-xl font-black text-teal-700 mt-0.5">
+                <div className="bg-[#faf7f0]/70 border border-[#1d3840]/12 rounded-xl p-3">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#536c72]">Approved Donors</p>
+                  <p className="text-xl font-bold text-teal-700 mt-0.5">
                     {detailsAgent.liveStats?.approvedDonors ?? detailsAgent.stats?.approvedDonors ?? 0}
                   </p>
                   <p className="text-[10px] text-emerald-600 font-medium mt-0.5">Clinical clear</p>
@@ -1193,7 +1193,7 @@ export default function AdminAgentsPage() {
 
                 <div className="bg-amber-50/50 border border-amber-200/70 rounded-xl p-3">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-amber-600">Commission Due</p>
-                  <p className="text-xl font-black text-amber-700 mt-0.5">
+                  <p className="text-xl font-bold text-amber-700 mt-0.5">
                     ₹{(detailsAgent.liveStats?.pendingPayout ?? detailsAgent.stats?.pendingPayout ?? 0).toLocaleString()}
                   </p>
                   <p className="text-[10px] text-amber-600/80 font-medium mt-0.5">Pending payout</p>
@@ -1201,7 +1201,7 @@ export default function AdminAgentsPage() {
 
                 <div className="bg-emerald-50/50 border border-emerald-200/70 rounded-xl p-3">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Commission Paid</p>
-                  <p className="text-xl font-black text-emerald-700 mt-0.5">
+                  <p className="text-xl font-bold text-emerald-700 mt-0.5">
                     ₹{(detailsAgent.liveStats?.paidPayout ?? detailsAgent.stats?.paidPayout ?? 0).toLocaleString()}
                   </p>
                   <p className="text-[10px] text-emerald-600/80 font-medium mt-0.5">Settled to date</p>
@@ -1212,23 +1212,23 @@ export default function AdminAgentsPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 
                 {/* Section 1: Contact & Communication */}
-                <div className="border border-slate-200 rounded-2xl p-4 space-y-3 bg-white">
-                  <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
+                <div className="border border-[#1d3840]/12 rounded-2xl p-4 space-y-3 bg-white">
+                  <div className="flex items-center gap-2 pb-2 border-b border-[#1d3840]/10">
                     <Phone className="w-4 h-4 text-teal-600" />
-                    <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider">Contact & Territory</h4>
+                    <h4 className="text-xs font-bold text-[#162d34] uppercase tracking-wider">Contact & Territory</h4>
                   </div>
 
                   <div className="space-y-2.5 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-400">Mobile Phone:</span>
+                      <span className="text-[#536c72]">Mobile Phone:</span>
                       <div className="flex items-center gap-1.5">
-                        <a href={`tel:${detailsAgent.mobileNumber}`} className="font-mono font-bold text-slate-800 hover:text-teal-600">
+                        <a href={`tel:${detailsAgent.mobileNumber}`} className="font-mono font-bold text-[#162d34] hover:text-teal-600">
                           +91 {detailsAgent.mobileNumber}
                         </a>
                         <button
                           type="button"
                           onClick={() => copyDetailText(detailsAgent.mobileNumber, "Phone")}
-                          className="text-slate-400 hover:text-teal-600 p-0.5"
+                          className="text-[#536c72] hover:text-teal-600 p-0.5"
                         >
                           {detailsCopied === "Phone" ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
                         </button>
@@ -1236,42 +1236,42 @@ export default function AdminAgentsPage() {
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-400">Email Address:</span>
+                      <span className="text-[#536c72]">Email Address:</span>
                       <div className="flex items-center gap-1.5">
                         {detailsAgent.email ? (
                           <>
-                            <a href={`mailto:${detailsAgent.email}`} className="font-bold text-slate-800 hover:text-teal-600 truncate max-w-[180px]">
+                            <a href={`mailto:${detailsAgent.email}`} className="font-bold text-[#162d34] hover:text-teal-600 truncate max-w-[180px]">
                               {detailsAgent.email}
                             </a>
                             <button
                               type="button"
                               onClick={() => copyDetailText(detailsAgent.email, "Email")}
-                              className="text-slate-400 hover:text-teal-600 p-0.5"
+                              className="text-[#536c72] hover:text-teal-600 p-0.5"
                             >
                               {detailsCopied === "Email" ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
                             </button>
                           </>
                         ) : (
-                          <span className="text-slate-400 italic">Not provided</span>
+                          <span className="text-[#536c72] italic">Not provided</span>
                         )}
                       </div>
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-400">Agency / Org:</span>
-                      <span className="font-bold text-slate-800">{detailsAgent.agencyName || "Independent"}</span>
+                      <span className="text-[#536c72]">Agency / Org:</span>
+                      <span className="font-bold text-[#162d34]">{detailsAgent.agencyName || "Independent"}</span>
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-400">City & State:</span>
-                      <span className="font-bold text-slate-800">
+                      <span className="text-[#536c72]">City & State:</span>
+                      <span className="font-bold text-[#162d34]">
                         {[detailsAgent.city, detailsAgent.state].filter(Boolean).join(", ") || "—"}
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-400">Onboarded:</span>
-                      <span className="text-slate-700 font-medium">
+                      <span className="text-[#536c72]">Onboarded:</span>
+                      <span className="text-[#1d3840] font-medium">
                         {detailsAgent.createdAt ? new Date(detailsAgent.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "—"}
                       </span>
                     </div>
@@ -1279,32 +1279,32 @@ export default function AdminAgentsPage() {
                 </div>
 
                 {/* Section 2: Bank & Disbursement Information */}
-                <div className="border border-slate-200 rounded-2xl p-4 space-y-3 bg-white">
-                  <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
+                <div className="border border-[#1d3840]/12 rounded-2xl p-4 space-y-3 bg-white">
+                  <div className="flex items-center gap-2 pb-2 border-b border-[#1d3840]/10">
                     <CreditCard className="w-4 h-4 text-teal-600" />
-                    <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider">Disbursement & Banking</h4>
+                    <h4 className="text-xs font-bold text-[#162d34] uppercase tracking-wider">Disbursement & Banking</h4>
                   </div>
 
                   <div className="space-y-2.5 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-400">A/C Holder:</span>
-                      <span className="font-bold text-slate-800">{detailsAgent.bankDetails?.accountHolderName || detailsAgent.fullName || "—"}</span>
+                      <span className="text-[#536c72]">A/C Holder:</span>
+                      <span className="font-bold text-[#162d34]">{detailsAgent.bankDetails?.accountHolderName || detailsAgent.fullName || "—"}</span>
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-400">Bank Name:</span>
-                      <span className="font-bold text-slate-800">{detailsAgent.bankDetails?.bankName || "Not configured"}</span>
+                      <span className="text-[#536c72]">Bank Name:</span>
+                      <span className="font-bold text-[#162d34]">{detailsAgent.bankDetails?.bankName || "Not configured"}</span>
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-400">Account No:</span>
+                      <span className="text-[#536c72]">Account No:</span>
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono font-bold text-slate-800">{detailsAgent.bankDetails?.accountNumber || "—"}</span>
+                        <span className="font-mono font-bold text-[#162d34]">{detailsAgent.bankDetails?.accountNumber || "—"}</span>
                         {detailsAgent.bankDetails?.accountNumber && (
                           <button
                             type="button"
                             onClick={() => copyDetailText(detailsAgent.bankDetails.accountNumber, "Account Number")}
-                            className="text-slate-400 hover:text-teal-600 p-0.5"
+                            className="text-[#536c72] hover:text-teal-600 p-0.5"
                           >
                             {detailsCopied === "Account Number" ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
                           </button>
@@ -1313,14 +1313,14 @@ export default function AdminAgentsPage() {
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-400">IFSC Code:</span>
+                      <span className="text-[#536c72]">IFSC Code:</span>
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono font-bold text-slate-800">{detailsAgent.bankDetails?.ifscCode || "—"}</span>
+                        <span className="font-mono font-bold text-[#162d34]">{detailsAgent.bankDetails?.ifscCode || "—"}</span>
                         {detailsAgent.bankDetails?.ifscCode && (
                           <button
                             type="button"
                             onClick={() => copyDetailText(detailsAgent.bankDetails.ifscCode, "IFSC Code")}
-                            className="text-slate-400 hover:text-teal-600 p-0.5"
+                            className="text-[#536c72] hover:text-teal-600 p-0.5"
                           >
                             {detailsCopied === "IFSC Code" ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
                           </button>
@@ -1329,14 +1329,14 @@ export default function AdminAgentsPage() {
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-400">UPI / VPA:</span>
+                      <span className="text-[#536c72]">UPI / VPA:</span>
                       <div className="flex items-center gap-1.5">
                         <span className="font-mono font-bold text-teal-700">{detailsAgent.bankDetails?.upiId || "—"}</span>
                         {detailsAgent.bankDetails?.upiId && (
                           <button
                             type="button"
                             onClick={() => copyDetailText(detailsAgent.bankDetails.upiId, "UPI ID")}
-                            className="text-slate-400 hover:text-teal-600 p-0.5"
+                            className="text-[#536c72] hover:text-teal-600 p-0.5"
                           >
                             {detailsCopied === "UPI ID" ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
                           </button>
@@ -1347,53 +1347,53 @@ export default function AdminAgentsPage() {
                 </div>
 
                 {/* Section 3: Commission Terms (Editable) */}
-                <div className="border border-slate-200 rounded-2xl p-4 space-y-3 bg-white">
-                  <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
+                <div className="border border-[#1d3840]/12 rounded-2xl p-4 space-y-3 bg-white">
+                  <div className="flex items-center gap-2 pb-2 border-b border-[#1d3840]/10">
                     <DollarSign className="w-4 h-4 text-teal-600" />
-                    <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider">Agreed Commission Structure</h4>
+                    <h4 className="text-xs font-bold text-[#162d34] uppercase tracking-wider">Agreed Commission Structure</h4>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-slate-600">Egg Donor Payout (₹)</label>
+                      <label className="text-[11px] font-bold text-[#41595f]">Egg Donor Payout (₹)</label>
                       <Input
                         type="number"
                         value={detailsEggComm}
                         onChange={(e) => setDetailsEggComm(Number(e.target.value))}
-                        className="rounded-xl text-xs font-bold text-slate-900 h-9"
+                        className="rounded-xl text-xs font-bold text-[#162d34] h-9"
                       />
                     </div>
                     <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-slate-600">Sperm Donor Payout (₹)</label>
+                      <label className="text-[11px] font-bold text-[#41595f]">Sperm Donor Payout (₹)</label>
                       <Input
                         type="number"
                         value={detailsSpermComm}
                         onChange={(e) => setDetailsSpermComm(Number(e.target.value))}
-                        className="rounded-xl text-xs font-bold text-slate-900 h-9"
+                        className="rounded-xl text-xs font-bold text-[#162d34] h-9"
                       />
                     </div>
                   </div>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-[#536c72]">
                     Default payout rates applied when candidates register with this agent&apos;s code.
                   </p>
                 </div>
 
                 {/* Section 4: Account Status & Notes */}
-                <div className="border border-slate-200 rounded-2xl p-4 space-y-3 bg-white">
-                  <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                <div className="border border-[#1d3840]/12 rounded-2xl p-4 space-y-3 bg-white">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#1d3840]/10">
                     <div className="flex items-center gap-2">
                       <ShieldCheck className="w-4 h-4 text-teal-600" />
-                      <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider">Account Status & Notes</h4>
+                      <h4 className="text-xs font-bold text-[#162d34] uppercase tracking-wider">Account Status & Notes</h4>
                     </div>
                   </div>
 
                   <div className="space-y-2.5">
                     <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-slate-600">Partner Status</label>
+                      <label className="text-[11px] font-bold text-[#41595f]">Partner Status</label>
                       <select
                         value={detailsStatus}
                         onChange={(e) => setDetailsStatus(e.target.value)}
-                        className="w-full h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-800 focus:outline-none"
+                        className="w-full h-9 px-3 rounded-xl border border-[#1d3840]/12 bg-white text-xs font-bold text-[#162d34] focus:outline-none"
                       >
                         <option value="ACTIVE">ACTIVE (Receiving referrals)</option>
                         <option value="PENDING_APPROVAL">PENDING_APPROVAL (Under verification)</option>
@@ -1402,7 +1402,7 @@ export default function AdminAgentsPage() {
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-slate-600">Internal Admin Notes</label>
+                      <label className="text-[11px] font-bold text-[#41595f]">Internal Admin Notes</label>
                       <Input
                         placeholder="e.g. Reliable coordinator based in Delhi NCR"
                         value={detailsEditNotes}
@@ -1417,7 +1417,7 @@ export default function AdminAgentsPage() {
             </div>
           )}
 
-          <DialogFooter className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <DialogFooter className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-[#1d3840]/10">
             <Button
               variant="outline"
               onClick={() => setIsDetailsModalOpen(false)}

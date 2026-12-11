@@ -51,7 +51,7 @@ export default function SpermStatutoryFormModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg rounded-2xl p-6">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
+          <DialogTitle className="flex items-center gap-2 text-base font-bold text-[#162d34] dark:text-white">
             <FileCheck2
               className={`w-5 h-5 ${isForm13 ? "text-teal-600" : "text-indigo-600"}`}
             />
@@ -59,9 +59,9 @@ export default function SpermStatutoryFormModal({
               ? "Statutory Form 13 Management"
               : "Statutory Form 14 Certificate & Screening Management"}
           </DialogTitle>
-          <DialogDescription className="text-xs text-slate-500">
+          <DialogDescription className="text-xs text-[#536c72]">
             Donor:{" "}
-            <span className="font-semibold text-slate-700 dark:text-slate-300">
+            <span className="font-semibold text-[#1d3840] dark:text-slate-300">
               {reg?.personalInfo?.fullName}
             </span>{" "}
             ({reg?.registrationId}){reg?.donorId ? ` • Donor ID: ${reg.donorId}` : ""}
@@ -92,7 +92,7 @@ export default function SpermStatutoryFormModal({
                     size="sm"
                     onClick={() => onPrint(reg)}
                     className={`${
-                      isForm13 ? "bg-teal-600 hover:bg-teal-700" : "bg-indigo-600 hover:bg-indigo-700"
+                      isForm13 ? "bg-teal-600 hover:bg-teal-700" : "bg-[#1d3840] hover:bg-[#162d34]"
                     } text-white rounded-xl text-xs h-8 px-3 gap-1 shadow-xs`}
                     title={`Print ${formLabel} PDF directly in website`}
                   >
@@ -119,15 +119,15 @@ export default function SpermStatutoryFormModal({
                 </div>
               </div>
 
-              <div className="text-[11px] text-slate-600 dark:text-slate-400 flex flex-wrap items-center justify-between gap-2 border-t border-emerald-200/50 dark:border-emerald-800/50 pt-2">
-                <div className="font-medium text-slate-700 dark:text-slate-200 flex items-center gap-1">
+              <div className="text-[11px] text-[#41595f] dark:text-[#536c72] flex flex-wrap items-center justify-between gap-2 border-t border-emerald-200/50 dark:border-emerald-800/50 pt-2">
+                <div className="font-medium text-[#1d3840] dark:text-slate-200 flex items-center gap-1">
                   <FileText
                     className={`w-3.5 h-3.5 ${isForm13 ? "text-teal-600" : "text-indigo-600"}`}
                   />
                   <span className="truncate max-w-[260px]">{info.name}</span>
                 </div>
                 {info.uploadedAt && (
-                  <div className="text-[10px] text-slate-400">
+                  <div className="text-[10px] text-[#536c72]">
                     Uploaded on: {new Date(info.uploadedAt).toLocaleString("en-IN")}
                   </div>
                 )}
@@ -155,29 +155,29 @@ export default function SpermStatutoryFormModal({
             </div>
           )}
 
-          <div className="space-y-2 border-t pt-3 border-slate-100 dark:border-slate-800">
+          <div className="space-y-2 border-t pt-3 border-[#1d3840]/10 dark:border-slate-800">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <label className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                 {reg && info.isUploaded ? `Replace ${formLabel} PDF:` : `Upload ${formLabel} PDF:`}
               </label>
-              <span className="text-[10px] text-slate-400">Supported: PDF files up to 10MB</span>
+              <span className="text-[10px] text-[#536c72]">Supported: PDF files up to 10MB</span>
             </div>
 
-            <div className="border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-5 text-center space-y-3 bg-slate-50/50 dark:bg-slate-900/50">
+            <div className="border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-5 text-center space-y-3 bg-[#faf7f0]/70 dark:bg-slate-900/50">
               <div className="space-y-1">
-                <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <p className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                   {uploading
                     ? `Uploading and processing ${formLabel} PDF...`
                     : `Select the completed, signed ${formLabel} PDF`}
                 </p>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-[#536c72]">
                   Once uploaded, the PDF will be immediately visible here and ready to print.
                 </p>
               </div>
 
               <label
                 className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold cursor-pointer ${
-                  isForm13 ? "bg-teal-600 hover:bg-teal-700" : "bg-indigo-600 hover:bg-indigo-700"
+                  isForm13 ? "bg-teal-600 hover:bg-teal-700" : "bg-[#1d3840] hover:bg-[#162d34]"
                 } text-white transition-all shadow-sm ${
                   uploading ? "opacity-60 pointer-events-none" : ""
                 }`}
@@ -210,7 +210,7 @@ export default function SpermStatutoryFormModal({
             </div>
           </div>
 
-          <div className="flex justify-between items-center pt-3 border-t border-slate-100 dark:border-slate-800">
+          <div className="flex justify-between items-center pt-3 border-t border-[#1d3840]/10 dark:border-slate-800">
             {reg && info.isUploaded ? (
               <button
                 type="button"

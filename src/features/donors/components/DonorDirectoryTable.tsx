@@ -237,7 +237,7 @@ export function DonorDirectoryTable({
                               <Button
                                 size="sm"
                                 variant="ghost"
-                                className="h-8 w-8 p-0 rounded-lg text-slate-500 hover:text-foreground hover:bg-slate-100 dark:hover:bg-slate-800"
+                                className="h-8 w-8 p-0 rounded-lg text-[#536c72] hover:text-foreground hover:bg-[#edf5f2] dark:hover:bg-slate-800"
                                 title="Actions"
                               >
                                 <MoreHorizontal className="w-4 h-4" />

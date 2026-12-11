@@ -113,7 +113,7 @@ export default function AdminProfilePage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6 w-full">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">Account Settings</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-[#162d34]">Account Settings</h1>
         <p className="text-muted-foreground mt-1">
           Manage your profile, security preferences, and view your system access level.
         </p>
@@ -148,7 +148,7 @@ export default function AdminProfilePage() {
                       id="name" 
                       value={name} 
                       onChange={(e) => setName(e.target.value)} 
-                      placeholder="Dr. John Doe"
+                      placeholder="Dr. Ananya Sharma"
                       required
                     />
                   </div>
@@ -159,7 +159,7 @@ export default function AdminProfilePage() {
                       type="email" 
                       value={email} 
                       onChange={(e) => setEmail(e.target.value)} 
-                      placeholder="john@hospital.com"
+                      placeholder="doctor@mediyazartbank.com"
                       required
                       disabled // Better auth usually requires email verification to change email. We disable it for now or rely on sync.
                     />
@@ -171,12 +171,12 @@ export default function AdminProfilePage() {
                       id="phone" 
                       value={phone} 
                       onChange={(e) => setPhone(e.target.value)} 
-                      placeholder="+1 (555) 000-0000"
+                      placeholder="+91 98765 43210"
                     />
                   </div>
                 </div>
               </CardContent>
-              <CardFooter className="bg-slate-50 border-t flex justify-end p-4">
+              <CardFooter className="bg-[#faf7f0]/70 border-t flex justify-end p-4">
                 <Button type="submit" disabled={isSavingProfile} className="bg-brand-600 hover:bg-brand-700">
                   {isSavingProfile ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                   Save Changes
@@ -227,7 +227,7 @@ export default function AdminProfilePage() {
                   />
                 </div>
               </CardContent>
-              <CardFooter className="bg-slate-50 border-t flex justify-end p-4">
+              <CardFooter className="bg-[#faf7f0]/70 border-t flex justify-end p-4">
                 <Button type="submit" disabled={isSavingPassword || !currentPassword || !newPassword || !confirmPassword} className="bg-brand-600 hover:bg-brand-700">
                   {isSavingPassword ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <KeyRound className="mr-2 h-4 w-4" />}
                   Update Password
@@ -246,23 +246,23 @@ export default function AdminProfilePage() {
             <CardContent>
               <div className="space-y-6">
                 <div>
-                  <h4 className="text-sm font-medium text-slate-500 mb-2">Primary Role</h4>
+                  <h4 className="text-sm font-medium text-[#536c72] mb-2">Primary Role</h4>
                   <Badge variant={["ADMIN", "SUPER_ADMIN"].includes(role) ? "default" : "secondary"} className={["ADMIN", "SUPER_ADMIN"].includes(role) ? "bg-brand-600" : ""}>
                     {role.replace("_", " ")}
                   </Badge>
                 </div>
                 <div>
-                  <h4 className="text-sm font-medium text-slate-500 mb-2">Granted Modules</h4>
+                  <h4 className="text-sm font-medium text-[#536c72] mb-2">Granted Modules</h4>
                   {permissions.length > 0 ? (
                     <div className="flex flex-wrap gap-2">
                       {permissions.map((perm) => (
-                        <Badge key={perm} variant="outline" className="text-slate-600 bg-slate-50">
+                        <Badge key={perm} variant="outline" className="text-[#41595f] bg-[#faf7f0]/70">
                           {perm.replace(/_/g, " ")}
                         </Badge>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-sm text-slate-500 italic">No additional module permissions granted.</p>
+                    <p className="text-sm text-[#536c72] italic">No additional module permissions granted.</p>
                   )}
                 </div>
               </div>

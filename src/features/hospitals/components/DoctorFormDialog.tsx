@@ -45,17 +45,17 @@ export default function DoctorFormDialog({
 }: DoctorFormDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-xl rounded-3xl max-h-[90vh] overflow-y-auto p-0 border border-slate-200 dark:border-slate-800 shadow-2xl">
-        <div className="bg-gradient-to-r from-teal-50/70 via-slate-50/50 to-emerald-50/40 dark:from-slate-900 dark:to-teal-950/30 p-6 pb-4 border-b border-slate-100 dark:border-slate-800/80">
+      <DialogContent className="max-w-xl rounded-3xl max-h-[90vh] overflow-y-auto p-0 border border-[#1d3840]/12 dark:border-slate-800 shadow-2xl">
+        <div className="bg-gradient-to-r from-teal-50/70 via-slate-50/50 to-emerald-50/40 dark:from-slate-900 dark:to-teal-950/30 p-6 pb-4 border-b border-[#1d3840]/10 dark:border-slate-800/80">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl bg-teal-600/10 dark:bg-teal-500/20 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0 ring-1 ring-teal-500/20">
               <Stethoscope className="w-6 h-6" />
             </div>
             <div>
-              <DialogTitle className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              <DialogTitle className="text-xl font-extrabold text-[#162d34] dark:text-white tracking-tight">
                 {editingDoctorData ? "Edit Treating Doctor Profile" : "Register Treating Doctor"}
               </DialogTitle>
-              <DialogDescription className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <DialogDescription className="text-xs text-[#536c72] dark:text-[#536c72] mt-0.5">
                 Associate treating clinicians with partner ART centers. NMC/MCI registration numbers are tracked for statutory compliance.
               </DialogDescription>
             </div>
@@ -65,7 +65,7 @@ export default function DoctorFormDialog({
         <form onSubmit={onSaveDoctor} className="p-6 space-y-4 text-xs">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div className="space-y-1 sm:col-span-2">
-              <label className="font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+              <label className="font-bold text-[#1d3840] dark:text-slate-300 flex items-center justify-between">
                 <span>
                   Doctor Full Name <span className="text-red-500">*</span>
                 </span>
@@ -74,7 +74,7 @@ export default function DoctorFormDialog({
                 </span>
               </label>
               <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-slate-400 text-xs">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-[#536c72] text-xs">
                   Dr.
                 </span>
                 <input
@@ -83,13 +83,13 @@ export default function DoctorFormDialog({
                   placeholder="Anita Sharma"
                   value={doctorForm.name}
                   onChange={(e) => setDoctorForm({ ...doctorForm, name: e.target.value })}
-                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:border-teal-500 text-xs font-semibold"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:border-teal-500 text-xs font-semibold"
                 />
               </div>
             </div>
 
             <div className="space-y-1">
-              <label className="font-bold text-slate-700 dark:text-slate-300">
+              <label className="font-bold text-[#1d3840] dark:text-slate-300">
                 NMC / MCI Registration Number
               </label>
               <input
@@ -97,15 +97,15 @@ export default function DoctorFormDialog({
                 placeholder="e.g. MCI-48201-MH"
                 value={doctorForm.regNumber}
                 onChange={(e) => setDoctorForm({ ...doctorForm, regNumber: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:border-teal-500 text-xs font-mono font-semibold"
+                className="w-full px-3 py-2 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:border-teal-500 text-xs font-mono font-semibold"
               />
-              <span className="text-[10px] text-slate-400">
+              <span className="text-[10px] text-[#536c72]">
                 Required under ART Act 2021 statutory reporting
               </span>
             </div>
 
             <div className="space-y-1">
-              <label className="font-bold text-slate-700 dark:text-slate-300">
+              <label className="font-bold text-[#1d3840] dark:text-slate-300">
                 Clinical Specialization / Role
               </label>
               <select
@@ -113,7 +113,7 @@ export default function DoctorFormDialog({
                 onChange={(e) =>
                   setDoctorForm({ ...doctorForm, specialization: e.target.value })
                 }
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:border-teal-500 text-xs font-medium"
+                className="w-full px-3 py-2 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:border-teal-500 text-xs font-medium"
               >
                 <option value="Infertility & IVF Specialist">Infertility &amp; IVF Specialist</option>
                 <option value="Senior IVF Consultant">Senior IVF Consultant</option>
@@ -128,14 +128,14 @@ export default function DoctorFormDialog({
             </div>
           </div>
 
-          <div className="p-3.5 bg-slate-50 dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+          <div className="p-3.5 bg-[#faf7f0]/70 dark:bg-slate-900/60 rounded-2xl border border-[#1d3840]/12 dark:border-slate-800 space-y-3">
             <div className="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 flex items-center gap-1.5">
               <Building2 className="w-3.5 h-3.5" /> Affiliated ART Clinic &amp; Branch
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="font-bold text-slate-700 dark:text-slate-300">
+                <label className="font-bold text-[#1d3840] dark:text-slate-300">
                   Partner ART Clinic <span className="text-red-500">*</span>
                 </label>
                 <select
@@ -144,7 +144,7 @@ export default function DoctorFormDialog({
                     setDoctorModalHospitalId(e.target.value);
                     setDoctorModalBranchId("main");
                   }}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:border-teal-500 text-xs font-medium"
+                  className="w-full px-3 py-2 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:border-teal-500 text-xs font-medium"
                 >
                   <option value="">Select ART Clinic...</option>
                   {hospitals.map((h) => (
@@ -156,13 +156,13 @@ export default function DoctorFormDialog({
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-slate-700 dark:text-slate-300">
+                <label className="font-bold text-[#1d3840] dark:text-slate-300">
                   Clinic Center / Branch
                 </label>
                 <select
                   value={doctorModalBranchId}
                   onChange={(e) => setDoctorModalBranchId(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:border-teal-500 text-xs font-medium"
+                  className="w-full px-3 py-2 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:border-teal-500 text-xs font-medium"
                 >
                   <option value="main">Main Center (Default)</option>
                   {(() => {
@@ -181,34 +181,34 @@ export default function DoctorFormDialog({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div className="space-y-1">
-              <label className="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1">
-                <Phone className="w-3 h-3 text-slate-400" /> Mobile / Direct Phone
+              <label className="font-bold text-[#1d3840] dark:text-slate-300 flex items-center gap-1">
+                <Phone className="w-3 h-3 text-[#536c72]" /> Mobile / Direct Phone
               </label>
               <input
                 type="tel"
                 placeholder="+91 98765 43210"
                 value={doctorForm.phone}
                 onChange={(e) => setDoctorForm({ ...doctorForm, phone: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:border-teal-500 text-xs"
+                className="w-full px-3 py-2 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:border-teal-500 text-xs"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1">
-                <Mail className="w-3 h-3 text-slate-400" /> Direct Email Address
+              <label className="font-bold text-[#1d3840] dark:text-slate-300 flex items-center gap-1">
+                <Mail className="w-3 h-3 text-[#536c72]" /> Direct Email Address
               </label>
               <input
                 type="email"
                 placeholder="doctor@artclinic.com"
                 value={doctorForm.email}
                 onChange={(e) => setDoctorForm({ ...doctorForm, email: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:border-teal-500 text-xs"
+                className="w-full px-3 py-2 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:border-teal-500 text-xs"
               />
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-slate-50 dark:bg-slate-900/40 rounded-xl border border-slate-200 dark:border-slate-800">
-            <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-[#faf7f0]/70 dark:bg-slate-900/40 rounded-xl border border-[#1d3840]/12 dark:border-slate-800">
+            <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-[#1d3840] dark:text-slate-300">
               <input
                 type="checkbox"
                 checked={doctorForm.isPrimary}
@@ -221,13 +221,13 @@ export default function DoctorFormDialog({
             </label>
 
             <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-500 font-medium">Status:</span>
+              <span className="text-xs text-[#536c72] font-medium">Status:</span>
               <select
                 value={doctorForm.status}
                 onChange={(e) =>
                   setDoctorForm({ ...doctorForm, status: e.target.value as "ACTIVE" | "INACTIVE" })
                 }
-                className="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold"
+                className="px-2 py-1 rounded-lg border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold"
               >
                 <option value="ACTIVE">ACTIVE</option>
                 <option value="INACTIVE">INACTIVE</option>
@@ -235,12 +235,12 @@ export default function DoctorFormDialog({
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <div className="flex items-center justify-between gap-3 pt-4 border-t border-[#1d3840]/10 dark:border-slate-800">
             <Button
               type="button"
               variant="outline"
               onClick={() => onOpenChange(false)}
-              className="rounded-xl text-xs h-9 px-4 border-slate-200 dark:border-slate-800"
+              className="rounded-xl text-xs h-9 px-4 border-[#1d3840]/12 dark:border-slate-800"
             >
               Cancel
             </Button>

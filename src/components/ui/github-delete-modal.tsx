@@ -116,7 +116,7 @@ export function GitHubDeleteModal({
 
   return (
     <Dialog open={open} onOpenChange={(val) => { if (!loading && !requestLoading) onOpenChange(val); }}>
-      <DialogContent className="max-w-lg rounded-3xl p-6 sm:p-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+      <DialogContent className="max-w-lg rounded-3xl p-6 sm:p-7 bg-white dark:bg-slate-900 border border-[#1d3840]/12 dark:border-slate-800 shadow-2xl space-y-4">
         <DialogHeader className="space-y-2">
           <div className="flex items-center justify-between">
             {isSuperAdmin ? (
@@ -131,13 +131,13 @@ export function GitHubDeleteModal({
               </span>
             )}
 
-            <span className="text-[11px] font-mono font-medium text-slate-400 dark:text-slate-500 uppercase">
+            <span className="text-[11px] font-mono font-medium text-[#536c72] dark:text-[#536c72] uppercase">
               {itemType}
             </span>
           </div>
 
           <div>
-            <DialogTitle className="text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+            <DialogTitle className="text-xl font-extrabold text-[#162d34] dark:text-white flex items-center gap-2">
               {isSuperAdmin ? (
                 <>
                   <Trash2 className="w-5 h-5 text-rose-600" />
@@ -150,8 +150,8 @@ export function GitHubDeleteModal({
                 </>
               )}
             </DialogTitle>
-            <DialogDescription className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Target Record: <strong className="text-slate-800 dark:text-slate-200 font-mono">{expectedId}</strong>
+            <DialogDescription className="text-xs text-[#536c72] dark:text-[#536c72] mt-1">
+              Target Record: <strong className="text-[#162d34] dark:text-slate-200 font-mono">{expectedId}</strong>
               {itemName && <span> ({itemName})</span>}
             </DialogDescription>
           </div>
@@ -183,9 +183,9 @@ export function GitHubDeleteModal({
             </div>
 
             <div className="space-y-2 text-xs">
-              <label className="text-slate-600 dark:text-slate-400 font-medium block">
+              <label className="text-[#41595f] dark:text-[#536c72] font-medium block">
                 To confirm deletion, please enter the registration ID{" "}
-                <span className="font-mono font-bold text-slate-900 dark:text-white select-all bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700">
+                <span className="font-mono font-bold text-[#162d34] dark:text-white select-all bg-[#edf5f2] dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700">
                   {expectedId}
                 </span>{" "}
                 below:
@@ -205,7 +205,7 @@ export function GitHubDeleteModal({
               />
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#1d3840]/10 dark:border-slate-800">
               <Button
                 type="button"
                 variant="outline"
@@ -258,7 +258,7 @@ export function GitHubDeleteModal({
             </div>
 
             <div className="space-y-1.5 text-xs">
-              <label className="text-slate-700 dark:text-slate-300 font-bold block">
+              <label className="text-[#1d3840] dark:text-slate-300 font-bold block">
                 Operational Reason / Justification <span className="text-rose-500">*</span>
               </label>
               <Textarea
@@ -271,12 +271,12 @@ export function GitHubDeleteModal({
                 required
                 autoFocus
               />
-              <p className="text-[11px] text-slate-400 text-right">
+              <p className="text-[11px] text-[#536c72] text-right">
                 {reason.length} characters (min 5)
               </p>
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#1d3840]/10 dark:border-slate-800">
               <Button
                 type="button"
                 variant="outline"

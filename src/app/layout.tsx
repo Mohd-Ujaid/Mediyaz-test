@@ -1,16 +1,26 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-// import { ThemeProvider } from "@/components/theme-provider";
-// import { Navbar } from "@/components/layout/navbar";
-// import { Footer } from "@/components/layout/footer";
 import LayoutWrapper from "./LayoutWrapper";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Toaster } from "@/components/ui/sonner";
 
-const inter = Inter({ subsets: ["latin"] });
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Mediyaz Art Bank | Clinical Operations & Administrative Portal",
+  title: "Mediyaz ART Bank | Clinical Operations & Administrative Portal",
   description: "Administrative portal for Mediyaz ART Bank clinical operations.",
   robots: {
     index: false,
@@ -29,12 +39,19 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-    
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body suppressHydrationWarning className={`${inter.className} min-h-screen flex flex-col bg-background antialiased selection:bg-primary selection:text-white`}>
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${plusJakarta.variable}`}
+      suppressHydrationWarning
+    >
+      <body
+        suppressHydrationWarning
+        className="font-body min-h-screen flex flex-col bg-background text-foreground antialiased selection:bg-[#285b63]/20 selection:text-[#162d34]"
+      >
         <TooltipProvider>
           <LayoutWrapper>{children}</LayoutWrapper>
+          <Toaster position="top-right" richColors closeButton />
         </TooltipProvider>
       </body>
     </html>

@@ -314,16 +314,16 @@ export function SignatureCropperModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[95vw] max-w-[420px] p-4 sm:p-6 gap-4 sm:gap-6 rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-100 dark:border-slate-800 animate-in fade-in-50 zoom-in-95 duration-200 overflow-y-auto max-h-[96vh]">
+      <DialogContent className="w-[95vw] max-w-[420px] p-4 sm:p-6 gap-4 sm:gap-6 rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-[#1d3840]/10 dark:border-slate-800 animate-in fade-in-50 zoom-in-95 duration-200 overflow-y-auto max-h-[96vh]">
         <DialogHeader className="space-y-1">
-          <DialogTitle className="text-lg font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+          <DialogTitle className="text-lg font-bold text-[#162d34] dark:text-slate-100 flex items-center gap-2">
             {isSignature
               ? "Adjust Signature"
               : isPhoto
                 ? "Adjust Passport Photo"
                 : "Adjust Document"}
           </DialogTitle>
-          <DialogDescription className="text-xs text-slate-500 dark:text-slate-400">
+          <DialogDescription className="text-xs text-[#536c72] dark:text-[#536c72]">
             {isSignature
               ? "Adjust your signature to fit perfectly in the box. Drag to move, use sliders to zoom, rotate, and clean background."
               : isPhoto
@@ -338,7 +338,7 @@ export function SignatureCropperModal({
             ...(removeBackground ? checkerboardStyle : {}),
             height: isSignature ? "220px" : isPhoto ? "360px" : "300px",
           }}
-          className="relative w-full bg-slate-950/95 dark:bg-black rounded-xl overflow-hidden flex items-center justify-center select-none border border-slate-200 dark:border-slate-800"
+          className="relative w-full bg-slate-950/95 dark:bg-black rounded-xl overflow-hidden flex items-center justify-center select-none border border-[#1d3840]/12 dark:border-slate-800"
         >
           {imageSrc ? (
             <div
@@ -378,7 +378,7 @@ export function SignatureCropperModal({
               />
             </div>
           ) : (
-            <div className="text-slate-400 text-xs animate-pulse">
+            <div className="text-[#536c72] text-xs animate-pulse">
               Loading image...
             </div>
           )}
@@ -425,11 +425,11 @@ export function SignatureCropperModal({
         <div className="space-y-4">
           {/* Zoom Slider */}
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <div className="flex items-center justify-between text-xs font-semibold text-[#1d3840] dark:text-slate-300">
               <span className="flex items-center gap-1.5">
-                <ZoomIn className="w-3.5 h-3.5 text-slate-400" /> Zoom
+                <ZoomIn className="w-3.5 h-3.5 text-[#536c72]" /> Zoom
               </span>
-              <span className="text-sm font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
+              <span className="text-sm font-bold text-[#1d3840] dark:text-slate-200 bg-[#edf5f2] dark:bg-slate-800 px-2 py-0.5 rounded-md">
                 {zoom.toFixed(1)}x
               </span>
             </div>
@@ -441,7 +441,7 @@ export function SignatureCropperModal({
                     Math.max(0.5, parseFloat((prev - 0.2).toFixed(2))),
                   )
                 }
-                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-slate-100 transition-colors cursor-pointer shrink-0"
+                className="p-1.5 rounded-lg hover:bg-[#edf5f2] dark:hover:bg-slate-800 text-[#536c72] hover:text-[#162d34] dark:hover:text-slate-100 transition-colors cursor-pointer shrink-0"
                 title="Zoom Out"
               >
                 <ZoomOut className="w-4 h-4" />
@@ -462,7 +462,7 @@ export function SignatureCropperModal({
                     Math.min(4, parseFloat((prev + 0.2).toFixed(2))),
                   )
                 }
-                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-slate-100 transition-colors cursor-pointer shrink-0"
+                className="p-1.5 rounded-lg hover:bg-[#edf5f2] dark:hover:bg-slate-800 text-[#536c72] hover:text-[#162d34] dark:hover:text-slate-100 transition-colors cursor-pointer shrink-0"
                 title="Zoom In"
               >
                 <ZoomIn className="w-4 h-4" />
@@ -472,11 +472,11 @@ export function SignatureCropperModal({
 
           {/* Rotation Slider */}
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <div className="flex items-center justify-between text-xs font-semibold text-[#1d3840] dark:text-slate-300">
               <span className="flex items-center gap-1.5">
-                <RotateCw className="w-3.5 h-3.5 text-slate-400" /> Rotation
+                <RotateCw className="w-3.5 h-3.5 text-[#536c72]" /> Rotation
               </span>
-              <span className="text-sm font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
+              <span className="text-sm font-bold text-[#1d3840] dark:text-slate-200 bg-[#edf5f2] dark:bg-slate-800 px-2 py-0.5 rounded-md">
                 {rotation}°
               </span>
             </div>
@@ -484,7 +484,7 @@ export function SignatureCropperModal({
               <button
                 type="button"
                 onClick={() => setRotation((prev) => Math.max(-180, prev - 15))}
-                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-slate-100 transition-colors cursor-pointer shrink-0"
+                className="p-1.5 rounded-lg hover:bg-[#edf5f2] dark:hover:bg-slate-800 text-[#536c72] hover:text-[#162d34] dark:hover:text-slate-100 transition-colors cursor-pointer shrink-0"
                 title="Rotate Counter-Clockwise"
               >
                 <RotateCcw className="w-4 h-4" />
@@ -501,7 +501,7 @@ export function SignatureCropperModal({
               <button
                 type="button"
                 onClick={() => setRotation((prev) => Math.min(180, prev + 15))}
-                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-slate-100 transition-colors cursor-pointer shrink-0"
+                className="p-1.5 rounded-lg hover:bg-[#edf5f2] dark:hover:bg-slate-800 text-[#536c72] hover:text-[#162d34] dark:hover:text-slate-100 transition-colors cursor-pointer shrink-0"
                 title="Rotate Clockwise"
               >
                 <RotateCw className="w-4 h-4" />
@@ -512,7 +512,7 @@ export function SignatureCropperModal({
           {/* Aspect Ratio Selector (Only shown for documents/photos) */}
           {!isSignature && (
             <div className="space-y-1.5 animate-in fade-in-50 duration-200">
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                 Aspect Ratio
               </label>
               <div className="grid grid-cols-4 gap-2">
@@ -524,7 +524,7 @@ export function SignatureCropperModal({
                     className={`py-1.5 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
                       selectedRatio === ratio
                         ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
-                        : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700"
+                        : "bg-[#faf7f0]/70 dark:bg-slate-800 text-[#41595f] dark:text-slate-300 border-[#1d3840]/12 dark:border-slate-700 hover:bg-[#edf5f2] dark:hover:bg-slate-700"
                     }`}
                   >
                     {ratio}
@@ -537,15 +537,15 @@ export function SignatureCropperModal({
           {/* Remove Background Toggle (Only shown for Signature) */}
           {isSignature && (
             <>
-              <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 animate-in fade-in-50 duration-200">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-[#faf7f0]/70 dark:bg-slate-800/40 border border-[#1d3840]/10 dark:border-slate-800 animate-in fade-in-50 duration-200">
                 <div className="space-y-0.5">
                   <label
-                    className="text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer"
+                    className="text-xs font-semibold text-[#1d3840] dark:text-slate-300 cursor-pointer"
                     htmlFor="remove-bg"
                   >
                     Clean Background (Solid White)
                   </label>
-                  <p className="text-[10px] text-slate-400">
+                  <p className="text-[10px] text-[#536c72]">
                     Isolates signature ink and removes paper background
                   </p>
                 </div>
@@ -561,17 +561,17 @@ export function SignatureCropperModal({
               {/* Ink Sensitivity (Threshold) Slider */}
               {removeBackground && (
                 <div className="space-y-1.5 animate-in fade-in-50 duration-200">
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <div className="flex items-center justify-between text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                     <span className="flex items-center gap-1.5">
-                      <Sliders className="w-3.5 h-3.5 text-slate-400" />{" "}
+                      <Sliders className="w-3.5 h-3.5 text-[#536c72]" />{" "}
                       Background Cleaning Sensitivity
                     </span>
-                    <span className="text-[10px] text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
+                    <span className="text-[10px] text-[#536c72] bg-[#edf5f2] dark:bg-slate-800 px-1.5 py-0.5 rounded">
                       {((240 - contrastThreshold) / 1.4).toFixed(0)}%
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-bold text-slate-400 shrink-0 select-none">
+                    <span className="text-xs font-bold text-[#536c72] shrink-0 select-none">
                       Less Clean
                     </span>
                     <input
@@ -585,7 +585,7 @@ export function SignatureCropperModal({
                       }
                       className="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                     />
-                    <span className="text-xs font-bold text-slate-400 shrink-0 select-none">
+                    <span className="text-xs font-bold text-[#536c72] shrink-0 select-none">
                       More Clean
                     </span>
                   </div>
@@ -601,7 +601,7 @@ export function SignatureCropperModal({
             variant="outline"
             size="sm"
             onClick={handleReset}
-            className="flex items-center gap-1.5 text-slate-500 border-slate-200 dark:border-slate-800 hover:text-slate-800 h-9 px-3 rounded-xl"
+            className="flex items-center gap-1.5 text-[#536c72] border-[#1d3840]/12 dark:border-slate-800 hover:text-[#162d34] h-9 px-3 rounded-xl"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Reset
           </Button>
@@ -612,7 +612,7 @@ export function SignatureCropperModal({
               variant="ghost"
               size="sm"
               onClick={() => onOpenChange(false)}
-              className="text-slate-500 hover:text-slate-800 h-9 px-3 rounded-xl"
+              className="text-[#536c72] hover:text-[#162d34] h-9 px-3 rounded-xl"
             >
               Cancel
             </Button>

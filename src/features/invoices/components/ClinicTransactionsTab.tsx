@@ -135,52 +135,52 @@ export function ClinicTransactionsTab({
     <div className="space-y-5">
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 shadow-sm">
+          <div className="text-xs font-semibold text-[#536c72] uppercase tracking-wider">
             Total Transfers Received
           </div>
-          <div className="text-2xl font-bold text-slate-900 dark:text-slate-100 mt-1">
+          <div className="text-2xl font-bold text-[#162d34] dark:text-slate-100 mt-1">
             ₹{stats.totalAmount?.toLocaleString("en-IN") || 0}
           </div>
-          <p className="text-xs text-slate-400 mt-1">{totalCount} Payment Transactions</p>
+          <p className="text-xs text-[#536c72] mt-1">{totalCount} Payment Transactions</p>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 shadow-sm">
           <div className="text-xs font-semibold text-sky-600 dark:text-sky-400 uppercase tracking-wider">
             Gross Billed Settled
           </div>
           <div className="text-2xl font-bold text-sky-600 dark:text-sky-400 mt-1">
             ₹{stats.totalGross?.toLocaleString("en-IN") || 0}
           </div>
-          <p className="text-xs text-slate-400 mt-1">Direct bill liability cleared</p>
+          <p className="text-xs text-[#536c72] mt-1">Direct bill liability cleared</p>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 shadow-sm">
           <div className="text-xs font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
             Total TDS Deducted
           </div>
           <div className="text-2xl font-bold text-amber-600 dark:text-amber-400 mt-1">
             ₹{stats.totalTds?.toLocaleString("en-IN") || 0}
           </div>
-          <p className="text-xs text-slate-400 mt-1">Tracked for Form 16A reconciliation</p>
+          <p className="text-xs text-[#536c72] mt-1">Tracked for Form 16A reconciliation</p>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 shadow-sm">
           <div className="text-xs font-semibold text-purple-600 dark:text-purple-400 uppercase tracking-wider">
             Clinic Advance Credit
           </div>
           <div className="text-2xl font-bold text-purple-600 dark:text-purple-400 mt-1">
             ₹{stats.totalCredit?.toLocaleString("en-IN") || 0}
           </div>
-          <p className="text-xs text-slate-400 mt-1">Unallocated balance for future cases</p>
+          <p className="text-xs text-[#536c72] mt-1">Unallocated balance for future cases</p>
         </div>
       </div>
 
       {/* Filter and Action Bar */}
-      <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
         <form onSubmit={handleSearch} className="flex flex-wrap items-center gap-2.5 flex-1">
           <div className="relative min-w-[220px]">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#536c72]" />
             <Input
               placeholder="Search by Payment No, UTR, Clinic, Donor..."
               value={search}
@@ -189,7 +189,7 @@ export function ClinicTransactionsTab({
             />
           </div>
 
-          <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
+          <div className="flex items-center gap-1 bg-[#edf5f2] dark:bg-slate-800 p-1 rounded-lg">
             <button
               type="button"
               onClick={() => {
@@ -199,8 +199,8 @@ export function ClinicTransactionsTab({
               }}
               className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-all ${
                 clinicInvoiceFilter === "ALL"
-                  ? "bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm"
-                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900"
+                  ? "bg-white dark:bg-slate-700 text-[#162d34] dark:text-white shadow-sm"
+                  : "text-[#41595f] dark:text-[#536c72] hover:text-[#162d34]"
               }`}
             >
               All Clinics
@@ -243,7 +243,7 @@ export function ClinicTransactionsTab({
               setSelectedHospitalId(e.target.value);
               setCurrentPage(1);
             }}
-            className="h-9 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-slate-900 dark:text-slate-100 focus:outline-none"
+            className="h-9 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-[#162d34] dark:text-slate-100 focus:outline-none"
           >
             <option value="ALL">All Partner Clinics ({hospitals.length})</option>
             {(clinicInvoiceFilter === "ALL" || clinicInvoiceFilter === "WITH_INVOICE") && (
@@ -272,7 +272,7 @@ export function ClinicTransactionsTab({
               setSelectedFy(e.target.value);
               setCurrentPage(1);
             }}
-            className="h-9 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-slate-900 dark:text-slate-100 focus:outline-none"
+            className="h-9 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-[#162d34] dark:text-slate-100 focus:outline-none"
           >
             <option value="ALL">All Financial Years</option>
             <option value="2027-28">FY 2027-28</option>
@@ -287,7 +287,7 @@ export function ClinicTransactionsTab({
               setSelectedQuarter(e.target.value);
               setCurrentPage(1);
             }}
-            className="h-9 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-slate-900 dark:text-slate-100 focus:outline-none"
+            className="h-9 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-[#162d34] dark:text-slate-100 focus:outline-none"
           >
             <option value="ALL">All Quarters</option>
             <option value="Q1">Q1 (Apr - Jun)</option>
@@ -314,20 +314,20 @@ export function ClinicTransactionsTab({
       </div>
 
       {/* Transactions Table */}
-      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 shadow-sm overflow-hidden">
         {loading ? (
-          <div className="py-16 text-center text-slate-500 text-sm flex items-center justify-center gap-2">
+          <div className="py-16 text-center text-[#536c72] text-sm flex items-center justify-center gap-2">
             <RefreshCw className="h-4 w-4 animate-spin text-sky-600" />
             Loading transactions...
           </div>
         ) : transactions.length === 0 ? (
-          <div className="py-16 text-center text-slate-500 text-sm">
+          <div className="py-16 text-center text-[#536c72] text-sm">
             No clinic payment transactions found matching the filters.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 font-semibold border-b border-slate-200 dark:border-slate-700">
+              <thead className="bg-[#faf7f0]/70 dark:bg-slate-800/60 text-[#41595f] dark:text-slate-300 font-semibold border-b border-[#1d3840]/12 dark:border-slate-700">
                 <tr>
                   <th className="p-3">Payment No</th>
                   <th className="p-3">Clinic Name</th>
@@ -342,11 +342,11 @@ export function ClinicTransactionsTab({
                   <th className="p-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-800">
                 {transactions.map((tx) => (
                   <tr
                     key={tx._id}
-                    className={`hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors ${
+                    className={`hover:bg-[#faf7f0]/70 dark:hover:bg-slate-800/40 transition-colors ${
                       tx.isVoided ? "opacity-50 line-through bg-rose-50/20" : ""
                     }`}
                   >
@@ -354,7 +354,7 @@ export function ClinicTransactionsTab({
                       {tx.paymentNo}
                     </td>
                     <td className="p-3">
-                      <div className="font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-1.5 flex-wrap">
+                      <div className="font-semibold text-[#162d34] dark:text-slate-100 flex items-center gap-1.5 flex-wrap">
                         <span>{tx.hospital?.name || tx.hospitalName}</span>
                         {tx.hospital?.wantInvoice !== false ? (
                           <span className="inline-flex items-center text-[9px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 px-1.5 py-0.2 rounded border border-emerald-200 dark:border-emerald-800">
@@ -367,18 +367,18 @@ export function ClinicTransactionsTab({
                         )}
                       </div>
                     </td>
-                    <td className="p-3 text-slate-600 dark:text-slate-300 font-medium">
+                    <td className="p-3 text-[#41595f] dark:text-slate-300 font-medium">
                       {tx.date ? formatDotDate(tx.date) : "-"}
                     </td>
                     <td className="p-3">
-                      <div className="font-mono text-slate-700 dark:text-slate-300">
+                      <div className="font-mono text-[#1d3840] dark:text-slate-300">
                         {tx.reference || "-"}
                       </div>
-                      <div className="text-[10px] text-slate-400 uppercase">
+                      <div className="text-[10px] text-[#536c72] uppercase">
                         {tx.paymentMode?.replace("_", " ")}
                       </div>
                     </td>
-                    <td className="p-3 text-right font-bold text-slate-900 dark:text-slate-100">
+                    <td className="p-3 text-right font-bold text-[#162d34] dark:text-slate-100">
                       ₹{tx.amount?.toLocaleString("en-IN")}
                     </td>
                     <td className="p-3 text-right text-sky-600 dark:text-sky-400 font-semibold">
@@ -391,7 +391,7 @@ export function ClinicTransactionsTab({
                       ₹{tx.unallocatedAmount > 0 ? tx.unallocatedAmount.toLocaleString("en-IN") : "-"}
                     </td>
                     <td className="p-3 text-center">
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#edf5f2] dark:bg-slate-800 text-[#1d3840] dark:text-slate-300">
                         {tx.allocations?.length || 0} Donor(s)
                       </span>
                     </td>
@@ -440,7 +440,7 @@ export function ClinicTransactionsTab({
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="p-4 border-t border-slate-200 dark:border-slate-800">
+          <div className="p-4 border-t border-[#1d3840]/12 dark:border-slate-800">
             <CustomPagination
               currentPage={currentPage}
               totalPages={totalPages}
@@ -465,7 +465,7 @@ export function ClinicTransactionsTab({
                   <DialogTitle className="text-xl font-bold">
                     Transaction Details: {selectedTx.paymentNo}
                   </DialogTitle>
-                  <DialogDescription className="text-sm text-slate-500">
+                  <DialogDescription className="text-sm text-[#536c72]">
                     {selectedTx.hospital?.name || selectedTx.hospitalName} • Received on{" "}
                     {selectedTx.date ? formatDotDate(selectedTx.date) : "-"}
                   </DialogDescription>
@@ -473,27 +473,27 @@ export function ClinicTransactionsTab({
               </div>
             </DialogHeader>
 
-            <div className="grid grid-cols-4 gap-3 bg-slate-50 dark:bg-slate-800/50 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 mt-2 text-xs">
+            <div className="grid grid-cols-4 gap-3 bg-[#faf7f0]/70 dark:bg-slate-800/50 p-3.5 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 mt-2 text-xs">
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-semibold">Total Amount</span>
-                <span className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                <span className="text-[#536c72] block text-[10px] uppercase font-semibold">Total Amount</span>
+                <span className="text-sm font-bold text-[#162d34] dark:text-slate-100">
                   ₹{selectedTx.amount?.toLocaleString("en-IN")}
                 </span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-semibold">Gross Settled</span>
+                <span className="text-[#536c72] block text-[10px] uppercase font-semibold">Gross Settled</span>
                 <span className="text-sm font-bold text-sky-600 dark:text-sky-400">
                   ₹{selectedTx.totalGrossSettled?.toLocaleString("en-IN")}
                 </span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-semibold">TDS Deducted</span>
+                <span className="text-[#536c72] block text-[10px] uppercase font-semibold">TDS Deducted</span>
                 <span className="text-sm font-bold text-amber-600 dark:text-amber-400">
                   ₹{selectedTx.totalTdsDeducted?.toLocaleString("en-IN")}
                 </span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-semibold">Advance Left</span>
+                <span className="text-[#536c72] block text-[10px] uppercase font-semibold">Advance Left</span>
                 <span className="text-sm font-bold text-purple-600 dark:text-purple-400">
                   ₹{selectedTx.unallocatedAmount?.toLocaleString("en-IN") || 0}
                 </span>
@@ -501,12 +501,12 @@ export function ClinicTransactionsTab({
             </div>
 
             <div className="space-y-2 mt-4">
-              <h4 className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+              <h4 className="text-xs font-semibold text-[#1d3840] dark:text-slate-300 uppercase tracking-wider">
                 Settled Donor Allocations ({selectedTx.allocations?.length || 0})
               </h4>
-              <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+              <div className="border border-[#1d3840]/12 dark:border-slate-800 rounded-xl overflow-hidden">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold border-b border-slate-200 dark:border-slate-700">
+                  <thead className="bg-[#edf5f2] dark:bg-slate-800 text-[#41595f] dark:text-slate-300 font-semibold border-b border-[#1d3840]/12 dark:border-slate-700">
                     <tr>
                       <th className="p-2.5">Donor / Reg ID</th>
                       <th className="p-2.5">Invoice / Ref</th>
@@ -515,27 +515,27 @@ export function ClinicTransactionsTab({
                       <th className="p-2.5 text-right font-bold">Net Cash</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-800">
                     {selectedTx.allocations?.map((a: any, idx: number) => (
-                      <tr key={idx} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40">
+                      <tr key={idx} className="hover:bg-[#faf7f0]/70 dark:hover:bg-slate-800/40">
                         <td className="p-2.5">
-                          <div className="font-semibold text-slate-900 dark:text-slate-100">
+                          <div className="font-semibold text-[#162d34] dark:text-slate-100">
                             {a.donorName}
                           </div>
-                          <div className="text-[10px] text-slate-500 font-mono">
+                          <div className="text-[10px] text-[#536c72] font-mono">
                             {a.registrationId} ({a.donorType})
                           </div>
                         </td>
                         <td className="p-2.5 font-mono text-indigo-600 dark:text-indigo-400">
                           {a.invoiceNumber ? `#${a.invoiceNumber}` : a.billRef || "-"}
                         </td>
-                        <td className="p-2.5 text-right text-slate-700 dark:text-slate-300">
+                        <td className="p-2.5 text-right text-[#1d3840] dark:text-slate-300">
                           ₹{a.grossAmount?.toLocaleString("en-IN")}
                         </td>
                         <td className="p-2.5 text-right text-amber-600">
                           ₹{a.tdsAmount?.toLocaleString("en-IN")}
                         </td>
-                        <td className="p-2.5 text-right font-bold text-slate-900 dark:text-slate-100">
+                        <td className="p-2.5 text-right font-bold text-[#162d34] dark:text-slate-100">
                           ₹{a.netAmount?.toLocaleString("en-IN")}
                         </td>
                       </tr>

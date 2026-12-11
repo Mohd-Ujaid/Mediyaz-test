@@ -12,21 +12,21 @@ interface BasisGuideModalProps {
 export function BasisGuideModal({ basis, setBasis, onClose }: BasisGuideModalProps) {
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-xl w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
-        <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-xl w-full border border-[#1d3840]/12 dark:border-slate-800 shadow-2xl overflow-hidden">
+        <div className="p-5 border-b border-[#1d3840]/12 dark:border-slate-800 flex items-center justify-between bg-[#faf7f0]/70 dark:bg-slate-800/50">
           <div className="flex items-center gap-2.5">
             <div className="h-9 w-9 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
               <HelpCircle className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Understanding Accounting Methods</h3>
-              <p className="text-xs text-slate-500">How Cash Basis vs Accrual Basis calculates your revenue &amp; profits</p>
+              <h3 className="text-base font-bold text-[#162d34] dark:text-slate-100">Understanding Accounting Methods</h3>
+              <p className="text-xs text-[#536c72]">How Cash Basis vs Accrual Basis calculates your revenue &amp; profits</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-all"
+            className="h-8 w-8 rounded-lg flex items-center justify-center text-[#536c72] hover:text-[#41595f] hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-all"
           >
             <X className="h-4 w-4" />
           </button>
@@ -45,7 +45,7 @@ export function BasisGuideModal({ basis, setBasis, onClose }: BasisGuideModalPro
                 Bank Clearance
               </span>
             </div>
-            <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-[#41595f] dark:text-slate-300 leading-relaxed">
               Calculates strictly based on <strong>physical bank credits and debits</strong>. Money is recognized only when a clinic pays into your account or when donor compensation is actually disbursed.
             </p>
             <div className="text-[11px] text-emerald-800 dark:text-emerald-300 font-medium">
@@ -65,7 +65,7 @@ export function BasisGuideModal({ basis, setBasis, onClose }: BasisGuideModalPro
                 Contract Date
               </span>
             </div>
-            <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-[#41595f] dark:text-slate-300 leading-relaxed">
               Calculates based on <strong>deal booking and invoice dates</strong>. Total revenue is recognized the day a case is agreed upon, and donor obligations are recorded immediately as payable liabilities.
             </p>
             <div className="text-[11px] text-indigo-800 dark:text-indigo-300 font-medium">
@@ -73,12 +73,12 @@ export function BasisGuideModal({ basis, setBasis, onClose }: BasisGuideModalPro
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
-            <span className="font-bold text-slate-800 dark:text-slate-200 text-[11px] flex items-center gap-1.5">
+          <div className="p-3.5 rounded-xl bg-[#faf7f0]/70 dark:bg-slate-800/60 border border-[#1d3840]/12 dark:border-slate-700 space-y-1.5">
+            <span className="font-bold text-[#162d34] dark:text-slate-200 text-[11px] flex items-center gap-1.5">
               <Info className="h-3.5 w-3.5 text-amber-500" />
               Quick Example:
             </span>
-            <p className="text-slate-600 dark:text-slate-400 text-[11px] leading-relaxed">
+            <p className="text-[#41595f] dark:text-[#536c72] text-[11px] leading-relaxed">
               If an Egg Donor case for ₹70,000 is completed on Oct 10th with a donor payout of ₹45,000, but the clinic pays on Nov 5th:
               <br />
               • <strong>Accrual Basis</strong> records ₹70,000 billed and ₹25,000 margin in October.
@@ -87,7 +87,7 @@ export function BasisGuideModal({ basis, setBasis, onClose }: BasisGuideModalPro
           </div>
         </div>
 
-        <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/60 dark:bg-slate-800/30">
+        <div className="p-4 border-t border-[#1d3840]/12 dark:border-slate-800 flex items-center justify-between bg-[#faf7f0]/70 dark:bg-slate-800/30">
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -98,7 +98,7 @@ export function BasisGuideModal({ basis, setBasis, onClose }: BasisGuideModalPro
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 basis === "cash"
                   ? "bg-emerald-600 text-white shadow-sm"
-                  : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100"
+                  : "bg-white dark:bg-slate-800 text-[#1d3840] dark:text-slate-300 border border-[#1d3840]/12 dark:border-slate-700 hover:bg-[#edf5f2]"
               }`}
             >
               Use Cash Basis
@@ -111,8 +111,8 @@ export function BasisGuideModal({ basis, setBasis, onClose }: BasisGuideModalPro
               }}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 basis === "accrual"
-                  ? "bg-indigo-600 text-white shadow-sm"
-                  : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100"
+                  ? "bg-[#1d3840] text-white shadow-sm"
+                  : "bg-white dark:bg-slate-800 text-[#1d3840] dark:text-slate-300 border border-[#1d3840]/12 dark:border-slate-700 hover:bg-[#edf5f2]"
               }`}
             >
               Use Accrual Basis

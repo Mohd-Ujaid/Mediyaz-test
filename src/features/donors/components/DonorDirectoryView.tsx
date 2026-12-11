@@ -100,7 +100,7 @@ export function DonorDirectoryView({ mode }: DonorDirectoryViewProps) {
       ? {
           badge: "ART Act 2021 Clinical Oocyte Bank",
           badgeClass:
-            "bg-rose-500/10 text-rose-700 dark:text-rose-400",
+            "bg-[#edf5f2] text-[#285b63] border border-[#285b63]/20",
           title: "Egg Donors Directory (Oocytes)",
           subtitle:
             "Register and manage verified female oocyte donors stored in the dedicated Egg Donor database.",
@@ -109,7 +109,7 @@ export function DonorDirectoryView({ mode }: DonorDirectoryViewProps) {
         ? {
             badge: "ART Act 2021 Clinical Semen Bank",
             badgeClass:
-              "bg-teal-500/10 text-[#285b63] dark:text-teal-400",
+              "bg-[#edf5f2] text-[#285b63] border border-[#285b63]/20",
             title: "Sperm Donors Directory (Semen)",
             subtitle:
               "Register and manage verified male cryopreserved semen donors stored in the dedicated Sperm Donor database.",
@@ -117,7 +117,7 @@ export function DonorDirectoryView({ mode }: DonorDirectoryViewProps) {
         : {
             badge: "ART Act 2021 Clinical Donors Management",
             badgeClass:
-              "bg-teal-500/10 text-[#285b63] dark:text-teal-400",
+              "bg-[#edf5f2] text-[#285b63] border border-[#285b63]/20",
             title: "Donors Directory",
             subtitle:
               "Register and manage verified oocyte (egg) and semen (sperm) donor profiles.",
@@ -126,53 +126,54 @@ export function DonorDirectoryView({ mode }: DonorDirectoryViewProps) {
   return (
     <div className="space-y-7 pb-16 px-1 sm:px-2">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 border-b border-border/50 pb-6 pt-2">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 border-b border-[#1d3840]/12 pb-6 pt-2">
         <div className="space-y-1.5">
           <div
             className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold ${headerConfig.badgeClass}`}
           >
-            {mode === "all" && <ShieldCheck className="h-4 w-4" />}
-            {mode === "sperm" && <Dna className="h-4 w-4" />}
+            {mode === "all" && <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />}
+            {mode === "sperm" && <Dna className="h-3.5 w-3.5" aria-hidden="true" />}
             {headerConfig.badge}
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+          <h1 className="font-editorial text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#162d34]">
             {headerConfig.title}
           </h1>
-          <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl">
+          <p className="text-xs sm:text-sm text-[#536c72] leading-relaxed max-w-2xl">
             {headerConfig.subtitle}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <Button
             variant="outline"
             onClick={fetchDonors}
             disabled={loading}
-            className="rounded-xl h-11 px-3.5 text-xs font-medium gap-2 shadow-2xs hover:bg-muted"
             title="Refresh donor database"
           >
             <RefreshCw
-              className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
+              className={`h-4 w-4 ${loading ? "animate-spin text-[#285b63]" : "text-[#536c72]"}`}
+              aria-hidden="true"
             />
-            Refresh
+            <span>Refresh</span>
           </Button>
 
           {(mode === "all" || mode === "egg") && (
             <Button
               onClick={() => handleOpenAdd("egg")}
-              className="rounded-xl h-11 px-5 bg-gradient-to-r from-rose-600 via-pink-600 to-rose-700 hover:from-rose-700 hover:to-pink-800 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg gap-2 transition-all"
+              className="bg-[#1d3840] hover:bg-[#142a30] text-white"
             >
-              + Add Egg Donor
+              Add Egg Donor
             </Button>
           )}
 
           {(mode === "all" || mode === "sperm") && (
             <Button
               onClick={() => handleOpenAdd("sperm")}
-              className="rounded-xl h-11 px-5 bg-gradient-to-r from-[#173037] via-[#214b53] to-[#285b63] hover:from-[#13262c] hover:to-[#1d444a] text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg gap-2 transition-all"
+              variant={mode === "all" ? "outline" : "default"}
+              className={mode === "all" ? "border-[#285b63]/30 text-[#1d3840] hover:bg-[#edf5f2]" : "bg-[#1d3840] hover:bg-[#142a30] text-white"}
             >
-              <Dna className="h-4 w-4 text-teal-300" />
-              + Add Sperm Donor
+              <Dna className="h-4 w-4" aria-hidden="true" />
+              <span>Add Sperm Donor</span>
             </Button>
           )}
         </div>

@@ -111,10 +111,10 @@ export default function SuperAdminLoginPage() {
   }
 
   return (
-    <main className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-slate-50 via-white to-amber-50/20 dark:bg-slate-950 font-sans select-none p-4 sm:p-8 relative overflow-hidden">
+    <main className="min-h-screen w-full flex items-center justify-center bg-[#faf7f0] dark:bg-slate-950 font-sans p-4 sm:p-8 relative overflow-hidden">
       <div className="w-full max-w-md space-y-6 relative z-10 my-auto">
         {/* Form Card */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 rounded-3xl shadow-xl shadow-slate-900/5 dark:shadow-none space-y-5">
+        <div className="bg-white dark:bg-slate-900 border border-[#1d3840]/12 dark:border-slate-800 p-6 sm:p-8 rounded-3xl shadow-xl shadow-slate-900/5 dark:shadow-none space-y-5">
           {/* Brand Header with Logo */}
           <div className="text-center space-y-3">
             <div className="flex justify-center">
@@ -131,10 +131,10 @@ export default function SuperAdminLoginPage() {
             </div>
 
             <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              <h1 className="font-editorial text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#162d34] dark:text-white">
                 Super Admin Sign In
               </h1>
-              <p className="text-xs text-slate-500 mt-1 font-medium">
+              <p className="text-xs text-[#536c72] mt-1 font-medium">
                 Top-Level System Governance & Cryptographic Control
               </p>
             </div>
@@ -171,19 +171,20 @@ export default function SuperAdminLoginPage() {
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             {/* Email Input */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+              <label htmlFor="superadmin-email" className="text-xs font-bold text-[#1d3840] dark:text-slate-300 flex items-center justify-between">
                 <span>Super Admin Identifier / Email</span>
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <Mail className="w-4 h-4" />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#536c72]">
+                  <Mail className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <Input
+                  id="superadmin-email"
                   placeholder="Enter Super Admin Email"
                   type="email"
                   autoComplete="email"
                   {...form.register("email")}
-                  className="pl-10 bg-slate-50/70 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-xl min-h-[44px] h-[44px] text-xs focus-visible:ring-2 focus-visible:ring-[#285b63] transition-all"
+                  className="pl-10 bg-[#faf7f0]/70 dark:bg-slate-950/70 border-[#1d3840]/12 dark:border-slate-800 text-[#162d34] dark:text-white rounded-xl min-h-[44px] h-[44px] text-xs focus-visible:ring-2 focus-visible:ring-[#285b63] transition-all"
                   disabled={loading || success}
                 />
               </div>
@@ -197,7 +198,7 @@ export default function SuperAdminLoginPage() {
             {/* Password Input */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                <label htmlFor="superadmin-password" className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                   Master Security Password
                 </label>
                 <Link
@@ -208,22 +209,23 @@ export default function SuperAdminLoginPage() {
                 </Link>
               </div>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <Lock className="w-4 h-4" />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#536c72]">
+                  <Lock className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <Input
+                  id="superadmin-password"
                   type={showPassword ? "text" : "password"}
                   placeholder="Enter Master Password"
                   autoComplete="current-password"
                   {...form.register("password")}
-                  className="pl-10 pr-12 bg-slate-50/70 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-xl min-h-[44px] h-[44px] text-xs focus-visible:ring-2 focus-visible:ring-[#285b63] transition-all"
+                  className="pl-10 pr-12 bg-[#faf7f0]/70 dark:bg-slate-950/70 border-[#1d3840]/12 dark:border-slate-800 text-[#162d34] dark:text-white rounded-xl min-h-[44px] h-[44px] text-xs focus-visible:ring-2 focus-visible:ring-[#285b63] transition-all"
                   disabled={loading || success}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                  tabIndex={-1}
+                  className="absolute inset-y-0 right-0 min-w-[44px] min-h-[44px] flex items-center justify-center text-[#536c72] hover:text-[#41595f] dark:hover:text-slate-200 cursor-pointer"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                   title={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -238,7 +240,7 @@ export default function SuperAdminLoginPage() {
 
             {/* Remember Session Option */}
             <div className="flex items-center justify-between pt-1">
-              <label className="flex items-center gap-2.5 cursor-pointer text-xs text-slate-600 dark:text-slate-400 select-none min-h-[44px] py-1">
+              <label className="flex items-center gap-2.5 cursor-pointer text-xs text-[#41595f] dark:text-[#536c72] select-none min-h-[44px] py-1">
                 <input
                   type="checkbox"
                   {...form.register("rememberMe")}
@@ -282,7 +284,7 @@ export default function SuperAdminLoginPage() {
         <div className="text-center pt-2">
           <Link
             href="/login"
-            className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 transition-colors min-h-[44px] py-2 px-4 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[#41595f] hover:text-[#162d34] dark:text-[#536c72] dark:hover:text-slate-200 transition-colors min-h-[44px] py-2 px-4 rounded-full hover:bg-[#edf5f2] dark:hover:bg-slate-800"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Return to Staff & Operations Portal</span>

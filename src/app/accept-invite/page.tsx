@@ -126,7 +126,7 @@ function AcceptInviteContent() {
       <main className="min-h-screen w-full flex items-center justify-center p-4">
         <div className="text-center space-y-3">
           <Loader2 className="w-8 h-8 animate-spin text-[#285b63] mx-auto" />
-          <p className="text-xs text-slate-500 font-medium">Validating invitation credentials...</p>
+          <p className="text-xs text-[#536c72] font-medium">Validating invitation credentials...</p>
         </div>
       </main>
     );
@@ -134,16 +134,16 @@ function AcceptInviteContent() {
 
   if (validationError) {
     return (
-      <main className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-slate-50 via-white to-teal-50/30 dark:bg-slate-950 p-4">
-        <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-xl text-center space-y-4">
+      <main className="min-h-screen w-full flex items-center justify-center bg-[#faf7f0] dark:bg-slate-950 p-4">
+        <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-[#1d3840]/12 dark:border-slate-800 rounded-3xl p-8 shadow-xl text-center space-y-4">
           <div className="flex justify-center">
             <img src="/logo.webp" alt="Mediyaz ART Bank" className="h-16 w-auto object-contain" />
           </div>
           <div className="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center mx-auto">
             <ShieldAlert className="w-7 h-7" />
           </div>
-          <h1 className="text-xl font-bold text-slate-900 dark:text-white">Invitation Unavailable</h1>
-          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          <h1 className="font-editorial text-2xl font-semibold text-[#162d34] dark:text-white">Invitation Unavailable</h1>
+          <p className="text-xs text-[#41595f] dark:text-slate-300 leading-relaxed">
             {validationError}
           </p>
           <div className="pt-2">
@@ -160,42 +160,42 @@ function AcceptInviteContent() {
   }
 
   return (
-    <main className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-slate-50 via-white to-teal-50/30 dark:bg-slate-950 font-sans p-4 sm:p-8">
+    <main className="min-h-screen w-full flex items-center justify-center bg-[#faf7f0] dark:bg-slate-950 font-sans p-4 sm:p-8">
       <div className="w-full max-w-lg space-y-6">
         <div className="text-center space-y-2">
           <div className="flex justify-center pb-1">
             <img src="/logo.webp" alt="Mediyaz ART Bank" className="h-20 w-auto object-contain" />
           </div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-[#285b63] border border-teal-200 text-xs font-bold tracking-wide">
-            <ShieldCheck className="w-4 h-4" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#edf5f2] text-[#285b63] border border-[#285b63]/20 text-xs font-bold tracking-wide">
+            <ShieldCheck className="w-4 h-4" aria-hidden="true" />
             <span>Authorized Staff Invitation</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="font-editorial text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#162d34] dark:text-white">
             Accept Staff Invitation
           </h1>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#536c72]">
             Set up your credentials to join the Mediyaz ART Bank operations portal
           </p>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 rounded-3xl shadow-xl space-y-5">
+        <div className="bg-white dark:bg-slate-900 border border-[#1d3840]/12 dark:border-slate-800 p-6 sm:p-8 rounded-3xl shadow-xl space-y-5">
           {/* Invite Summary Badge */}
-          <div className="p-4 bg-slate-50 dark:bg-slate-950 rounded-2xl border border-slate-200/80 dark:border-slate-800 space-y-2">
+          <div className="p-4 bg-[#faf7f0]/70 dark:bg-slate-950 rounded-2xl border border-[#1d3840]/12 dark:border-slate-800 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] text-slate-500 font-medium">Assigned Role:</span>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-[#285b63] text-white">
+              <span className="text-[11px] text-[#536c72] font-medium">Assigned Role:</span>
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#285b63] text-white">
                 {inviteData?.roleDisplayName || inviteData?.role}
               </span>
             </div>
             <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-500">Email:</span>
-              <span className="font-mono font-bold text-slate-900 dark:text-white">
+              <span className="text-[#536c72]">Email:</span>
+              <span className="font-mono font-bold text-[#162d34] dark:text-white">
                 {inviteData?.email}
               </span>
             </div>
             <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-500">Invited By:</span>
-              <span className="font-medium text-slate-700 dark:text-slate-300">
+              <span className="text-[#536c72]">Invited By:</span>
+              <span className="font-medium text-[#1d3840] dark:text-slate-300">
                 {inviteData?.invitedByName}
               </span>
             </div>
@@ -210,14 +210,15 @@ function AcceptInviteContent() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <label htmlFor="invite-name" className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                 Full Legal Name
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <UserIcon className="w-4 h-4" />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#536c72]">
+                  <UserIcon className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <Input
+                  id="invite-name"
                   type="text"
                   placeholder="e.g. Dr. Ayesha Khan"
                   value={name}
@@ -229,14 +230,15 @@ function AcceptInviteContent() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <label htmlFor="invite-phone" className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                 Phone Number (Optional)
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <Phone className="w-4 h-4" />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#536c72]">
+                  <Phone className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <Input
+                  id="invite-phone"
                   type="tel"
                   placeholder="+91 98765 43210"
                   value={phone}
@@ -247,14 +249,15 @@ function AcceptInviteContent() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <label htmlFor="invite-password" className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                 Create Security Password
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <Lock className="w-4 h-4" />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#536c72]">
+                  <Lock className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <Input
+                  id="invite-password"
                   type={showPassword ? "text" : "password"}
                   placeholder="Minimum 8 characters"
                   value={password}
@@ -266,23 +269,24 @@ function AcceptInviteContent() {
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute inset-y-0 right-0 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 cursor-pointer"
+                  className="absolute inset-y-0 right-0 min-w-[44px] min-h-[44px] flex items-center justify-center text-[#536c72] hover:text-[#41595f] cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
-              <p className="text-[11px] text-slate-500">Must be at least 8 characters.</p>
+              <p className="text-[11px] text-[#536c72]">Must be at least 8 characters.</p>
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <label htmlFor="invite-confirm-password" className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                 Confirm Password
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <Lock className="w-4 h-4" />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#536c72]">
+                  <Lock className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <Input
+                  id="invite-confirm-password"
                   type={showPassword ? "text" : "password"}
                   placeholder="Re-enter password"
                   value={confirmPassword}

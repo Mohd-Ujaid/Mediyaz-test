@@ -126,11 +126,14 @@ export default function AdminSpermDonorRegistrationsPage() {
 
   return (
     <div className="space-y-6 pb-12 px-1 sm:px-2">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/50 pb-5 pt-2">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#1d3840]/12 pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+          <h1 className="font-editorial text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#162d34]">
             Sperm Donor Registrations
           </h1>
+          <p className="text-xs sm:text-sm text-[#536c72] mt-1">
+            Review incoming sperm donor applications, lab reports, Rule 10 certificates, and cryopreservation storage.
+          </p>
         </div>
 
         <div className="flex items-center gap-2.5 shrink-0">
@@ -138,21 +141,20 @@ export default function AdminSpermDonorRegistrationsPage() {
             variant="outline"
             onClick={fetchSpermRegistrations}
             disabled={loading}
-            className="rounded-xl h-10 px-3.5 text-xs gap-1.5"
           >
             <RefreshCw
-              className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
+              className={`h-4 w-4 ${loading ? "animate-spin text-[#285b63]" : "text-[#536c72]"}`}
+              aria-hidden="true"
             />
-            Refresh
+            <span>Refresh</span>
           </Button>
 
           <Button
             variant="outline"
             onClick={() => exportSpermRegistrationsToCsv(registrations)}
-            className="rounded-xl h-10 px-3.5 text-xs gap-1.5"
           >
-            <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-600" />
-            Export
+            <FileSpreadsheet className="h-4 w-4 text-[#285b63]" aria-hidden="true" />
+            <span>Export</span>
           </Button>
         </div>
       </div>

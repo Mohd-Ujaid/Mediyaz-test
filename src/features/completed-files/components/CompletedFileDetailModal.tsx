@@ -56,7 +56,7 @@ export function CompletedFileDetailModal({
             <div className="space-y-4 text-xs pt-2">
               <div className="p-4 rounded-xl bg-gradient-to-r from-teal-50 to-blue-50 dark:from-teal-950/40 dark:to-blue-950/40 border flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-base font-black text-foreground">
+                  <h3 className="text-base font-bold text-foreground">
                     {selectedReg.personalInfo?.fullName || "N/A"}
                   </h3>
                   <div className="text-muted-foreground text-xs mt-0.5">
@@ -198,7 +198,7 @@ export function CompletedFileDetailModal({
                     </div>
                     <div>
                       <span className="text-muted-foreground">Agreed Price:</span>{" "}
-                      <span className="font-black text-teal-600">
+                      <span className="font-bold text-teal-600">
                         ₹{(selectedReg.clinicDeal?.hospitalDealPrice || 0).toLocaleString("en-IN")}
                       </span>
                     </div>
@@ -227,7 +227,7 @@ export function CompletedFileDetailModal({
                     </div>
                     <div>
                       <span className="text-muted-foreground">Compensation Amount:</span>{" "}
-                      <span className="font-black text-blue-600">
+                      <span className="font-bold text-blue-600">
                         ₹{(selectedReg.donorDeal?.compensationAmount || 0).toLocaleString("en-IN")}
                       </span>
                     </div>

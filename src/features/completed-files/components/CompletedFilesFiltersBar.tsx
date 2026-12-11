@@ -176,14 +176,14 @@ export function CompletedFilesFiltersBar({
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 border border-slate-200 dark:border-slate-700">
+          <div className="flex items-center bg-[#edf5f2] dark:bg-slate-800 rounded-lg p-0.5 border border-[#1d3840]/12 dark:border-slate-700">
             <button
               type="button"
               onClick={() => setTableDensity("compact")}
               className={`px-2.5 py-1 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
                 tableDensity === "compact"
                   ? "bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-300 shadow-2xs"
-                  : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+                  : "text-[#536c72] hover:text-[#162d34] dark:hover:text-slate-200"
               }`}
               title="Compact density"
             >
@@ -195,7 +195,7 @@ export function CompletedFilesFiltersBar({
               className={`px-2.5 py-1 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
                 tableDensity === "comfortable"
                   ? "bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-300 shadow-2xs"
-                  : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+                  : "text-[#536c72] hover:text-[#162d34] dark:hover:text-slate-200"
               }`}
               title="Comfortable density"
             >
@@ -209,9 +209,9 @@ export function CompletedFilesFiltersBar({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-8 px-2.5 rounded-lg border-slate-200 dark:border-slate-700 text-xs font-semibold gap-1.5 cursor-pointer"
+                  className="h-8 px-2.5 rounded-lg border-[#1d3840]/12 dark:border-slate-700 text-xs font-semibold gap-1.5 cursor-pointer"
                 >
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-slate-500" />
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#536c72]" />
                   Columns
                 </Button>
               }

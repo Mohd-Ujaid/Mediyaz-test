@@ -220,7 +220,7 @@ export function PermissionSelector({
       {/* Top Header & Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-1">
         <div className="flex items-center gap-2">
-          <label className="font-bold text-xs text-slate-800 dark:text-slate-200">
+          <label className="font-bold text-xs text-[#162d34] dark:text-slate-200">
             Access Permissions
           </label>
           <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#285b63]/10 text-[#285b63] dark:text-teal-300 border border-[#285b63]/20">
@@ -249,7 +249,7 @@ export function PermissionSelector({
             size="sm"
             disabled={disabled}
             onClick={selectAll}
-            className="h-7 px-2 text-[11px] font-medium text-slate-600 dark:text-slate-400 disabled:opacity-50"
+            className="h-7 px-2 text-[11px] font-medium text-[#41595f] dark:text-[#536c72] disabled:opacity-50"
           >
             Select All
           </Button>
@@ -260,7 +260,7 @@ export function PermissionSelector({
             size="sm"
             disabled={disabled}
             onClick={clearAll}
-            className="h-7 px-2 text-[11px] font-medium text-slate-500 hover:text-rose-600 disabled:opacity-50"
+            className="h-7 px-2 text-[11px] font-medium text-[#536c72] hover:text-rose-600 disabled:opacity-50"
           >
             Clear
           </Button>
@@ -300,13 +300,13 @@ export function PermissionSelector({
 
       {/* Search Input for fast finding */}
       <div className="relative">
-        <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
+        <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-[#536c72]" />
         <input
           type="text"
           placeholder="Filter permissions (e.g. registration, hospital, ledger)..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full h-8 pl-8 pr-3 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#285b63]"
+          className="w-full h-8 pl-8 pr-3 text-xs rounded-lg border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 text-[#162d34] dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-[#285b63]"
         />
       </div>
 
@@ -330,9 +330,9 @@ export function PermissionSelector({
       )}
 
       {/* Scrollable Permissions List */}
-      <div className="max-h-60 overflow-y-auto space-y-3 p-2.5 bg-slate-50/80 dark:bg-slate-950/60 rounded-xl border border-slate-200 dark:border-slate-800/80">
+      <div className="max-h-60 overflow-y-auto space-y-3 p-2.5 bg-[#faf7f0]/70 dark:bg-slate-950/60 rounded-xl border border-[#1d3840]/12 dark:border-slate-800/80">
         {filteredGroups.length === 0 ? (
-          <div className="text-center py-6 text-xs text-slate-400">
+          <div className="text-center py-6 text-xs text-[#536c72]">
             No permissions matched "{search}".
           </div>
         ) : (
@@ -344,10 +344,10 @@ export function PermissionSelector({
             return (
               <div key={group.category} className="space-y-1.5">
                 <div className="flex items-center justify-between px-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#536c72] dark:text-[#536c72]">
                     {group.category}
                   </span>
-                  <span className="text-[10px] font-semibold text-slate-400">
+                  <span className="text-[10px] font-semibold text-[#536c72]">
                     {groupActiveCount}/{group.permissions.length} active
                   </span>
                 </div>
@@ -365,7 +365,7 @@ export function PermissionSelector({
                         } ${
                           isChecked
                             ? "bg-teal-50/70 dark:bg-teal-950/30 border-[#285b63]/50 dark:border-teal-700/60 shadow-xs"
-                            : "bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700"
+                            : "bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700"
                         }`}
                       >
                         <div className="pt-0.5 shrink-0">
@@ -386,13 +386,13 @@ export function PermissionSelector({
                               className={`text-xs font-bold leading-tight truncate ${
                                 isChecked
                                   ? "text-[#285b63] dark:text-teal-300"
-                                  : "text-slate-800 dark:text-slate-200"
+                                  : "text-[#162d34] dark:text-slate-200"
                               }`}
                             >
                               {perm.label}
                             </span>
                           </div>
-                          <p className="text-[10px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">
+                          <p className="text-[10px] text-[#536c72] dark:text-[#536c72] line-clamp-1 mt-0.5">
                             {perm.description}
                           </p>
                         </div>

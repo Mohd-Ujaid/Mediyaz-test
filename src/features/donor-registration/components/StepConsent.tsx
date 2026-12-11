@@ -35,7 +35,7 @@ export function StepConsent({ errors }: { errors?: Record<string, string> }) {
     if (hasError) {
       return `${baseStyle} border-red-500 focus-visible:ring-red-500 ring-1 ring-red-500/20`;
     }
-    return `${baseStyle} border-slate-200 dark:border-slate-800 focus-visible:ring-teal-500`;
+    return `${baseStyle} border-[#1d3840]/12 dark:border-slate-800 focus-visible:ring-teal-500`;
   };
 
   const renderError = (fieldKey: string) => {
@@ -51,17 +51,17 @@ export function StepConsent({ errors }: { errors?: Record<string, string> }) {
           <ShieldCheck className="w-5 h-5" />
         </div>
         <div>
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+          <h3 className="text-lg font-bold text-[#162d34] dark:text-white">
             Consent & Declaration
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[#536c72] mt-0.5">
             Please read each declaration carefully and provide your consent.
           </p>
         </div>
       </div>
 
       {/* Consent Checkboxes */}
-      <div className="space-y-4 p-5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+      <div className="space-y-4 p-5 rounded-xl bg-[#faf7f0]/70 dark:bg-slate-900 border border-[#1d3840]/12 dark:border-slate-800">
         {CONSENT_ITEMS.map(({ key, label }) => {
           const hasError = !!errors?.[`consent.${key}`];
           return (
@@ -73,7 +73,7 @@ export function StepConsent({ errors }: { errors?: Record<string, string> }) {
                   onChange={(e) => updateConsent({ [key]: e.target.checked })}
                   className={`mt-1 accent-emerald-600 rounded w-4 h-4 ${hasError ? "ring-2 ring-red-500/30 border-red-500" : ""}`}
                 />
-                <span className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed group-hover:text-slate-800 dark:group-hover:text-slate-200 transition-colors">
+                <span className="text-xs text-[#41595f] dark:text-[#536c72] leading-relaxed group-hover:text-[#162d34] dark:group-hover:text-slate-200 transition-colors">
                   {label}
                 </span>
               </label>
@@ -86,8 +86,8 @@ export function StepConsent({ errors }: { errors?: Record<string, string> }) {
       {/* Signature Picture & Date */}
       {/* <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Signature Picture</label>
-          <div className="h-16 flex items-center justify-center p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Signature Picture</label>
+          <div className="h-16 flex items-center justify-center p-2 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950">
             {documents.signature?.url ? (
               <img
                 src={documents.signature.url}
@@ -95,12 +95,12 @@ export function StepConsent({ errors }: { errors?: Record<string, string> }) {
                 className="max-h-full max-w-full object-contain"
               />
             ) : (
-              <span className="text-xs text-slate-400">No signature uploaded in previous step</span>
+              <span className="text-xs text-[#536c72]">No signature uploaded in previous step</span>
             )}
           </div>
         </div>
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Date <span className="text-red-500">*</span></label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Date <span className="text-red-500">*</span></label>
           <Input
             type="date"
             value={consent.signatureDate}

@@ -50,17 +50,17 @@ export function HospitalTable({
   onSoftDelete,
 }: HospitalTableProps) {
   return (
-    <Card className="rounded-2xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden shadow-sm">
+    <Card className="rounded-2xl border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden shadow-sm">
       {loading ? (
         <DataTableSkeleton rows={6} hasCheckbox={false} />
       ) : hospitals.length === 0 ? (
-        <div className="text-center py-20 text-slate-400 text-xs">
+        <div className="text-center py-20 text-[#536c72] text-xs">
           No partner clinics registered in this scope.
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
-            <thead className="bg-slate-50 dark:bg-slate-900 text-slate-500 font-semibold border-b border-slate-100 dark:border-slate-800">
+            <thead className="bg-[#faf7f0]/70 dark:bg-slate-900 text-[#536c72] font-semibold border-b border-[#1d3840]/10 dark:border-slate-800">
               <tr>
                 <th className="p-3.5">Hospital Name</th>
                 <th className="p-3.5">Registration No.</th>
@@ -72,15 +72,15 @@ export function HospitalTable({
                 <th className="p-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-900">
+            <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-900">
               {hospitals.map((h) => (
-                <tr key={h._id} className="hover:bg-slate-50/50 dark:hover:bg-slate-900/50">
+                <tr key={h._id} className="hover:bg-[#faf7f0]/70 dark:hover:bg-slate-900/50">
                   <td className="p-3.5">
                     <div className="space-y-1">
-                      <div className="font-bold font-mono text-slate-900 dark:text-white flex items-center gap-1.5">
+                      <div className="font-bold font-mono text-[#162d34] dark:text-white flex items-center gap-1.5">
                         <span>{h.name}</span>
                         {h.shortName && (
-                          <span className="text-[10px] text-slate-400 font-sans">({h.shortName})</span>
+                          <span className="text-[10px] text-[#536c72] font-sans">({h.shortName})</span>
                         )}
                       </div>
                       <div className="flex items-center gap-1.5 flex-wrap">
@@ -134,27 +134,27 @@ export function HospitalTable({
                       </div>
                     </div>
                   </td>
-                  <td className="p-3.5 text-slate-600 font-mono text-[11px]">
+                  <td className="p-3.5 text-[#41595f] font-mono text-[11px]">
                     {h.registrationNumber || "—"}
                   </td>
-                  <td className="p-3.5 text-slate-600">{h.hospitalType || "Clinic / Hospital"}</td>
-                  <td className="p-3.5 text-slate-600">
+                  <td className="p-3.5 text-[#41595f]">{h.hospitalType || "Clinic / Hospital"}</td>
+                  <td className="p-3.5 text-[#41595f]">
                     {[h.city, h.state].filter(Boolean).join(", ") || (
-                      <span className="text-slate-400 italic text-[11px]">Location unassigned</span>
+                      <span className="text-[#536c72] italic text-[11px]">Location unassigned</span>
                     )}
                   </td>
                   <td className="p-3.5">
                     {h.contactPerson || h.mobileNumber ? (
                       <div className="space-y-0.5">
-                        <div className="font-semibold text-slate-700 dark:text-slate-300">
+                        <div className="font-semibold text-[#1d3840] dark:text-slate-300">
                           {h.contactPerson || "—"}
                         </div>
                         {h.mobileNumber && (
-                          <div className="text-[10px] text-slate-400 font-mono">{h.mobileNumber}</div>
+                          <div className="text-[10px] text-[#536c72] font-mono">{h.mobileNumber}</div>
                         )}
                       </div>
                     ) : (
-                      <span className="text-slate-400 italic text-[11px]">No contact listed</span>
+                      <span className="text-[#536c72] italic text-[11px]">No contact listed</span>
                     )}
                   </td>
                   <td className="p-3.5">
@@ -182,7 +182,7 @@ export function HospitalTable({
                       />
                       <span>{h.status || "ACTIVE"}</span>
                       {isAdmin && (
-                        <span className="opacity-0 group-hover:opacity-100 text-[9px] text-slate-400 ml-0.5">
+                        <span className="opacity-0 group-hover:opacity-100 text-[9px] text-[#536c72] ml-0.5">
                           ⇄
                         </span>
                       )}
@@ -194,7 +194,7 @@ export function HospitalTable({
                         <span className="text-[9px] uppercase font-bold text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60 px-1 py-0.5 rounded border border-teal-200/50">
                           Egg
                         </span>
-                        <span className="font-semibold text-slate-800 dark:text-slate-200">
+                        <span className="font-semibold text-[#162d34] dark:text-slate-200">
                           ₹{(h.eggDonorDealPrice || h.donorDealPrice || 65000).toLocaleString()}
                         </span>
                         <span className="text-[10px] text-purple-600 dark:text-purple-400">
@@ -205,7 +205,7 @@ export function HospitalTable({
                         <span className="text-[9px] uppercase font-bold text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-1 py-0.5 rounded border border-blue-200/50">
                           Sperm
                         </span>
-                        <span className="font-semibold text-slate-800 dark:text-slate-200">
+                        <span className="font-semibold text-[#162d34] dark:text-slate-200">
                           ₹{(h.spermDonorDealPrice || 15000).toLocaleString()}
                         </span>
                         <span className="text-[10px] text-purple-600 dark:text-purple-400">
@@ -222,7 +222,7 @@ export function HospitalTable({
                             <Button
                               size="sm"
                               variant="ghost"
-                              className="h-8 w-8 p-0 rounded-lg text-slate-500 hover:text-foreground hover:bg-slate-100 dark:hover:bg-slate-800"
+                              className="h-8 w-8 p-0 rounded-lg text-[#536c72] hover:text-foreground hover:bg-[#edf5f2] dark:hover:bg-slate-800"
                               title="Actions"
                             >
                               <MoreHorizontal className="w-4 h-4" />
@@ -244,9 +244,9 @@ export function HospitalTable({
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onClick={() => onOpenBranchManager(h, false)}
-                            className="text-xs font-medium cursor-pointer flex items-center gap-2 py-2 text-slate-700 dark:text-slate-300"
+                            className="text-xs font-medium cursor-pointer flex items-center gap-2 py-2 text-[#1d3840] dark:text-slate-300"
                           >
-                            <GitBranch className="w-4 h-4 text-slate-500" /> Manage Branches (
+                            <GitBranch className="w-4 h-4 text-[#536c72]" /> Manage Branches (
                             {h.branches?.length || 0})
                           </DropdownMenuItem>
                           {isAdmin && (
@@ -255,7 +255,7 @@ export function HospitalTable({
                                 onClick={() => onToggleStatus(h)}
                                 className="text-xs font-medium cursor-pointer flex items-center gap-2 py-2"
                               >
-                                <RefreshCw className="w-4 h-4 text-slate-600" />
+                                <RefreshCw className="w-4 h-4 text-[#41595f]" />
                                 <span>Mark as {h.status === "ACTIVE" ? "Inactive" : "Active"}</span>
                               </DropdownMenuItem>
                               <DropdownMenuItem

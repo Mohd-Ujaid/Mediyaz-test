@@ -58,22 +58,22 @@ export default function HospitalFormDialog({
 }: HospitalFormDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl rounded-3xl max-h-[90vh] overflow-y-auto p-0 border border-slate-200 dark:border-slate-800 shadow-2xl">
-        <div className="bg-gradient-to-r from-teal-50/70 via-slate-50/50 to-emerald-50/40 dark:from-slate-900 dark:to-teal-950/30 p-6 pb-4 border-b border-slate-100 dark:border-slate-800/80">
+      <DialogContent className="max-w-2xl rounded-3xl max-h-[90vh] overflow-y-auto p-0 border border-[#1d3840]/12 dark:border-slate-800 shadow-2xl">
+        <div className="bg-gradient-to-r from-teal-50/70 via-slate-50/50 to-emerald-50/40 dark:from-slate-900 dark:to-teal-950/30 p-6 pb-4 border-b border-[#1d3840]/10 dark:border-slate-800/80">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl bg-teal-600/10 dark:bg-teal-500/20 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0 ring-1 ring-teal-500/20">
               <Building2 className="w-6 h-6" />
             </div>
             <div className="flex-1">
               <div className="flex items-center justify-between">
-                <DialogTitle className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                <DialogTitle className="text-xl font-extrabold text-[#162d34] dark:text-white tracking-tight">
                   {selectedHospital ? "Edit Hospital / ART Clinic" : "Register Hospital / ART Clinic"}
                 </DialogTitle>
                 <span className="text-xs px-2.5 py-1 rounded-full font-semibold bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300">
                   Step {wizardStep} of 2
                 </span>
               </div>
-              <DialogDescription className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <DialogDescription className="text-xs text-[#536c72] dark:text-[#536c72] mt-0.5">
                 {wizardStep === 1
                   ? "Step 1: Basic Information, Invoicing & ART Bank Donor Deals"
                   : `Step 2: Add Branch Location for ${formFields.name || "Clinic"}`}
@@ -88,7 +88,7 @@ export default function HospitalFormDialog({
               className={`flex items-center gap-2 p-2.5 rounded-xl border transition-all text-left ${
                 wizardStep === 1
                   ? "bg-white dark:bg-slate-800 border-teal-500 shadow-sm ring-1 ring-teal-500/20"
-                  : "bg-slate-50/60 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 text-slate-500"
+                  : "bg-[#faf7f0]/70 dark:bg-slate-900/60 border-[#1d3840]/12 dark:border-slate-800 text-[#536c72]"
               }`}
             >
               <div
@@ -97,16 +97,16 @@ export default function HospitalFormDialog({
                     ? "bg-teal-600 text-white"
                     : isStep1Valid
                     ? "bg-emerald-600 text-white"
-                    : "bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400"
+                    : "bg-slate-200 dark:bg-slate-700 text-[#41595f] dark:text-[#536c72]"
                 }`}
               >
                 {isStep1Valid && wizardStep !== 1 ? <Check className="w-3.5 h-3.5" /> : "1"}
               </div>
               <div>
-                <div className="font-bold text-xs text-slate-900 dark:text-white">
+                <div className="font-bold text-xs text-[#162d34] dark:text-white">
                   1. Basic Info &amp; Deals
                 </div>
-                <div className="text-[10px] text-slate-400">Name, Invoicing &amp; Donor Deals</div>
+                <div className="text-[10px] text-[#536c72]">Name, Invoicing &amp; Donor Deals</div>
               </div>
             </button>
 
@@ -118,24 +118,24 @@ export default function HospitalFormDialog({
                 wizardStep === 2
                   ? "bg-white dark:bg-slate-800 border-teal-500 shadow-sm ring-1 ring-teal-500/20"
                   : isStep1Valid
-                  ? "bg-slate-50/60 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300"
-                  : "opacity-50 cursor-not-allowed bg-slate-50/30 border-dashed border-slate-200 text-slate-400"
+                  ? "bg-[#faf7f0]/70 dark:bg-slate-900/60 border-[#1d3840]/12 dark:border-slate-800 text-[#1d3840] dark:text-slate-300 hover:border-slate-300"
+                  : "opacity-50 cursor-not-allowed bg-[#edf5f2] border-dashed border-[#1d3840]/12 text-[#536c72]"
               }`}
             >
               <div
                 className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold ${
                   wizardStep === 2
                     ? "bg-teal-600 text-white"
-                    : "bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400"
+                    : "bg-slate-200 dark:bg-slate-700 text-[#41595f] dark:text-[#536c72]"
                 }`}
               >
                 2
               </div>
               <div>
-                <div className="font-bold text-xs text-slate-900 dark:text-white">
+                <div className="font-bold text-xs text-[#162d34] dark:text-white">
                   2. Add Branch Center
                 </div>
-                <div className="text-[10px] text-slate-400">Address, Contact &amp; Doctors</div>
+                <div className="text-[10px] text-[#536c72]">Address, Contact &amp; Doctors</div>
               </div>
             </button>
           </div>
@@ -162,14 +162,14 @@ export default function HospitalFormDialog({
               </div>
 
               <div className="space-y-3">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 flex items-center gap-1.5 pb-1 border-b border-slate-100 dark:border-slate-800">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 flex items-center gap-1.5 pb-1 border-b border-[#1d3840]/10 dark:border-slate-800">
                   <Building2 className="w-3.5 h-3.5" />
                   <span>1. Hospital Identification &amp; Type</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div className="space-y-1 sm:col-span-2">
-                    <label className="font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                    <label className="font-bold text-[#1d3840] dark:text-slate-300 flex items-center justify-between">
                       <span>
                         Hospital / ART Clinic Name <span className="text-red-500">*</span>
                       </span>
@@ -184,13 +184,13 @@ export default function HospitalFormDialog({
                       type="text"
                       value={formFields.name}
                       onChange={(e) => setFormFields({ ...formFields, name: e.target.value })}
-                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-sm font-medium"
+                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800 text-sm font-medium"
                       placeholder="e.g. Apollo Fertility"
                     />
                   </div>
 
                   <div className="space-y-1 sm:col-span-2">
-                    <label className="font-bold text-slate-700 dark:text-slate-300">
+                    <label className="font-bold text-[#1d3840] dark:text-slate-300">
                       <span>
                         Hospital Type <span className="text-red-500">*</span>
                       </span>
@@ -199,7 +199,7 @@ export default function HospitalFormDialog({
                       id="select-hospital-type"
                       value={formFields.hospitalType}
                       onChange={(e) => setFormFields({ ...formFields, hospitalType: e.target.value })}
-                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800"
                     >
                       <option value="Proprietor">Proprietor</option>
                       <option value="LLP">LLP</option>
@@ -212,14 +212,14 @@ export default function HospitalFormDialog({
               </div>
 
               <div className="space-y-3 pt-1">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 flex items-center gap-1.5 pb-1 border-b border-slate-100 dark:border-slate-800">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 flex items-center gap-1.5 pb-1 border-b border-[#1d3840]/10 dark:border-slate-800">
                   <FileText className="w-3.5 h-3.5" />
                   <span>2. Invoicing &amp; Tax Settings</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div className="space-y-1">
-                    <label className="font-bold text-slate-700 dark:text-slate-300">
+                    <label className="font-bold text-[#1d3840] dark:text-slate-300">
                       Want Tax Invoice?
                     </label>
                     <select
@@ -228,7 +228,7 @@ export default function HospitalFormDialog({
                       onChange={(e) =>
                         setFormFields({ ...formFields, wantInvoice: e.target.value === "YES" })
                       }
-                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800"
                     >
                       <option value="YES">Yes (Generate Tax Invoice)</option>
                       <option value="NO">No (Direct Receipt / Voucher)</option>
@@ -236,7 +236,7 @@ export default function HospitalFormDialog({
                   </div>
 
                   <div className="space-y-1">
-                    <label className="font-bold text-slate-700 dark:text-slate-300">
+                    <label className="font-bold text-[#1d3840] dark:text-slate-300">
                       Standard TDS Rate (%)
                     </label>
                     <div className="relative">
@@ -257,12 +257,12 @@ export default function HospitalFormDialog({
                             tdsPercentage: e.target.value === "" ? ("" as any) : Number(e.target.value),
                           })
                         }
-                        className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 pr-8 font-mono"
+                        className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800 pr-8 font-mono"
                         placeholder="Standard 2%"
                       />
-                      <span className="absolute right-3 top-2 text-slate-400 font-bold">%</span>
+                      <span className="absolute right-3 top-2 text-[#536c72] font-bold">%</span>
                     </div>
-                    <div className="text-[10px] text-slate-400">
+                    <div className="text-[10px] text-[#536c72]">
                       Standard TDS rate is 2% (Section 194C / 194J)
                     </div>
                   </div>
@@ -270,25 +270,25 @@ export default function HospitalFormDialog({
               </div>
 
               <div className="space-y-3 pt-1">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 flex items-center justify-between pb-1 border-b border-slate-100 dark:border-slate-800">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 flex items-center justify-between pb-1 border-b border-[#1d3840]/10 dark:border-slate-800">
                   <span className="flex items-center gap-1.5">
                     <DollarSign className="w-3.5 h-3.5" />
                     <span>3. ART Bank Donor Deals</span>
                   </span>
-                  <span className="text-[10px] text-slate-400 font-normal">Agreed Donor Pricing</span>
+                  <span className="text-[10px] text-[#536c72] font-normal">Agreed Donor Pricing</span>
                 </div>
 
                 <div className="bg-gradient-to-br from-teal-50/50 to-emerald-50/30 dark:from-teal-950/20 dark:to-emerald-950/10 p-3.5 rounded-xl border border-teal-100 dark:border-teal-900/40 space-y-2.5">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-teal-600"></span>
-                    <h4 className="font-bold text-slate-800 dark:text-slate-200">Egg Donor Deals</h4>
+                    <h4 className="font-bold text-[#162d34] dark:text-slate-200">Egg Donor Deals</h4>
                     <span className="text-[10px] text-teal-600 bg-teal-100 dark:bg-teal-950 px-1.5 py-0.5 rounded font-semibold ml-auto">
                       Oocyte Gamete
                     </span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <label className="font-semibold text-slate-700 dark:text-slate-300">
+                      <label className="font-semibold text-[#1d3840] dark:text-slate-300">
                         Normal Egg Donor Deal (₹)
                       </label>
                       <input
@@ -299,13 +299,13 @@ export default function HospitalFormDialog({
                           const val = e.target.value === "" ? "" : Number(e.target.value);
                           setFormFields({ ...formFields, eggDonorDealPrice: val, donorDealPrice: val });
                         }}
-                        className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 font-mono bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                        className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 font-mono bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800"
                         placeholder="Enter deal amount (₹)"
                       />
-                      <span className="text-[10px] text-slate-400">General egg donor deal</span>
+                      <span className="text-[10px] text-[#536c72]">General egg donor deal</span>
                     </div>
                     <div className="space-y-1">
-                      <label className="font-semibold text-slate-700 dark:text-slate-300">
+                      <label className="font-semibold text-[#1d3840] dark:text-slate-300">
                         Profile Egg Donor Deal (₹)
                       </label>
                       <input
@@ -320,10 +320,10 @@ export default function HospitalFormDialog({
                             profiledonorDealPrice: val,
                           });
                         }}
-                        className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 font-mono bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                        className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 font-mono bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800"
                         placeholder="Enter deal amount (₹)"
                       />
-                      <span className="text-[10px] text-slate-400">Profile / VIP egg donor deal</span>
+                      <span className="text-[10px] text-[#536c72]">Profile / VIP egg donor deal</span>
                     </div>
                   </div>
                 </div>
@@ -331,14 +331,14 @@ export default function HospitalFormDialog({
                 <div className="bg-gradient-to-br from-blue-50/50 to-indigo-50/30 dark:from-blue-950/20 dark:to-indigo-950/10 p-3.5 rounded-xl border border-blue-100 dark:border-blue-900/40 space-y-2.5">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-blue-600"></span>
-                    <h4 className="font-bold text-slate-800 dark:text-slate-200">Sperm Donor Deals</h4>
+                    <h4 className="font-bold text-[#162d34] dark:text-slate-200">Sperm Donor Deals</h4>
                     <span className="text-[10px] text-blue-600 bg-blue-100 dark:bg-blue-950 px-1.5 py-0.5 rounded font-semibold ml-auto">
                       Semen Gamete
                     </span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <label className="font-semibold text-slate-700 dark:text-slate-300">
+                      <label className="font-semibold text-[#1d3840] dark:text-slate-300">
                         Normal Sperm Donor Deal (₹)
                       </label>
                       <input
@@ -349,13 +349,13 @@ export default function HospitalFormDialog({
                           const val = e.target.value === "" ? "" : Number(e.target.value);
                           setFormFields({ ...formFields, spermDonorDealPrice: val });
                         }}
-                        className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-blue-500 font-mono bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                        className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-blue-500 font-mono bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800"
                         placeholder="Enter deal amount (₹)"
                       />
-                      <span className="text-[10px] text-slate-400">General sperm donor deal</span>
+                      <span className="text-[10px] text-[#536c72]">General sperm donor deal</span>
                     </div>
                     <div className="space-y-1">
-                      <label className="font-semibold text-slate-700 dark:text-slate-300">
+                      <label className="font-semibold text-[#1d3840] dark:text-slate-300">
                         Profile Sperm Donor Deal (₹)
                       </label>
                       <input
@@ -366,21 +366,21 @@ export default function HospitalFormDialog({
                           const val = e.target.value === "" ? "" : Number(e.target.value);
                           setFormFields({ ...formFields, spermProfileDonorDealPrice: val });
                         }}
-                        className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-blue-500 font-mono bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                        className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-blue-500 font-mono bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800"
                         placeholder="Enter deal amount (₹)"
                       />
-                      <span className="text-[10px] text-slate-400">Profile / specific attributes</span>
+                      <span className="text-[10px] text-[#536c72]">Profile / specific attributes</span>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center justify-between gap-3 pt-4 border-t border-[#1d3840]/10 dark:border-slate-800">
                 <Button
                   type="button"
                   variant="outline"
                   onClick={() => onOpenChange(false)}
-                  className="rounded-xl text-xs h-9 px-4 border-slate-200 dark:border-slate-800"
+                  className="rounded-xl text-xs h-9 px-4 border-[#1d3840]/12 dark:border-slate-800"
                 >
                   Cancel
                 </Button>
@@ -410,7 +410,7 @@ export default function HospitalFormDialog({
                     className={`rounded-xl text-xs h-9 px-5 gap-1.5 font-semibold transition-all ${
                       isStep1Valid
                         ? "bg-teal-600 hover:bg-teal-700 text-white shadow-sm shadow-teal-600/30 cursor-pointer"
-                        : "bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed"
+                        : "bg-slate-200 dark:bg-slate-800 text-[#536c72] dark:text-[#41595f] cursor-not-allowed"
                     }`}
                   >
                     <span>Continue to Add Branch</span>
@@ -444,14 +444,14 @@ export default function HospitalFormDialog({
               </div>
 
               <div className="space-y-3">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 flex items-center gap-1.5 pb-1 border-b border-slate-100 dark:border-slate-800">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 flex items-center gap-1.5 pb-1 border-b border-[#1d3840]/10 dark:border-slate-800">
                   <Building2 className="w-3.5 h-3.5" />
                   <span>1. Branch Center Details</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div className="space-y-1 sm:col-span-2">
-                    <label className="font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                    <label className="font-bold text-[#1d3840] dark:text-slate-300 flex items-center justify-between">
                       <span>
                         Branch Name <span className="text-red-500">*</span>
                       </span>
@@ -466,13 +466,13 @@ export default function HospitalFormDialog({
                       type="text"
                       value={branchForm.branchName}
                       onChange={(e) => setBranchForm({ ...branchForm, branchName: e.target.value })}
-                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-sm font-medium"
+                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800 text-sm font-medium"
                       placeholder="e.g. Main Center / South Delhi Branch / Gurugram Center"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="font-bold text-slate-700 dark:text-slate-300">
+                    <label className="font-bold text-[#1d3840] dark:text-slate-300">
                       ART Registration No.
                     </label>
                     <input
@@ -482,13 +482,13 @@ export default function HospitalFormDialog({
                       onChange={(e) =>
                         setBranchForm({ ...branchForm, registrationNumber: e.target.value })
                       }
-                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 font-mono"
+                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800 font-mono"
                       placeholder="e.g. ART-BANK-DE-2024-001"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="font-bold text-slate-700 dark:text-slate-300">
+                    <label className="font-bold text-[#1d3840] dark:text-slate-300">
                       GSTIN (Branch Tax ID)
                     </label>
                     <input
@@ -498,7 +498,7 @@ export default function HospitalFormDialog({
                       onChange={(e) =>
                         setBranchForm({ ...branchForm, gstNumber: e.target.value.toUpperCase() })
                       }
-                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 font-mono"
+                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800 font-mono"
                       placeholder="e.g. 09AAACH5422A1Z9"
                     />
                   </div>
@@ -506,14 +506,14 @@ export default function HospitalFormDialog({
               </div>
 
               <div className="space-y-3 pt-1">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 flex items-center gap-1.5 pb-1 border-b border-slate-100 dark:border-slate-800">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 flex items-center gap-1.5 pb-1 border-b border-[#1d3840]/10 dark:border-slate-800">
                   <Users className="w-3.5 h-3.5" />
                   <span>2. Primary Contact &amp; Medical In-Charge</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div className="space-y-1">
-                    <label className="font-bold text-slate-700 dark:text-slate-300">
+                    <label className="font-bold text-[#1d3840] dark:text-slate-300">
                       Contact Person / In-Charge
                     </label>
                     <input
@@ -523,13 +523,13 @@ export default function HospitalFormDialog({
                       onChange={(e) =>
                         setBranchForm({ ...branchForm, contactPerson: e.target.value })
                       }
-                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800"
                       placeholder="e.g. Dr. Anita Gupta / Mr. Sharma"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="font-bold text-slate-700 dark:text-slate-300">
+                    <label className="font-bold text-[#1d3840] dark:text-slate-300">
                       Mobile Phone
                     </label>
                     <input
@@ -539,13 +539,13 @@ export default function HospitalFormDialog({
                       onChange={(e) =>
                         setBranchForm({ ...branchForm, mobileNumber: e.target.value })
                       }
-                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800"
                       placeholder="e.g. +91 96939 28745"
                     />
                   </div>
 
                   <div className="space-y-1 sm:col-span-2">
-                    <label className="font-bold text-slate-700 dark:text-slate-300">
+                    <label className="font-bold text-[#1d3840] dark:text-slate-300">
                       Clinical Email
                     </label>
                     <input
@@ -553,13 +553,13 @@ export default function HospitalFormDialog({
                       type="email"
                       value={branchForm.email || ""}
                       onChange={(e) => setBranchForm({ ...branchForm, email: e.target.value })}
-                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800"
                       placeholder="e.g. artdesk@clinic.com"
                     />
                   </div>
 
                   <div className="space-y-1.5 sm:col-span-2">
-                    <label className="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                    <label className="font-bold text-[#1d3840] dark:text-slate-300 flex items-center gap-1.5">
                       <Stethoscope className="w-3.5 h-3.5 text-teal-600" />
                       <span>Treating Doctors (OPU / Embryo Transfer)</span>
                     </label>
@@ -575,7 +575,7 @@ export default function HospitalFormDialog({
                             onAddBranchDoctor();
                           }
                         }}
-                        className="flex-1 px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                        className="flex-1 px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800"
                         placeholder="e.g. Dr. R. K. Singhal"
                       />
                       <Button
@@ -613,14 +613,14 @@ export default function HospitalFormDialog({
               </div>
 
               <div className="space-y-3 pt-1">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 flex items-center gap-1.5 pb-1 border-b border-slate-100 dark:border-slate-800">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 flex items-center gap-1.5 pb-1 border-b border-[#1d3840]/10 dark:border-slate-800">
                   <MapPin className="w-3.5 h-3.5" />
                   <span>3. Branch Location &amp; Address</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div className="space-y-1 sm:col-span-2">
-                    <label className="font-bold text-slate-700 dark:text-slate-300">
+                    <label className="font-bold text-[#1d3840] dark:text-slate-300">
                       Address Line 1
                     </label>
                     <input
@@ -630,13 +630,13 @@ export default function HospitalFormDialog({
                       onChange={(e) =>
                         setBranchForm({ ...branchForm, addressLine1: e.target.value })
                       }
-                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800"
                       placeholder="e.g. Suite 100, Healthcare Boulevard"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="font-bold text-slate-700 dark:text-slate-300">
+                    <label className="font-bold text-[#1d3840] dark:text-slate-300">
                       Address Line 2 / Area
                     </label>
                     <input
@@ -646,20 +646,20 @@ export default function HospitalFormDialog({
                       onChange={(e) =>
                         setBranchForm({ ...branchForm, addressLine2: e.target.value })
                       }
-                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800"
                       placeholder="e.g. Near Metro Station"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="font-bold text-slate-700 dark:text-slate-300">State</label>
+                    <label className="font-bold text-[#1d3840] dark:text-slate-300">State</label>
                     <select
                       id="select-branch-state"
                       value={branchForm.state || ""}
                       onChange={(e) =>
                         setBranchForm({ ...branchForm, state: e.target.value, city: "" })
                       }
-                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800"
                     >
                       <option value="">Select State</option>
                       {INDIAN_STATES.map((s) => (
@@ -671,13 +671,13 @@ export default function HospitalFormDialog({
                   </div>
 
                   <div className="space-y-1">
-                    <label className="font-bold text-slate-700 dark:text-slate-300">City</label>
+                    <label className="font-bold text-[#1d3840] dark:text-slate-300">City</label>
                     {branchForm.state && STATE_CITIES[branchForm.state] ? (
                       <select
                         id="select-branch-city"
                         value={branchForm.city || ""}
                         onChange={(e) => setBranchForm({ ...branchForm, city: e.target.value })}
-                        className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                        className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800"
                       >
                         <option value="">Select City</option>
                         {STATE_CITIES[branchForm.state].map((c) => (
@@ -692,32 +692,32 @@ export default function HospitalFormDialog({
                         type="text"
                         value={branchForm.city || ""}
                         onChange={(e) => setBranchForm({ ...branchForm, city: e.target.value })}
-                        className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                        className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800"
                         placeholder="e.g. New Delhi"
                       />
                     )}
                   </div>
 
                   <div className="space-y-1">
-                    <label className="font-bold text-slate-700 dark:text-slate-300">Pincode</label>
+                    <label className="font-bold text-[#1d3840] dark:text-slate-300">Pincode</label>
                     <input
                       id="input-branch-pincode"
                       type="text"
                       value={branchForm.pincode || ""}
                       onChange={(e) => setBranchForm({ ...branchForm, pincode: e.target.value })}
-                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 font-mono"
+                      className="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-teal-500 bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800 font-mono"
                       placeholder="e.g. 110001"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center justify-between gap-3 pt-4 border-t border-[#1d3840]/10 dark:border-slate-800">
                 <Button
                   type="button"
                   variant="outline"
                   onClick={() => setWizardStep(1)}
-                  className="rounded-xl text-xs h-9 px-4 border-slate-200 dark:border-slate-800 gap-1"
+                  className="rounded-xl text-xs h-9 px-4 border-[#1d3840]/12 dark:border-slate-800 gap-1"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" /> Back to Hospital Info
                 </Button>
@@ -729,7 +729,7 @@ export default function HospitalFormDialog({
                       variant="ghost"
                       onClick={() => onSubmit(undefined, true)}
                       disabled={isSubmitting}
-                      className="rounded-xl text-xs h-9 px-3.5 text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+                      className="rounded-xl text-xs h-9 px-3.5 text-[#536c72] hover:text-[#1d3840] dark:hover:text-slate-300"
                     >
                       Skip Branch for Now
                     </Button>
@@ -742,7 +742,7 @@ export default function HospitalFormDialog({
                     onClick={() => onSubmit(undefined, false)}
                     className={`rounded-xl text-xs h-9 px-5 gap-1.5 font-semibold transition-all ${
                       !selectedHospital && !isStep2Valid
-                        ? "bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed"
+                        ? "bg-slate-200 dark:bg-slate-800 text-[#536c72] dark:text-[#41595f] cursor-not-allowed"
                         : "bg-teal-600 hover:bg-teal-700 text-white shadow-sm shadow-teal-600/30 cursor-pointer"
                     }`}
                   >

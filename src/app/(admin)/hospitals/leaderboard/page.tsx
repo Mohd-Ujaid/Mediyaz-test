@@ -191,48 +191,35 @@ export default function HospitalLeaderboardPage() {
 
   return (
     <div className="space-y-6 pb-12">
-      {/* Header Banner */}
-      <div className="bg-gradient-to-r from-teal-900 via-indigo-950 to-slate-950 rounded-2xl p-6 text-white shadow-xl relative overflow-hidden">
-        <div className="absolute right-0 top-0 bottom-0 opacity-10 pointer-events-none flex items-center pr-12">
-          <Award className="w-64 h-64 text-white" />
-        </div>
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 text-teal-300 text-xs font-bold uppercase tracking-wider mb-1">
-              <Building2 className="w-4 h-4" />
-              <span>ART Clinic Management</span>
-              <span>•</span>
-              <span className="bg-teal-500/30 px-2 py-0.5 rounded-full text-white">Performance Standing</span>
-            </div>
-            <h1 className="text-2xl lg:text-3xl font-black tracking-tight text-white flex items-center gap-3">
+      {/* Clean Unified Admin Page Header */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1d3840]/12 pb-5">
+        <div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="font-editorial text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#162d34]">
               ART Clinics Leaderboard
-              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30">
-                {hospitals.length} Clinics
-              </span>
             </h1>
-            <p className="text-slate-300 text-sm mt-1 max-w-2xl">
-              Track and rank partner hospitals by volume of donors dispatched, total clinical deals value, payments collected, and outstanding receivables.
-            </p>
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#edf5f2] text-[#285b63] border border-[#285b63]/20 tabular-nums">
+              {hospitals.length} Clinics
+            </span>
           </div>
+          <p className="text-xs sm:text-sm text-[#536c72] mt-1 max-w-2xl">
+            Track and rank partner hospitals by volume of donors dispatched, total clinical deals value, payments collected, and outstanding receivables.
+          </p>
+        </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <Button
-              variant="outline"
-              onClick={loadLeaderboard}
-              disabled={loading}
-              className="bg-white/10 hover:bg-white/20 text-white border-white/20 text-xs font-semibold rounded-xl gap-1.5 h-10"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
-              Refresh
-            </Button>
-            <Button
-              onClick={handleExportExcel}
-              className="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-xl text-xs gap-1.5 h-10 shadow-lg shadow-emerald-950/30"
-            >
-              <Download className="w-3.5 h-3.5" />
-              Export Excel
-            </Button>
-          </div>
+        <div className="flex items-center gap-2.5 shrink-0">
+          <Button
+            variant="outline"
+            onClick={loadLeaderboard}
+            disabled={loading}
+          >
+            <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin text-[#285b63]" : "text-[#536c72]"}`} aria-hidden="true" />
+            <span>Refresh</span>
+          </Button>
+          <Button onClick={handleExportExcel}>
+            <Download className="w-4 h-4" aria-hidden="true" />
+            <span>Export Excel</span>
+          </Button>
         </div>
       </div>
 
@@ -244,11 +231,11 @@ export default function HospitalLeaderboardPage() {
             <div className="bg-card rounded-2xl p-5 border shadow-sm relative overflow-hidden flex flex-col justify-between order-2 md:order-1 border-slate-300/80 dark:border-slate-700 bg-gradient-to-b from-slate-100/50 to-transparent dark:from-slate-900/40">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-slate-300 dark:bg-slate-700 text-slate-900 dark:text-white font-black text-sm flex items-center justify-center shadow-inner">
+                  <div className="w-8 h-8 rounded-full bg-slate-300 dark:bg-slate-700 text-[#162d34] dark:text-white font-bold text-sm flex items-center justify-center shadow-inner">
                     #2
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+                    <span className="text-[10px] font-bold text-[#536c72] dark:text-[#536c72] uppercase tracking-wider block">
                       Silver Standing
                     </span>
                     <h3 className="font-bold text-foreground text-base truncate max-w-[180px]">
@@ -262,11 +249,11 @@ export default function HospitalLeaderboardPage() {
               <div className="grid grid-cols-2 gap-2 my-4 pt-3 border-t text-xs">
                 <div>
                   <span className="text-muted-foreground text-[10px] uppercase font-semibold">Donors Dispatched</span>
-                  <div className="text-lg font-black text-foreground">{topThree[1].totalDonorsSent} {topThree[1].totalDonorsSent === 1 ? "Donor" : "Donors"}</div>
+                  <div className="text-lg font-bold text-foreground">{topThree[1].totalDonorsSent} {topThree[1].totalDonorsSent === 1 ? "Donor" : "Donors"}</div>
                 </div>
                 <div>
                   <span className="text-muted-foreground text-[10px] uppercase font-semibold">Payment Received</span>
-                  <div className="text-lg font-black text-teal-600 dark:text-teal-400">
+                  <div className="text-lg font-bold text-teal-600 dark:text-teal-400">
                     ₹{(topThree[1].totalPaymentReceived || 0).toLocaleString("en-IN")}
                   </div>
                 </div>
@@ -292,19 +279,19 @@ export default function HospitalLeaderboardPage() {
             <div className="bg-card rounded-2xl p-6 border-2 shadow-lg relative overflow-hidden flex flex-col justify-between order-1 md:order-2 border-amber-400 dark:border-amber-500/80 bg-gradient-to-b from-amber-500/10 to-transparent dark:from-amber-950/20">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-full bg-amber-400 text-amber-950 font-black text-base flex items-center justify-center shadow-md">
+                  <div className="w-10 h-10 rounded-full bg-amber-400 text-amber-950 font-bold text-base flex items-center justify-center shadow-md">
                     #1
                   </div>
                   <div>
-                    <span className="text-[10px] font-black text-amber-700 dark:text-amber-400 uppercase tracking-widest flex items-center gap-1">
+                    <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400 uppercase tracking-widest flex items-center gap-1">
                       <Award className="w-3 h-3" /> Gold Leader
                     </span>
-                    <h3 className="font-black text-foreground text-lg truncate max-w-[200px]">
+                    <h3 className="font-bold text-foreground text-lg truncate max-w-[200px]">
                       {topThree[0].name}
                     </h3>
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500/20 text-amber-800 dark:text-amber-300">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-800 dark:text-amber-300">
                   {topThree[0].collectionRate}% Collection
                 </span>
               </div>
@@ -312,14 +299,14 @@ export default function HospitalLeaderboardPage() {
               <div className="grid grid-cols-2 gap-3 my-4 pt-3 border-t border-amber-500/20 text-xs">
                 <div>
                   <span className="text-muted-foreground text-[10px] uppercase font-semibold">Total Donors Sent</span>
-                  <div className="text-2xl font-black text-foreground">{topThree[0].totalDonorsSent} {topThree[0].totalDonorsSent === 1 ? "Donor" : "Donors"}</div>
+                  <div className="text-2xl font-bold text-foreground">{topThree[0].totalDonorsSent} {topThree[0].totalDonorsSent === 1 ? "Donor" : "Donors"}</div>
                   <div className="text-[10px] text-muted-foreground">
                     {topThree[0].eggDonorsCount} Egg • {topThree[0].spermDonorsCount} Sperm
                   </div>
                 </div>
                 <div>
                   <span className="text-muted-foreground text-[10px] uppercase font-semibold">Payment Collected</span>
-                  <div className="text-2xl font-black text-teal-600 dark:text-teal-400">
+                  <div className="text-2xl font-bold text-teal-600 dark:text-teal-400">
                     ₹{(topThree[0].totalPaymentReceived || 0).toLocaleString("en-IN")}
                   </div>
                   <div className="text-[10px] text-muted-foreground">
@@ -347,7 +334,7 @@ export default function HospitalLeaderboardPage() {
             <div className="bg-card rounded-2xl p-5 border shadow-sm relative overflow-hidden flex flex-col justify-between order-3 md:order-3 border-amber-700/40 dark:border-amber-700/60 bg-gradient-to-b from-amber-700/5 to-transparent dark:from-amber-950/20">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-amber-700 text-white font-black text-sm flex items-center justify-center shadow-inner">
+                  <div className="w-8 h-8 rounded-full bg-amber-700 text-white font-bold text-sm flex items-center justify-center shadow-inner">
                     #3
                   </div>
                   <div>
@@ -365,11 +352,11 @@ export default function HospitalLeaderboardPage() {
               <div className="grid grid-cols-2 gap-2 my-4 pt-3 border-t text-xs">
                 <div>
                   <span className="text-muted-foreground text-[10px] uppercase font-semibold">Donors Dispatched</span>
-                  <div className="text-lg font-black text-foreground">{topThree[2].totalDonorsSent} {topThree[2].totalDonorsSent === 1 ? "Donor" : "Donors"}</div>
+                  <div className="text-lg font-bold text-foreground">{topThree[2].totalDonorsSent} {topThree[2].totalDonorsSent === 1 ? "Donor" : "Donors"}</div>
                 </div>
                 <div>
                   <span className="text-muted-foreground text-[10px] uppercase font-semibold">Payment Received</span>
-                  <div className="text-lg font-black text-teal-600 dark:text-teal-400">
+                  <div className="text-lg font-bold text-teal-600 dark:text-teal-400">
                     ₹{(topThree[2].totalPaymentReceived || 0).toLocaleString("en-IN")}
                   </div>
                 </div>
@@ -398,7 +385,7 @@ export default function HospitalLeaderboardPage() {
         <div className="bg-card rounded-xl p-4 border shadow-sm flex items-center justify-between">
           <div>
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Total Donors Dispatched</span>
-            <div className="text-2xl font-black mt-1 text-foreground">
+            <div className="text-2xl font-bold mt-1 text-foreground">
               {stats.globalTotalDonors || 0}
             </div>
             <div className="text-xs text-muted-foreground mt-0.5">
@@ -414,7 +401,7 @@ export default function HospitalLeaderboardPage() {
         <div className="bg-card rounded-xl p-4 border shadow-sm flex items-center justify-between">
           <div>
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Total Deals Committed</span>
-            <div className="text-2xl font-black mt-1 text-indigo-600 dark:text-indigo-400">
+            <div className="text-2xl font-bold mt-1 text-indigo-600 dark:text-indigo-400">
               ₹{(stats.globalTotalDealValue || 0).toLocaleString("en-IN")}
             </div>
             <div className="text-xs text-muted-foreground mt-0.5">
@@ -430,7 +417,7 @@ export default function HospitalLeaderboardPage() {
         <div className="bg-card rounded-xl p-4 border shadow-sm flex items-center justify-between">
           <div>
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Payments Collected</span>
-            <div className="text-2xl font-black mt-1 text-emerald-600 dark:text-emerald-400">
+            <div className="text-2xl font-bold mt-1 text-emerald-600 dark:text-emerald-400">
               ₹{(stats.globalTotalReceived || 0).toLocaleString("en-IN")}
             </div>
             <div className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1">
@@ -447,7 +434,7 @@ export default function HospitalLeaderboardPage() {
         <div className="bg-card rounded-xl p-4 border shadow-sm flex items-center justify-between">
           <div>
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Outstanding Receivables</span>
-            <div className="text-2xl font-black mt-1 text-amber-600 dark:text-amber-400">
+            <div className="text-2xl font-bold mt-1 text-amber-600 dark:text-amber-400">
               ₹{(stats.globalTotalPending || 0).toLocaleString("en-IN")}
             </div>
             <div className="text-xs text-muted-foreground mt-0.5">
@@ -580,15 +567,15 @@ export default function HospitalLeaderboardPage() {
                       {/* 1. Rank */}
                       <td className="p-4 align-middle text-center">
                         {isTopOne ? (
-                          <div className="w-8 h-8 mx-auto rounded-full bg-amber-400 text-amber-950 font-black text-xs flex items-center justify-center shadow">
+                          <div className="w-8 h-8 mx-auto rounded-full bg-amber-400 text-amber-950 font-bold text-xs flex items-center justify-center shadow">
                             #1
                           </div>
                         ) : isTopTwo ? (
-                          <div className="w-8 h-8 mx-auto rounded-full bg-slate-300 dark:bg-slate-700 text-slate-900 dark:text-white font-black text-xs flex items-center justify-center shadow">
+                          <div className="w-8 h-8 mx-auto rounded-full bg-slate-300 dark:bg-slate-700 text-[#162d34] dark:text-white font-bold text-xs flex items-center justify-center shadow">
                             #2
                           </div>
                         ) : isTopThree ? (
-                          <div className="w-8 h-8 mx-auto rounded-full bg-amber-700 text-white font-black text-xs flex items-center justify-center shadow">
+                          <div className="w-8 h-8 mx-auto rounded-full bg-amber-700 text-white font-bold text-xs flex items-center justify-center shadow">
                             #3
                           </div>
                         ) : (
@@ -615,14 +602,14 @@ export default function HospitalLeaderboardPage() {
 
                       {/* 3. Donors Sent */}
                       <td className="p-4 align-middle text-center">
-                        <div className="text-base font-black text-foreground">
+                        <div className="text-base font-bold text-foreground">
                           {hosp.totalDonorsSent}
                         </div>
                         <div className="inline-flex items-center gap-1 text-[10px] text-muted-foreground mt-0.5">
                           <span className="px-1.5 py-0.2 rounded bg-teal-500/10 text-teal-700 dark:text-teal-300 font-semibold">
                             {hosp.eggDonorsCount} Egg
                           </span>
-                          <span className="px-1.5 py-0.2 rounded bg-slate-500/10 text-slate-700 dark:text-slate-300 font-semibold">
+                          <span className="px-1.5 py-0.2 rounded bg-slate-500/10 text-[#1d3840] dark:text-slate-300 font-semibold">
                             {hosp.spermDonorsCount} Sperm
                           </span>
                         </div>
@@ -644,7 +631,7 @@ export default function HospitalLeaderboardPage() {
 
                       {/* 5. Total Deals Value */}
                       <td className="p-4 align-middle">
-                        <div className="font-black text-sm text-foreground">
+                        <div className="font-bold text-sm text-foreground">
                           ₹{(hosp.totalDealValue || 0).toLocaleString("en-IN")}
                         </div>
                         <div className="text-[10px] text-muted-foreground">
@@ -654,7 +641,7 @@ export default function HospitalLeaderboardPage() {
 
                       {/* 6. Payment Received */}
                       <td className="p-4 align-middle">
-                        <div className="font-black text-sm text-teal-700 dark:text-teal-300">
+                        <div className="font-bold text-sm text-teal-700 dark:text-teal-300">
                           ₹{(hosp.totalPaymentReceived || 0).toLocaleString("en-IN")}
                         </div>
                         <div className="text-[10px] text-emerald-600 font-bold mt-0.5">
@@ -665,7 +652,7 @@ export default function HospitalLeaderboardPage() {
                       {/* 7. Pending Due */}
                       <td className="p-4 align-middle">
                         {hosp.pendingBalance > 0 ? (
-                          <div className="font-black text-sm text-amber-600 dark:text-amber-400">
+                          <div className="font-bold text-sm text-amber-600 dark:text-amber-400">
                             ₹{hosp.pendingBalance.toLocaleString("en-IN")}
                           </div>
                         ) : (
@@ -681,7 +668,7 @@ export default function HospitalLeaderboardPage() {
                       {/* 8. Recovery Rate (%) */}
                       <td className="p-4 align-middle text-center">
                         <div className="flex flex-col items-center gap-1">
-                          <span className={`px-2 py-0.5 rounded-full text-xs font-black ${
+                          <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                             hosp.collectionRate >= 80
                               ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200"
                               : hosp.collectionRate >= 50
@@ -710,7 +697,7 @@ export default function HospitalLeaderboardPage() {
                                 <Button
                                   size="sm"
                                   variant="ghost"
-                                  className="h-8 w-8 p-0 rounded-lg text-slate-500 hover:text-foreground hover:bg-slate-100 dark:hover:bg-slate-800"
+                                  className="h-8 w-8 p-0 rounded-lg text-[#536c72] hover:text-foreground hover:bg-[#edf5f2] dark:hover:bg-slate-800"
                                   title="Actions"
                                 >
                                   <MoreHorizontal className="w-4 h-4" />
@@ -765,7 +752,7 @@ export default function HospitalLeaderboardPage() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-xl bg-gradient-to-r from-teal-50 to-indigo-50 dark:from-teal-950/40 dark:to-indigo-950/40 border border-teal-200 dark:border-teal-800">
                 <div>
                   <span className="text-muted-foreground text-[10px] uppercase font-semibold">Total Donors</span>
-                  <div className="text-lg font-black text-foreground">{selectedHospital.totalDonorsSent} Donors</div>
+                  <div className="text-lg font-bold text-foreground">{selectedHospital.totalDonorsSent} Donors</div>
                   <div className="text-[10px] text-muted-foreground">
                     {selectedHospital.eggDonorsCount} Egg • {selectedHospital.spermDonorsCount} Sperm
                   </div>
@@ -773,7 +760,7 @@ export default function HospitalLeaderboardPage() {
 
                 <div>
                   <span className="text-muted-foreground text-[10px] uppercase font-semibold">Total Deals Value</span>
-                  <div className="text-lg font-black text-indigo-700 dark:text-indigo-300">
+                  <div className="text-lg font-bold text-indigo-700 dark:text-indigo-300">
                     ₹{(selectedHospital.totalDealValue || 0).toLocaleString("en-IN")}
                   </div>
                   <div className="text-[10px] text-muted-foreground">Contract volume</div>
@@ -781,7 +768,7 @@ export default function HospitalLeaderboardPage() {
 
                 <div>
                   <span className="text-muted-foreground text-[10px] uppercase font-semibold">Payment Received</span>
-                  <div className="text-lg font-black text-emerald-700 dark:text-emerald-300">
+                  <div className="text-lg font-bold text-emerald-700 dark:text-emerald-300">
                     ₹{(selectedHospital.totalPaymentReceived || 0).toLocaleString("en-IN")}
                   </div>
                   <div className="text-[10px] text-emerald-600 font-bold">{selectedHospital.collectionRate}% Recovered</div>
@@ -789,7 +776,7 @@ export default function HospitalLeaderboardPage() {
 
                 <div>
                   <span className="text-muted-foreground text-[10px] uppercase font-semibold">Pending Due</span>
-                  <div className="text-lg font-black text-amber-700 dark:text-amber-300">
+                  <div className="text-lg font-bold text-amber-700 dark:text-amber-300">
                     ₹{(selectedHospital.pendingBalance || 0).toLocaleString("en-IN")}
                   </div>
                   <div className="text-[10px] text-muted-foreground">Outstanding balance</div>

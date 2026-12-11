@@ -207,12 +207,12 @@ export default function ReactPdfViewer({
       <div
         className={`flex flex-col items-center justify-center ${
           embedded
-            ? "w-full h-full min-h-[300px] bg-slate-50 dark:bg-slate-900 rounded-xl"
-            : "w-screen h-screen bg-slate-50"
+            ? "w-full h-full min-h-[300px] bg-[#faf7f0]/70 dark:bg-slate-900 rounded-xl"
+            : "w-screen h-screen bg-[#faf7f0]/70"
         } gap-3 select-none`}
       >
         <div className="w-10 h-10 border-4 border-teal-600 border-t-transparent rounded-full animate-spin" />
-        <p className="text-xs font-medium text-slate-500">Preparing PDF viewer...</p>
+        <p className="text-xs font-medium text-[#536c72]">Preparing PDF viewer...</p>
       </div>
     );
   }
@@ -221,8 +221,8 @@ export default function ReactPdfViewer({
     <div
       className={`flex flex-col overflow-hidden select-none ${
         embedded
-          ? "w-full h-full bg-slate-50 dark:bg-slate-900 rounded-xl"
-          : "w-screen h-screen bg-slate-100"
+          ? "w-full h-full bg-[#faf7f0]/70 dark:bg-slate-900 rounded-xl"
+          : "w-screen h-screen bg-[#edf5f2]"
       }`}
     >
       {/* Print Specific CSS */}
@@ -291,12 +291,12 @@ export default function ReactPdfViewer({
 
       {/* Top Application Bar - hidden when embedded inside an existing modal/dialog */}
       {!embedded && (
-        <header className="no-print flex items-center justify-between px-3 sm:px-4 py-2 bg-white border-b border-slate-200 shadow-xs z-20 shrink-0 gap-2">
+        <header className="no-print flex items-center justify-between px-3 sm:px-4 py-2 bg-white border-b border-[#1d3840]/12 shadow-xs z-20 shrink-0 gap-2">
           {/* Left: Back & Title */}
           <div className="flex items-center gap-2 min-w-0">
             <button
               onClick={handleBack}
-              className="p-1.5 sm:p-2 rounded-lg hover:bg-slate-100 active:bg-slate-200 text-slate-700 transition-colors flex items-center gap-1 shrink-0"
+              className="p-1.5 sm:p-2 rounded-lg hover:bg-[#edf5f2] active:bg-slate-200 text-[#1d3840] transition-colors flex items-center gap-1 shrink-0"
               title="Go Back"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -305,7 +305,7 @@ export default function ReactPdfViewer({
 
             <div className="flex items-center gap-1.5 min-w-0">
               <FileText className="w-4 h-4 text-teal-600 shrink-0" />
-              <h1 className="text-xs sm:text-sm font-semibold text-slate-800 truncate">
+              <h1 className="text-xs sm:text-sm font-semibold text-[#162d34] truncate">
                 {title}
               </h1>
               {numPages > 0 && (
@@ -319,7 +319,7 @@ export default function ReactPdfViewer({
           {/* Right: Controls & Actions */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* Zoom controls */}
-            <div className="hidden sm:flex items-center gap-1 bg-slate-100 rounded-lg p-0.5 border border-slate-200 text-slate-700">
+            <div className="hidden sm:flex items-center gap-1 bg-[#edf5f2] rounded-lg p-0.5 border border-[#1d3840]/12 text-[#1d3840]">
               <button
                 onClick={() => setZoom((z) => Math.max(z - 0.2, 0.5))}
                 disabled={zoom <= 0.5}
@@ -352,10 +352,10 @@ export default function ReactPdfViewer({
             {canShare && (
               <button
                 onClick={handleShare}
-                className="p-1.5 sm:px-2.5 sm:py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-xs font-semibold border border-slate-200 flex items-center gap-1 transition-colors"
+                className="p-1.5 sm:px-2.5 sm:py-1.5 bg-[#edf5f2] hover:bg-slate-200 text-[#162d34] rounded-lg text-xs font-semibold border border-[#1d3840]/12 flex items-center gap-1 transition-colors"
                 title="Share PDF"
               >
-                <Share2 className="w-3.5 h-3.5 text-slate-700" />
+                <Share2 className="w-3.5 h-3.5 text-[#1d3840]" />
                 <span className="hidden sm:inline">Share</span>
               </button>
             )}
@@ -397,20 +397,20 @@ export default function ReactPdfViewer({
               loading={
                 <div className="flex flex-col items-center justify-center my-auto py-20 gap-3">
                   <div className="w-10 h-10 border-4 border-teal-600 border-t-transparent rounded-full animate-spin" />
-                  <p className="text-sm font-medium text-slate-600">
+                  <p className="text-sm font-medium text-[#41595f]">
                     Loading PDF pages...
                   </p>
                 </div>
               }
               error={
-                <div className="max-w-md w-full bg-white rounded-2xl p-6 border border-slate-200 shadow-sm text-center my-auto">
+                <div className="max-w-md w-full bg-white rounded-2xl p-6 border border-[#1d3840]/12 shadow-sm text-center my-auto">
                   <div className="w-12 h-12 bg-rose-50 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-3">
                     <AlertCircle className="w-6 h-6" />
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 mb-1">
+                  <h3 className="text-base font-bold text-[#162d34] mb-1">
                     Failed to Preview PDF
                   </h3>
-                  <p className="text-xs text-slate-500 mb-5">
+                  <p className="text-xs text-[#536c72] mb-5">
                     {errorMsg || "The document could not be rendered directly. Tap below to download or open."}
                   </p>
                   <div className="flex flex-col gap-2">
@@ -425,7 +425,7 @@ export default function ReactPdfViewer({
                         href={pdfUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors"
+                        className="w-full bg-[#edf5f2] hover:bg-slate-200 text-[#162d34] font-semibold text-xs py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors"
                       >
                         <ExternalLink className="w-4 h-4" /> Open in New Tab
                       </a>
@@ -463,7 +463,7 @@ export default function ReactPdfViewer({
                         }
                       />
                     </div>
-                    <div className="no-print page-indicator mt-1.5 text-[11px] font-medium text-slate-500 bg-white/90 px-2.5 py-0.5 rounded-full border border-slate-200 shadow-xs">
+                    <div className="no-print page-indicator mt-1.5 text-[11px] font-medium text-[#536c72] bg-white/90 px-2.5 py-0.5 rounded-full border border-[#1d3840]/12 shadow-xs">
                       Page {pageNumber} of {numPages}
                     </div>
                   </div>
@@ -471,7 +471,7 @@ export default function ReactPdfViewer({
               })}
             </Document>
           ) : (
-            <div className="py-20 text-center text-xs text-slate-400">
+            <div className="py-20 text-center text-xs text-[#536c72]">
               No document provided.
             </div>
           )}

@@ -219,7 +219,7 @@ export function CompletedFilesTable({
                                 </span>
                               </div>
                             ) : hosp.doctorName ? (
-                              <div className="text-[10px] text-slate-500 mt-0.5">Dr: {hosp.doctorName}</div>
+                              <div className="text-[10px] text-[#536c72] mt-0.5">Dr: {hosp.doctorName}</div>
                             ) : null}
                             {hosp.contactPerson && !reg.assignedDoctor && (
                               <div className="text-[10px] text-muted-foreground">Contact: {hosp.contactPerson}</div>
@@ -236,7 +236,7 @@ export function CompletedFilesTable({
 
                     {visibleColumns.hospitalDeal && (
                       <td className={`${cellPad} align-top`}>
-                        <div className="font-black text-sm text-teal-700 dark:text-teal-300">
+                        <div className="font-bold text-sm text-teal-700 dark:text-teal-300">
                           ₹{(reg.clinicDeal?.hospitalDealPrice || 0).toLocaleString("en-IN")}
                         </div>
                         <div className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">
@@ -319,7 +319,7 @@ export function CompletedFilesTable({
 
                     {visibleColumns.donorDeal && (
                       <td className={`${cellPad} align-top`}>
-                        <div className="font-black text-sm text-blue-700 dark:text-blue-300">
+                        <div className="font-bold text-sm text-blue-700 dark:text-blue-300">
                           ₹{(reg.donorDeal?.compensationAmount || 0).toLocaleString("en-IN")}
                         </div>
                         <div className="text-[10px] text-muted-foreground">
@@ -447,7 +447,7 @@ export function CompletedFilesTable({
                               <Button
                                 size="sm"
                                 variant="ghost"
-                                className="h-8 w-8 p-0 rounded-lg text-slate-500 hover:text-foreground hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                                className="h-8 w-8 p-0 rounded-lg text-[#536c72] hover:text-foreground hover:bg-[#edf5f2] dark:hover:bg-slate-800 cursor-pointer"
                                 title="More Actions"
                               >
                                 <MoreHorizontal className="w-4 h-4" />
@@ -459,7 +459,7 @@ export function CompletedFilesTable({
                               onClick={() => onOpenDetailModal(reg)}
                               className="cursor-pointer gap-2 text-xs font-semibold py-2"
                             >
-                              <Eye className="w-4 h-4 text-slate-600 dark:text-slate-300" />
+                              <Eye className="w-4 h-4 text-[#41595f] dark:text-slate-300" />
                               View Complete File
                             </DropdownMenuItem>
                             {reg.assignedHospital?.wantInvoice === false || reg.clinicDeal?.billingMode === "NO_INVOICE" ? null : reg.clinicDeal?.invoiceNumber ||
@@ -494,7 +494,7 @@ export function CompletedFilesTable({
                               onClick={() => onPrintRegistration(reg)}
                               className="cursor-pointer gap-2 text-xs font-semibold py-2"
                             >
-                              <Printer className="w-4 h-4 text-slate-500" />
+                              <Printer className="w-4 h-4 text-[#536c72]" />
                               Print Registration File
                             </DropdownMenuItem>
                           </DropdownMenuContent>

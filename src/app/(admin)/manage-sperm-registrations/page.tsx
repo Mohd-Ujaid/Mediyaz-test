@@ -6,7 +6,6 @@ import { FloatingBulkBar } from "@/components/ui/floating-bulk-bar";
 import {
   Building2,
   Check,
-  Dna,
   FileSpreadsheet,
   Printer,
   RefreshCw,
@@ -72,21 +71,23 @@ export default function ManageSpermRegistrationsPage() {
 
   return (
     <div className="space-y-6 pb-12 text-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#1d3840]/12 pb-5">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-            <Dna className="w-6 h-6 text-teal-600" />
+          <h1 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#162d34] tracking-[-0.02em]">
             Sperm Donor Management
           </h1>
+          <p className="text-xs sm:text-sm text-[#536c72] mt-1">
+            Track approved sperm donors, Form 13 &amp; 14 compliance, clinic assignments, and donor payouts.
+          </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2.5">
           <Button
             onClick={mgr.loadRegistrations}
             variant="outline"
-            className="rounded-xl text-xs gap-1 border-slate-200"
             disabled={mgr.loading}
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${mgr.loading ? "animate-spin" : ""}`} /> Refresh
+            <RefreshCw className={`w-4 h-4 ${mgr.loading ? "animate-spin text-[#285b63]" : "text-[#536c72]"}`} aria-hidden="true" />
+            <span>Refresh</span>
           </Button>
         </div>
       </div>

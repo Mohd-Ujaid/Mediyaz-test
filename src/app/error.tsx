@@ -18,23 +18,23 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-[#faf7f0]/70 dark:bg-slate-950 p-4">
       <div className="max-w-md w-full text-center space-y-6">
         <div className="mx-auto w-20 h-20 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mb-4">
           <AlertTriangle className="w-10 h-10 text-red-600 dark:text-red-500" />
         </div>
         
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+        <h1 className="text-3xl font-bold text-[#162d34] dark:text-white tracking-tight">
           Oops! Something went wrong.
         </h1>
         
-        <p className="text-slate-600 dark:text-slate-400 text-sm md:text-base">
+        <p className="text-[#41595f] dark:text-[#536c72] text-sm md:text-base">
           We apologize for the inconvenience. An unexpected error occurred while loading this page. Our engineering team has been notified.
         </p>
 
         {error.digest && (
-          <div className="bg-slate-100 dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 text-left overflow-hidden">
-            <p className="text-xs text-slate-500 font-mono">
+          <div className="bg-[#edf5f2] dark:bg-slate-900 p-4 rounded-lg border border-[#1d3840]/12 dark:border-slate-800 text-left overflow-hidden">
+            <p className="text-xs text-[#536c72] font-mono">
               Reference ID: {error.digest}
             </p>
           </div>

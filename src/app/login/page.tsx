@@ -8,7 +8,6 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { signIn, signOut } from "@/lib/auth";
-import { useRouter } from "next/navigation";
 import {
   ShieldAlert,
   ShieldCheck,
@@ -28,7 +27,6 @@ const adminLoginSchema = z.object({
 });
 
 export default function AdminLoginPage() {
-  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
@@ -49,7 +47,6 @@ export default function AdminLoginPage() {
     setSuccess(false);
 
     try {
-      // 1. Authenticate with Better Auth
       const result = await signIn.email({
         email: values.email.trim().toLowerCase(),
         password: values.password,
@@ -61,13 +58,10 @@ export default function AdminLoginPage() {
         return;
       }
 
-
-      // 2. Read user & role
       const user = result.data?.user;
       if (user) {
-        const role = (user as any).role;
+        const role = (user as { role?: string }).role;
 
-        // Super Admin ISOLATION: Super Admin MUST authenticate via /secure/login
         if (role === "SUPER_ADMIN") {
           await signOut();
           setError(
@@ -86,7 +80,7 @@ export default function AdminLoginPage() {
           "RECEPTIONIST",
         ];
 
-        if (allowedStaffRoles.includes(role)) {
+        if (role && allowedStaffRoles.includes(role)) {
           setSuccess(true);
           setTimeout(() => {
             window.location.replace("/dashboard");
@@ -97,7 +91,6 @@ export default function AdminLoginPage() {
           setLoading(false);
         }
       } else {
-        // Fallback: If session established without user in response
         setSuccess(true);
         setTimeout(() => {
           window.location.replace("/dashboard");
@@ -110,177 +103,185 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-slate-50 via-white to-teal-50/30 dark:bg-slate-950 font-sans select-none p-4 sm:p-8 relative overflow-hidden">
-    
-      <div className="w-full max-w-md space-y-6 relative z-10 my-auto">
-        
-
-        {/* Form Card */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 rounded-3xl shadow-xl shadow-slate-900/5 dark:shadow-none space-y-5">
-
-
-<div className="text-center space-y-3">
-          <div className="flex justify-center">
-            <div className="inline-flex items-center justify-center ">
+    <main className="min-h-screen w-full flex items-center justify-center bg-[#faf7f0] font-body p-4 sm:p-8 relative overflow-hidden">
+      <div className="w-full max-w-md space-y-5 relative z-10 my-auto">
+        <div className="bg-white border border-[#1d3840]/12 rounded-2xl overflow-hidden shadow-[0_18px_45px_-20px_rgba(22,45,52,0.16)]">
+          {/* Calm Clinical Header */}
+          <div className="bg-[#edf5f2] border-b border-[#285b63]/15 px-6 sm:px-8 py-7 text-center space-y-3">
+            <div className="flex justify-center">
               <img
                 src="/logo.webp"
                 alt="Mediyaz ART Bank"
-                className="h-24 w-auto object-contain"
+                className="h-16 sm:h-20 w-auto object-contain"
               />
             </div>
-          </div>
 
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Operations Portal Sign In
-            </h1>
-            <p className="text-xs text-slate-500 mt-1 font-medium">
-              Administrator, Manager & Clinical Staff Authentication
-            </p>
-          </div>
-        </div>
-
-
-          {error && (
-            <div className="p-3.5 text-xs font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 rounded-2xl flex items-start gap-2.5 animate-in fade-in duration-200">
-              <ShieldAlert className="w-4 h-4 shrink-0 text-rose-600 mt-0.5" />
-              <span className="flex-1 leading-relaxed">{error}</span>
-            </div>
-          )}
-
-          
-
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            {/* Email Input */}
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
-                <span>Administrative Email</span>
-                
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <Mail className="w-4 h-4" />
-                </div>
-                <Input
-                  placeholder="admin@mediyaz.org"
-                  type="email"
-                  autoComplete="email"
-                  {...form.register("email")}
-                  className="pl-10 bg-slate-50/70 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-xl min-h-[44px] h-[44px] text-xs focus-visible:ring-2 focus-visible:ring-[#285b63] transition-all"
-                  disabled={loading || success}
-                />
-              </div>
-              {form.formState.errors.email && (
-                <p className="text-[11px] font-medium text-rose-600 pt-0.5">
-                  {form.formState.errors.email.message}
-                </p>
-              )}
-            </div>
-
-            {/* Password Input */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                  Security Password
-                </label>
-                <Link
-                  href="/forgot-password"
-                  className="text-[11px] font-semibold text-[#285b63] hover:text-teal-700 hover:underline transition-colors min-h-[44px] inline-flex items-center px-1"
-                >
-                  Forgot Password?
-                </Link>
-              </div>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <Lock className="w-4 h-4" />
-                </div>
-                <Input
-                  type={showPassword ? "text" : "password"}
-                  placeholder="••••••••••••"
-                  autoComplete="current-password"
-                  {...form.register("password")}
-                  className="pl-10 pr-12 bg-slate-50/70 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-xl min-h-[44px] h-[44px] text-xs focus-visible:ring-2 focus-visible:ring-[#285b63] transition-all"
-                  disabled={loading || success}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                  tabIndex={-1}
-                  title={showPassword ? "Hide password" : "Show password"}
-                >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
-              {form.formState.errors.password && (
-                <p className="text-[11px] font-medium text-rose-600 pt-0.5">
-                  {form.formState.errors.password.message}
-                </p>
-              )}
-            </div>
-
-            {/* Remember Session Option */}
-            <div className="flex items-center justify-between pt-1">
-              <label className="flex items-center gap-2.5 cursor-pointer text-xs text-slate-600 dark:text-slate-400 select-none min-h-[44px] py-1">
-                <input
-                  type="checkbox"
-                  {...form.register("rememberMe")}
-                  className="w-4 h-4 rounded border-slate-300 text-[#285b63] focus:ring-[#285b63]"
-                />
-                <span>Keep session signed in</span>
-              </label>
-              
-            </div>
-
-            {/* Submit Button */}
-            <Button
-              type="submit"
-              className={`w-full rounded-xl font-bold text-xs min-h-[44px] h-[44px] flex items-center justify-center gap-2 transition-all duration-200 shadow-md cursor-pointer mt-2 ${
-                success
-                  ? "bg-emerald-600 hover:bg-emerald-600 text-white"
-                  : "bg-[#285b63] hover:bg-[#1d464d] text-white shadow-teal-900/20 active:scale-[0.99]"
-              }`}
-              disabled={loading || success}
-            >
-              {loading ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Authenticating Credentials...</span>
-                </>
-              ) : success ? (
-                <>
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>Access Granted</span>
-                </>
-              ) : (
-                <>
-                  <span>Sign In to Operations Portal</span>
-                  <ArrowRight className="w-4 h-4 ml-1" />
-                </>
-              )}
-            </Button>
-
-            <div className="pt-3 text-center border-t border-slate-100 dark:border-slate-800">
-              <p className="text-xs text-slate-500">
-                Need an Administrator or Staff account?{" "}
-                <Link href="/signup" className="font-semibold text-[#285b63] hover:underline min-h-[44px] inline-flex items-center px-1">
-                  Sign Up
-                </Link>
+            <div>
+              <h1 className="font-editorial text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#162d34]">
+                Operations Portal Sign In
+              </h1>
+              <p className="text-xs sm:text-sm text-[#41595f] mt-1.5">
+                Administrator, Manager &amp; Clinical Staff Authentication
               </p>
             </div>
-          </form>
+          </div>
+
+          <div className="p-6 sm:p-8 space-y-5">
+            {error && (
+              <div
+                role="alert"
+                className="p-3.5 text-xs sm:text-sm font-medium text-[#162d34] bg-[#c53b2c]/8 border border-[#c53b2c]/25 rounded-xl flex items-start gap-2.5"
+              >
+                <ShieldAlert className="w-4 h-4 shrink-0 text-[#c53b2c] mt-0.5" aria-hidden="true" />
+                <span className="flex-1 leading-relaxed">{error}</span>
+              </div>
+            )}
+
+            <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="space-y-4">
+              {/* Email Input */}
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="admin-login-email"
+                  className="block text-xs font-semibold text-[#162d34]"
+                >
+                  Administrative Email
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#536c72]">
+                    <Mail className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <Input
+                    id="admin-login-email"
+                    placeholder="admin@mediyazartbank.com"
+                    type="email"
+                    autoComplete="email"
+                    aria-invalid={Boolean(form.formState.errors.email)}
+                    {...form.register("email")}
+                    className="pl-10 min-h-[46px]"
+                    disabled={loading || success}
+                  />
+                </div>
+                {form.formState.errors.email && (
+                  <p role="alert" className="text-xs font-medium text-[#c53b2c] pt-0.5">
+                    {form.formState.errors.email.message}
+                  </p>
+                )}
+              </div>
+
+              {/* Password Input */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <label
+                    htmlFor="admin-login-password"
+                    className="block text-xs font-semibold text-[#162d34]"
+                  >
+                    Security Password
+                  </label>
+                  <Link
+                    href="/forgot-password"
+                    className="focus-ring text-xs font-semibold text-[#285b63] hover:text-[#c53b2c] hover:underline transition-colors rounded-sm px-1 py-1"
+                  >
+                    Forgot Password?
+                  </Link>
+                </div>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#536c72]">
+                    <Lock className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <Input
+                    id="admin-login-password"
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Enter your password"
+                    autoComplete="current-password"
+                    aria-invalid={Boolean(form.formState.errors.password)}
+                    {...form.register("password")}
+                    className="pl-10 pr-12 min-h-[46px]"
+                    disabled={loading || success}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    className="focus-ring absolute inset-y-0 right-0 min-w-[44px] min-h-[44px] flex items-center justify-center text-[#536c72] hover:text-[#162d34] cursor-pointer rounded-r-xl transition-colors"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="w-4 h-4" aria-hidden="true" />
+                    ) : (
+                      <Eye className="w-4 h-4" aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
+                {form.formState.errors.password && (
+                  <p role="alert" className="text-xs font-medium text-[#c53b2c] pt-0.5">
+                    {form.formState.errors.password.message}
+                  </p>
+                )}
+              </div>
+
+              {/* Remember Session */}
+              <div className="flex items-center justify-between pt-0.5">
+                <label className="flex items-center gap-2.5 cursor-pointer text-xs font-medium text-[#41595f] select-none min-h-[40px] py-1">
+                  <input
+                    type="checkbox"
+                    {...form.register("rememberMe")}
+                    className="w-4 h-4 rounded border-[#1d3840]/30 accent-[#285b63]"
+                  />
+                  <span>Keep session signed in</span>
+                </label>
+              </div>
+
+              {/* Submit Button */}
+              <Button
+                type="submit"
+                size="lg"
+                variant={success ? "default" : "default"}
+                className={`w-full min-h-[48px] text-sm mt-1 ${
+                  success ? "bg-[#285b63] hover:bg-[#285b63]" : ""
+                }`}
+                disabled={loading || success}
+              >
+                {loading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                    <span>Authenticating Credentials…</span>
+                  </>
+                ) : success ? (
+                  <>
+                    <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                    <span>Access Granted</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Sign In to Operations Portal</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </>
+                )}
+              </Button>
+
+              <div className="pt-4 text-center border-t border-[#1d3840]/10">
+                <p className="text-xs text-[#536c72]">
+                  Need an Administrator or Staff account?{" "}
+                  <Link
+                    href="/signup"
+                    className="focus-ring font-semibold text-[#285b63] hover:text-[#c53b2c] hover:underline inline-flex items-center px-1 py-1 rounded-sm"
+                  >
+                    Sign Up
+                  </Link>
+                </p>
+              </div>
+            </form>
+          </div>
         </div>
 
-        <div className="text-center pt-2">
+        <div className="text-center">
           <Link
             href="/secure/login"
-            className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-colors min-h-[44px] py-2 px-4 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="focus-ring inline-flex items-center justify-center gap-2 text-xs font-semibold text-[#41595f] hover:text-[#162d34] transition-colors min-h-[44px] py-2 px-4 rounded-xl hover:bg-[#edf5f2]"
           >
-            <KeyRound className="w-3.5 h-3.5 text-amber-600" />
+            <KeyRound className="w-4 h-4 text-[#285b63]" aria-hidden="true" />
             <span>Dedicated Super Admin Secure Console</span>
           </Link>
         </div>
-
       </div>
     </main>
   );

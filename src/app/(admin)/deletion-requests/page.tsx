@@ -95,10 +95,10 @@ export default function DeletionRequestsPage() {
             <Trash2 className="w-3.5 h-3.5" />
             <span>Governance Audit Queue</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#162d34] dark:text-white">
             Deletion Requests Review
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-[#536c72] mt-1">
             {isSuperAdmin
               ? "Super Administrator Authorization Console: Review and approve or reject record deletions."
               : "Review the real-time status of record deletion requests you have submitted for Super Admin approval."}
@@ -125,31 +125,31 @@ export default function DeletionRequestsPage() {
       </div>
 
       {/* Requests List */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-3xl shadow-sm overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 border border-[#1d3840]/12 dark:border-slate-800 rounded-3xl shadow-sm overflow-hidden">
         {loading ? (
           <div className="p-12 text-center space-y-3">
             <Loader2 className="w-8 h-8 animate-spin text-[#285b63] mx-auto" />
-            <p className="text-xs text-slate-500">Loading deletion queue...</p>
+            <p className="text-xs text-[#536c72]">Loading deletion queue...</p>
           </div>
         ) : requests.length === 0 ? (
           <div className="p-12 text-center space-y-2">
             <ShieldCheck className="w-10 h-10 text-emerald-600 mx-auto" />
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">Queue is Clear</h3>
-            <p className="text-xs text-slate-500">There are no pending deletion requests at this time.</p>
+            <h3 className="text-sm font-bold text-[#162d34] dark:text-white">Queue is Clear</h3>
+            <p className="text-xs text-[#536c72]">There are no pending deletion requests at this time.</p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="divide-y divide-[#1d3840]/10 dark:divide-slate-800">
             {requests.map((req) => (
               <div
                 key={req._id}
-                className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors"
+                className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#faf7f0]/70 dark:hover:bg-slate-800/50 transition-colors"
               >
                 <div className="space-y-1.5 flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#edf5f2] dark:bg-slate-800 text-[#1d3840] dark:text-slate-300">
                       {req.resourceType}
                     </span>
-                    <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                    <h4 className="text-sm font-bold text-[#162d34] dark:text-white truncate">
                       {req.resourceTitle}
                     </h4>
 
@@ -173,11 +173,11 @@ export default function DeletionRequestsPage() {
                     )}
                   </div>
 
-                  <p className="text-xs text-slate-600 dark:text-slate-300">
-                    <strong className="text-slate-700 dark:text-slate-200">Reason:</strong> {req.reason}
+                  <p className="text-xs text-[#41595f] dark:text-slate-300">
+                    <strong className="text-[#1d3840] dark:text-slate-200">Reason:</strong> {req.reason}
                   </p>
 
-                  <div className="flex items-center gap-3 text-[11px] text-slate-400">
+                  <div className="flex items-center gap-3 text-[11px] text-[#536c72]">
                     <span>
                       Requested by: <strong>{req.requestedBy?.name || "Staff"}</strong> ({req.requestedBy?.role})
                     </span>
@@ -202,7 +202,7 @@ export default function DeletionRequestsPage() {
                           resourceType: req.resourceType,
                         })
                       }
-                      className="rounded-xl text-xs font-semibold h-9 text-slate-600 hover:text-slate-900 cursor-pointer"
+                      className="rounded-xl text-xs font-semibold h-9 text-[#41595f] hover:text-[#162d34] cursor-pointer"
                     >
                       Reject
                     </Button>
@@ -239,7 +239,7 @@ export default function DeletionRequestsPage() {
       {/* Confirmation Dialog for Review Actions */}
       {reviewDialog && (
         <Dialog open={reviewDialog.open} onOpenChange={(val) => { if (!val) setReviewDialog(null); }}>
-          <DialogContent className="max-w-md rounded-3xl p-6 sm:p-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+          <DialogContent className="max-w-md rounded-3xl p-6 sm:p-7 bg-white dark:bg-slate-900 border border-[#1d3840]/12 dark:border-slate-800 shadow-2xl space-y-4">
             <DialogHeader className="space-y-2">
               <div className="flex items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900">
@@ -247,18 +247,18 @@ export default function DeletionRequestsPage() {
                   Super Admin Decision
                 </span>
               </div>
-              <DialogTitle className="text-xl font-extrabold text-slate-900 dark:text-white">
+              <DialogTitle className="text-xl font-extrabold text-[#162d34] dark:text-white">
                 {reviewDialog.action === "APPROVE" ? "Authorize Permanent Deletion?" : "Reject Deletion Request?"}
               </DialogTitle>
-              <DialogDescription className="text-xs text-slate-500 leading-relaxed">
-                Target Record: <strong className="text-slate-800 dark:text-slate-200">{reviewDialog.resourceTitle}</strong>
+              <DialogDescription className="text-xs text-[#536c72] leading-relaxed">
+                Target Record: <strong className="text-[#162d34] dark:text-slate-200">{reviewDialog.resourceTitle}</strong>
               </DialogDescription>
             </DialogHeader>
 
             <div className={`p-3.5 rounded-2xl text-xs leading-relaxed ${
               reviewDialog.action === "APPROVE"
                 ? "bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-900 dark:text-rose-200"
-                : "bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300"
+                : "bg-[#faf7f0]/70 dark:bg-slate-800 border border-[#1d3840]/12 dark:border-slate-700 text-[#1d3840] dark:text-slate-300"
             }`}>
               {reviewDialog.action === "APPROVE" ? (
                 <p>
@@ -271,7 +271,7 @@ export default function DeletionRequestsPage() {
               )}
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#1d3840]/10 dark:border-slate-800">
               <Button
                 type="button"
                 variant="outline"

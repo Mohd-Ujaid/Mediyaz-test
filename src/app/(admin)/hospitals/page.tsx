@@ -30,20 +30,21 @@ export default function HospitalManagementPage() {
 
   return (
     <div className="space-y-6 pb-12">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1d3840]/12 pb-5">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-            <Building2 className="w-6 h-6 text-teal-600" /> ART Clinics &amp; Hospitals
+          <h1 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#162d34] tracking-[-0.02em] flex items-center gap-2.5">
+            <Building2 className="w-6 h-6 text-[#285b63]" aria-hidden="true" />
+            <span>ART Clinics &amp; Hospitals</span>
           </h1>
+          <p className="text-xs sm:text-sm text-[#536c72] mt-1">
+            Manage registered Level 1 &amp; Level 2 ART partner hospitals, branches, doctors, and commercial deals.
+          </p>
         </div>
         {dir.isAdmin && (
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              onClick={dir.exportCsv}
-              variant="outline"
-              className="rounded-xl text-xs gap-1 border-slate-200"
-            >
-              <Download className="w-3.5 h-3.5" /> Export CSV
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Button onClick={dir.exportCsv} variant="outline">
+              <Download className="w-4 h-4" aria-hidden="true" />
+              <span>Export CSV</span>
             </Button>
             <Button
               id="btn-add-partner-hospital"
@@ -52,9 +53,9 @@ export default function HospitalManagementPage() {
                 dir.setSelectedHospital(null);
                 dir.setIsFormOpen(true);
               }}
-              className="bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs gap-1 cursor-pointer shadow-sm hover:shadow"
             >
-              <Plus className="w-4 h-4" /> Add Partner Hospital
+              <Plus className="w-4 h-4" aria-hidden="true" />
+              <span>Add Partner Hospital</span>
             </Button>
           </div>
         )}

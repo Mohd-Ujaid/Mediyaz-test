@@ -45,21 +45,21 @@ export default function HospitalDetailDialog({
         {selectedHospital && (
           <>
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-2 text-slate-900 dark:text-white">
+              <DialogTitle className="flex items-center gap-2 text-[#162d34] dark:text-white">
                 <Building2 className="w-5 h-5 text-teal-600" /> {selectedHospital.name} Dashboard
               </DialogTitle>
-              <DialogDescription className="text-xs text-slate-500">
+              <DialogDescription className="text-xs text-[#536c72]">
                 Partner clinic records, branches, contact, and financial details.
               </DialogDescription>
             </DialogHeader>
 
-            <div className="flex border-b border-slate-100 dark:border-slate-900 mb-4 text-xs font-semibold overflow-x-auto pb-0.5">
+            <div className="flex border-b border-[#1d3840]/10 dark:border-slate-900 mb-4 text-xs font-semibold overflow-x-auto pb-0.5">
               <button
                 onClick={() => setDetailTab("info")}
                 className={`pb-2.5 px-3 border-b-2 transition-all whitespace-nowrap cursor-pointer ${
                   detailTab === "info"
                     ? "border-teal-600 text-teal-600 font-bold"
-                    : "border-transparent text-slate-500 hover:text-slate-800"
+                    : "border-transparent text-[#536c72] hover:text-[#162d34]"
                 }`}
               >
                 General Details
@@ -69,7 +69,7 @@ export default function HospitalDetailDialog({
                 className={`pb-2.5 px-3 border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                   detailTab === "branches"
                     ? "border-teal-600 text-teal-600 font-bold"
-                    : "border-transparent text-slate-500 hover:text-slate-800"
+                    : "border-transparent text-[#536c72] hover:text-[#162d34]"
                 }`}
               >
                 <GitBranch className="w-3.5 h-3.5" />
@@ -82,7 +82,7 @@ export default function HospitalDetailDialog({
                     className={`pb-2.5 px-3 border-b-2 transition-all whitespace-nowrap cursor-pointer ${
                       detailTab === "financial"
                         ? "border-teal-600 text-teal-600 font-bold"
-                        : "border-transparent text-slate-500 hover:text-slate-800"
+                        : "border-transparent text-[#536c72] hover:text-[#162d34]"
                     }`}
                   >
                     Donor Deal Info
@@ -92,7 +92,7 @@ export default function HospitalDetailDialog({
                     className={`pb-2.5 px-3 border-b-2 transition-all whitespace-nowrap cursor-pointer ${
                       detailTab === "history"
                         ? "border-teal-600 text-teal-600 font-bold"
-                        : "border-transparent text-slate-500 hover:text-slate-800"
+                        : "border-transparent text-[#536c72] hover:text-[#162d34]"
                     }`}
                   >
                     Pricing Change Log
@@ -104,16 +104,16 @@ export default function HospitalDetailDialog({
             <div className="space-y-4 text-xs">
               {detailTab === "info" && (
                 <div className="space-y-4">
-                  <div className="grid grid-cols-2 gap-3 bg-slate-50 dark:bg-slate-900 p-4 rounded-xl">
+                  <div className="grid grid-cols-2 gap-3 bg-[#faf7f0]/70 dark:bg-slate-900 p-4 rounded-xl">
                     <div>
-                      <span className="text-slate-400">Registration ID:</span>{" "}
-                      <span className="font-semibold text-slate-800 dark:text-slate-200">
+                      <span className="text-[#536c72]">Registration ID:</span>{" "}
+                      <span className="font-semibold text-[#162d34] dark:text-slate-200">
                         {selectedHospital.registrationNumber}
                       </span>
                     </div>
                     <div>
                       <div className="flex items-center justify-between mb-0.5">
-                        <span className="text-slate-400">Treating Doctors:</span>
+                        <span className="text-[#536c72]">Treating Doctors:</span>
                         {isAdmin && (
                           <button
                             type="button"
@@ -127,7 +127,7 @@ export default function HospitalDetailDialog({
                           </button>
                         )}
                       </div>
-                      <span className="font-semibold text-slate-800 dark:text-slate-200">
+                      <span className="font-semibold text-[#162d34] dark:text-slate-200">
                         {selectedHospital.doctors && selectedHospital.doctors.length > 0
                           ? selectedHospital.doctors
                               .map((d: any) => (typeof d === "string" ? d : d.name))
@@ -136,13 +136,13 @@ export default function HospitalDetailDialog({
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-400">Default Pickup / OPU:</span>{" "}
-                      <span className="font-semibold text-slate-800 dark:text-slate-200">
+                      <span className="text-[#536c72]">Default Pickup / OPU:</span>{" "}
+                      <span className="font-semibold text-[#162d34] dark:text-slate-200">
                         {selectedHospital.pickupLocation || selectedHospital.city || "—"}
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-400">Tax Invoice:</span>{" "}
+                      <span className="text-[#536c72]">Tax Invoice:</span>{" "}
                       <span
                         className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                           selectedHospital.wantInvoice !== false
@@ -154,32 +154,32 @@ export default function HospitalDetailDialog({
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-400">Standard TDS Rate:</span>{" "}
+                      <span className="text-[#536c72]">Standard TDS Rate:</span>{" "}
                       <span className="font-bold font-mono text-orange-600">
                         {selectedHospital.tdsPercentage ?? 2}%
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-400">GST Number:</span>{" "}
+                      <span className="text-[#536c72]">GST Number:</span>{" "}
                       <span className="font-mono">{selectedHospital.gstNumber || "—"}</span>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <h4 className="font-bold text-slate-700 dark:text-slate-300 border-b pb-0.5">
+                      <h4 className="font-bold text-[#1d3840] dark:text-slate-300 border-b pb-0.5">
                         Contact Details
                       </h4>
                       <div>
-                        <span className="text-slate-400">Person:</span>{" "}
+                        <span className="text-[#536c72]">Person:</span>{" "}
                         <span className="font-semibold">{selectedHospital.contactPerson}</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <Mail className="w-3.5 h-3.5 text-slate-400" />{" "}
+                        <Mail className="w-3.5 h-3.5 text-[#536c72]" />{" "}
                         <span>{selectedHospital.email}</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <Phone className="w-3.5 h-3.5 text-slate-400" />{" "}
+                        <Phone className="w-3.5 h-3.5 text-[#536c72]" />{" "}
                         <span>{selectedHospital.mobileNumber}</span>
                       </div>
                       {selectedHospital.emergencyNumber && (
@@ -189,11 +189,11 @@ export default function HospitalDetailDialog({
                       )}
                     </div>
                     <div className="space-y-2">
-                      <h4 className="font-bold text-slate-700 dark:text-slate-300 border-b pb-0.5">
+                      <h4 className="font-bold text-[#1d3840] dark:text-slate-300 border-b pb-0.5">
                         Address Location
                       </h4>
                       <div className="flex gap-1.5">
-                        <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                        <MapPin className="w-4 h-4 text-[#536c72] shrink-0 mt-0.5" />
                         <div>
                           <div>{selectedHospital.addressLine1}</div>
                           {selectedHospital.addressLine2 && (
@@ -203,7 +203,7 @@ export default function HospitalDetailDialog({
                             {selectedHospital.city}, {selectedHospital.state} -{" "}
                             {selectedHospital.pincode}
                           </div>
-                          <div className="text-[10px] text-slate-400">
+                          <div className="text-[10px] text-[#536c72]">
                             {selectedHospital.country}
                           </div>
                         </div>
@@ -213,7 +213,7 @@ export default function HospitalDetailDialog({
 
                   <div className="grid grid-cols-1 gap-4 pt-2 border-t dark:border-slate-800">
                     <div className="space-y-1">
-                      <div className="font-bold text-slate-700 dark:text-slate-300">
+                      <div className="font-bold text-[#1d3840] dark:text-slate-300">
                         Specializations:
                       </div>
                       <div className="flex flex-wrap gap-1">
@@ -235,10 +235,10 @@ export default function HospitalDetailDialog({
                 <div className="space-y-4">
                   <div className="flex items-center justify-between pb-2 border-b dark:border-slate-800">
                     <div>
-                      <div className="font-bold text-slate-900 dark:text-white">
+                      <div className="font-bold text-[#162d34] dark:text-white">
                         Active Branches &amp; IVF Centers
                       </div>
-                      <div className="text-[10px] text-slate-400">
+                      <div className="text-[10px] text-[#536c72]">
                         Network centers associated with {selectedHospital.name}
                       </div>
                     </div>
@@ -253,12 +253,12 @@ export default function HospitalDetailDialog({
                   </div>
 
                   {!selectedHospital.branches || selectedHospital.branches.length === 0 ? (
-                    <div className="text-center py-8 px-4 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30">
-                      <GitBranch className="w-8 h-8 text-slate-400 mx-auto mb-2" />
-                      <div className="font-semibold text-slate-700 dark:text-slate-300">
+                    <div className="text-center py-8 px-4 rounded-xl border border-dashed border-[#1d3840]/12 dark:border-slate-800 bg-[#faf7f0]/70 dark:bg-slate-900/30">
+                      <GitBranch className="w-8 h-8 text-[#536c72] mx-auto mb-2" />
+                      <div className="font-semibold text-[#1d3840] dark:text-slate-300">
                         Single Location Center
                       </div>
-                      <div className="text-[11px] text-slate-400 max-w-xs mx-auto mt-0.5">
+                      <div className="text-[11px] text-[#536c72] max-w-xs mx-auto mt-0.5">
                         This clinic currently has no additional branches registered.
                       </div>
                       <Button
@@ -279,16 +279,16 @@ export default function HospitalDetailDialog({
                           className={`p-3 rounded-xl border ${
                             b.isMainBranch
                               ? "bg-teal-50/40 dark:bg-teal-950/20 border-teal-300 dark:border-teal-800"
-                              : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                              : "bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800"
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
-                              <span className="font-bold text-slate-800 dark:text-slate-200 text-xs">
+                              <span className="font-bold text-[#162d34] dark:text-slate-200 text-xs">
                                 {b.branchName}
                               </span>
                               {b.branchCode && (
-                                <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600">
+                                <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-[#edf5f2] dark:bg-slate-800 text-[#41595f]">
                                   {b.branchCode}
                                 </span>
                               )}
@@ -312,14 +312,14 @@ export default function HospitalDetailDialog({
                               className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full ${
                                 b.status === "ACTIVE"
                                   ? "bg-emerald-100 text-emerald-700"
-                                  : "bg-slate-100 text-slate-500"
+                                  : "bg-[#edf5f2] text-[#536c72]"
                               }`}
                             >
                               {b.status || "ACTIVE"}
                             </span>
                           </div>
 
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 text-[11px] text-slate-600 dark:text-slate-400">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 text-[11px] text-[#41595f] dark:text-[#536c72]">
                             {(b.doctors && b.doctors.length > 0) || b.doctorName ? (
                               <div className="flex items-center gap-1.5 flex-wrap">
                                 <Stethoscope className="w-3 h-3 text-teal-600 shrink-0" />
@@ -347,7 +347,7 @@ export default function HospitalDetailDialog({
                                 )}
                               </div>
                             ) : isAdmin ? (
-                              <div className="flex items-center gap-1.5 text-slate-400">
+                              <div className="flex items-center gap-1.5 text-[#536c72]">
                                 <Stethoscope className="w-3 h-3 text-slate-300 shrink-0" />
                                 <span>No treating doctor assigned</span>
                                 <button
@@ -367,7 +367,7 @@ export default function HospitalDetailDialog({
                             ) : null}
                             {(b.contactPerson || b.mobileNumber) && (
                               <div className="flex items-center gap-1.5">
-                                <Phone className="w-3 h-3 text-slate-400 shrink-0" />
+                                <Phone className="w-3 h-3 text-[#536c72] shrink-0" />
                                 <span>
                                   {b.contactPerson ? `${b.contactPerson}: ` : ""}
                                   {b.mobileNumber || "—"}
@@ -376,7 +376,7 @@ export default function HospitalDetailDialog({
                             )}
                             {(b.city || b.state) && (
                               <div className="flex items-center gap-1.5 sm:col-span-2">
-                                <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
+                                <MapPin className="w-3 h-3 text-[#536c72] shrink-0" />
                                 <span>
                                   {[b.addressLine1, b.city, b.state, b.pincode]
                                     .filter(Boolean)
@@ -403,7 +403,7 @@ export default function HospitalDetailDialog({
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div className="p-2.5 bg-white dark:bg-slate-800 rounded-lg border border-teal-50 shadow-xs">
-                        <div className="text-[10px] text-slate-400 uppercase font-bold">
+                        <div className="text-[10px] text-[#536c72] uppercase font-bold">
                           Normal Deal
                         </div>
                         <div className="text-base font-bold text-teal-700 font-mono">
@@ -416,7 +416,7 @@ export default function HospitalDetailDialog({
                         </div>
                       </div>
                       <div className="p-2.5 bg-white dark:bg-slate-800 rounded-lg border border-teal-50 shadow-xs">
-                        <div className="text-[10px] text-slate-400 uppercase font-bold">
+                        <div className="text-[10px] text-[#536c72] uppercase font-bold">
                           Profile Deal
                         </div>
                         <div className="text-base font-bold text-purple-700 font-mono">
@@ -440,7 +440,7 @@ export default function HospitalDetailDialog({
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div className="p-2.5 bg-white dark:bg-slate-800 rounded-lg border border-blue-50 shadow-xs">
-                        <div className="text-[10px] text-slate-400 uppercase font-bold">
+                        <div className="text-[10px] text-[#536c72] uppercase font-bold">
                           Normal Deal
                         </div>
                         <div className="text-base font-bold text-blue-700 font-mono">
@@ -448,7 +448,7 @@ export default function HospitalDetailDialog({
                         </div>
                       </div>
                       <div className="p-2.5 bg-white dark:bg-slate-800 rounded-lg border border-blue-50 shadow-xs">
-                        <div className="text-[10px] text-slate-400 uppercase font-bold">
+                        <div className="text-[10px] text-[#536c72] uppercase font-bold">
                           Profile Deal
                         </div>
                         <div className="text-base font-bold text-purple-700 font-mono">
@@ -461,21 +461,21 @@ export default function HospitalDetailDialog({
                     </div>
                   </div>
 
-                  <div className="p-3.5 bg-slate-50 dark:bg-slate-900 rounded-xl border space-y-2">
-                    <div className="font-bold text-slate-800 dark:text-slate-200">
+                  <div className="p-3.5 bg-[#faf7f0]/70 dark:bg-slate-900 rounded-xl border space-y-2">
+                    <div className="font-bold text-[#162d34] dark:text-slate-200">
                       Bank Service Charge &amp; Tax Summary
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div className="p-2.5 bg-white dark:bg-slate-800 rounded-lg border">
-                        <div className="text-[10px] text-slate-400 uppercase font-bold">
+                        <div className="text-[10px] text-[#536c72] uppercase font-bold">
                           Service Charge (SAC 999321)
                         </div>
-                        <div className="text-sm font-bold text-slate-800 dark:text-slate-200 font-mono">
+                        <div className="text-sm font-bold text-[#162d34] dark:text-slate-200 font-mono">
                           ₹{Number(selectedHospital.serviceCharge || 5000).toLocaleString()}
                         </div>
                       </div>
                       <div className="p-2.5 bg-white dark:bg-slate-800 rounded-lg border">
-                        <div className="text-[10px] text-slate-400 uppercase font-bold">
+                        <div className="text-[10px] text-[#536c72] uppercase font-bold">
                           GST Applicable (18% on SC)
                         </div>
                         <div className="text-sm font-bold text-emerald-600 font-mono">
@@ -483,7 +483,7 @@ export default function HospitalDetailDialog({
                         </div>
                       </div>
                     </div>
-                    <div className="text-[10px] text-slate-400">
+                    <div className="text-[10px] text-[#536c72]">
                       Total Service Fee with 18% GST: ₹
                       {(Number(selectedHospital.serviceCharge || 5000) * 1.18).toLocaleString()} | Standard TDS:{" "}
                       {selectedHospital.tdsPercentage ?? 2}%
@@ -495,25 +495,25 @@ export default function HospitalDetailDialog({
               {detailTab === "history" && isAdmin && (
                 <div className="space-y-2 max-h-60 overflow-y-auto">
                   {selectedHospital.pricingHistory?.length === 0 ? (
-                    <div className="text-center py-6 text-slate-400">
+                    <div className="text-center py-6 text-[#536c72]">
                       No pricing changes recorded yet.
                     </div>
                   ) : (
-                    <div className="divide-y border border-slate-100 dark:border-slate-900 rounded-xl">
+                    <div className="divide-y border border-[#1d3840]/10 dark:border-slate-900 rounded-xl">
                       {selectedHospital.pricingHistory.map((item: any, idx: number) => (
                         <div key={idx} className="p-3 flex justify-between items-center text-[10px]">
                           <div className="space-y-1">
-                            <div className="font-semibold text-slate-700 dark:text-slate-300">
+                            <div className="font-semibold text-[#1d3840] dark:text-slate-300">
                               Deal Price:{" "}
                               <span className="font-bold text-teal-600">
                                 {item.donorDealPrice} {item.currency}
                               </span>
                             </div>
-                            <div className="text-[9px] text-slate-400">
+                            <div className="text-[9px] text-[#536c72]">
                               Changed by: {item.changedBy?.name || item.changedBy?._id || "Unknown"}
                             </div>
                           </div>
-                          <div className="text-slate-400 font-mono text-right">
+                          <div className="text-[#536c72] font-mono text-right">
                             {new Date(item.changedAt).toLocaleString()}
                           </div>
                         </div>

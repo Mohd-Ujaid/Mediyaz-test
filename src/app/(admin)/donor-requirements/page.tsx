@@ -113,26 +113,28 @@ export default function AdminRequirementsDashboard() {
   };
 
   return (
-    <div className="space-y-6 select-none pb-12">
+    <div className="space-y-6 pb-12">
       
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1d3840]/12 pb-5">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="font-editorial text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#162d34]">
             Donor Matching Dashboard
           </h1>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs sm:text-sm text-[#536c72] mt-1">
             Securely manage, match, and log communication history for intended parent requirements.
           </p>
         </div>
-        <div className="flex gap-2 shrink-0">
-          <Link href="/admin/donor-requirements/reports">
-            <Button variant="outline" className="rounded-xl text-xs gap-1.5 border-primary text-primary">
-              <TrendingUp className="w-4 h-4" /> Analytical Reports
+        <div className="flex gap-2.5 shrink-0">
+          <Link href="/donor-requirements/reports">
+            <Button variant="outline">
+              <TrendingUp className="w-4 h-4 text-[#285b63]" aria-hidden="true" />
+              <span>Analytical Reports</span>
             </Button>
           </Link>
-          <Button onClick={loadData} variant="outline" className="rounded-xl text-xs gap-1.5">
-            <RefreshCw className="w-3.5 h-3.5" /> Refresh
+          <Button onClick={loadData} variant="outline">
+            <RefreshCw className="w-4 h-4 text-[#536c72]" aria-hidden="true" />
+            <span>Refresh</span>
           </Button>
         </div>
       </div>
@@ -145,29 +147,29 @@ export default function AdminRequirementsDashboard() {
           { label: "Pending Coordination", value: stats.pendingRequests, icon: AlertCircle, color: "text-amber-600 bg-amber-50" },
           { label: "Successfully Matched", value: stats.matchedRequests, icon: CheckCircle, color: "text-emerald-600 bg-emerald-50" }
         ].map((item, idx) => (
-          <Card key={idx} className="rounded-2xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5 shadow-xs flex items-center gap-4">
+          <Card key={idx} className="rounded-2xl border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5 shadow-xs flex items-center gap-4">
             <div className={`p-3 rounded-xl ${item.color}`}>
               <item.icon className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">{item.label}</div>
-              <div className="text-2xl font-black text-slate-900 dark:text-white">{item.value}</div>
+              <div className="text-[10px] font-semibold text-[#536c72] uppercase tracking-wider">{item.label}</div>
+              <div className="text-2xl font-bold text-[#162d34] dark:text-white">{item.value}</div>
             </div>
           </Card>
         ))}
       </div>
 
       {/* Search and Filters Drawer */}
-      <Card className="rounded-2xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
+      <Card className="rounded-2xl border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
         <CardContent className="p-5 space-y-4">
           <form onSubmit={handleSearchSubmit} className="flex gap-2">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+              <Search className="absolute left-3 top-3 w-4 h-4 text-[#536c72]" />
               <Input 
                 placeholder="Search patient requests by Name, Email, or Phone..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="pl-9 rounded-xl h-10 px-3 text-xs bg-slate-50/50 dark:bg-slate-950/50"
+                className="pl-9 rounded-xl h-10 px-3 text-xs bg-[#faf7f0]/70 dark:bg-slate-950/50"
               />
             </div>
             <Button type="submit" className="rounded-xl h-10 px-4 bg-primary text-white hover:bg-teal-700 text-xs font-bold gap-1 cursor-pointer">
@@ -177,11 +179,11 @@ export default function AdminRequirementsDashboard() {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-2 text-xs">
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-slate-450 uppercase">Looking For</label>
+              <label className="text-[10px] font-bold text-[#536c72] uppercase">Looking For</label>
               <select 
                 value={lookingFor}
                 onChange={(e) => setLookingFor(e.target.value)}
-                className="w-full h-9 px-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 text-[11px]"
+                className="w-full h-9 px-2 rounded-lg border border-[#1d3840]/12 dark:border-slate-800 bg-[#faf7f0]/70 dark:bg-slate-950/50 text-[11px]"
               >
                 <option value="">All Types</option>
                 <option value="sperm">Sperm Donor</option>
@@ -191,11 +193,11 @@ export default function AdminRequirementsDashboard() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-slate-450 uppercase">Status Workflow</label>
+              <label className="text-[10px] font-bold text-[#536c72] uppercase">Status Workflow</label>
               <select 
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="w-full h-9 px-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 text-[11px]"
+                className="w-full h-9 px-2 rounded-lg border border-[#1d3840]/12 dark:border-slate-800 bg-[#faf7f0]/70 dark:bg-slate-950/50 text-[11px]"
               >
                 <option value="">All Statuses</option>
                 <option value="New">New</option>
@@ -212,11 +214,11 @@ export default function AdminRequirementsDashboard() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-slate-450 uppercase">Priority</label>
+              <label className="text-[10px] font-bold text-[#536c72] uppercase">Priority</label>
               <select 
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
-                className="w-full h-9 px-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 text-[11px]"
+                className="w-full h-9 px-2 rounded-lg border border-[#1d3840]/12 dark:border-slate-800 bg-[#faf7f0]/70 dark:bg-slate-950/50 text-[11px]"
               >
                 <option value="">All Priorities</option>
                 <option value="Low">Low</option>
@@ -227,11 +229,11 @@ export default function AdminRequirementsDashboard() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-slate-450 uppercase">Blood Group</label>
+              <label className="text-[10px] font-bold text-[#536c72] uppercase">Blood Group</label>
               <select 
                 value={bloodGroup}
                 onChange={(e) => setBloodGroup(e.target.value)}
-                className="w-full h-9 px-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 text-[11px]"
+                className="w-full h-9 px-2 rounded-lg border border-[#1d3840]/12 dark:border-slate-800 bg-[#faf7f0]/70 dark:bg-slate-950/50 text-[11px]"
               >
                 <option value="">All Groups</option>
                 {BLOOD_GROUPS.map((bg) => <option key={bg} value={bg}>{bg}</option>)}
@@ -239,11 +241,11 @@ export default function AdminRequirementsDashboard() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-slate-450 uppercase">Coordinator</label>
+              <label className="text-[10px] font-bold text-[#536c72] uppercase">Coordinator</label>
               <select 
                 value={assignedStaff}
                 onChange={(e) => setAssignedStaff(e.target.value)}
-                className="w-full h-9 px-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 text-[11px]"
+                className="w-full h-9 px-2 rounded-lg border border-[#1d3840]/12 dark:border-slate-800 bg-[#faf7f0]/70 dark:bg-slate-950/50 text-[11px]"
               >
                 <option value="">All Staff</option>
                 <option value="unassigned">Unassigned</option>
@@ -255,7 +257,7 @@ export default function AdminRequirementsDashboard() {
               <Button 
                 onClick={handleClearFilters} 
                 variant="ghost" 
-                className="w-full h-9 text-[11px] rounded-lg text-slate-550 border border-slate-200/60 dark:border-slate-800 hover:bg-slate-50"
+                className="w-full h-9 text-[11px] rounded-lg text-[#536c72] border border-[#1d3840]/12 dark:border-slate-800 hover:bg-[#faf7f0]/70"
               >
                 Clear Filters
               </Button>
@@ -265,11 +267,11 @@ export default function AdminRequirementsDashboard() {
       </Card>
 
       {/* Requests Data Table */}
-      <Card className="rounded-2xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
+      <Card className="rounded-2xl border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b bg-slate-50 dark:bg-slate-900 text-slate-500 font-bold uppercase tracking-wider text-[10px]">
+              <tr className="border-b bg-[#faf7f0]/70 dark:bg-slate-900 text-[#536c72] font-bold uppercase tracking-wider text-[10px]">
                 <th className="py-3.5 px-6">Patient details</th>
                 <th className="py-3.5 px-4">Requirement</th>
                 <th className="py-3.5 px-4">Date submitted</th>
@@ -282,7 +284,7 @@ export default function AdminRequirementsDashboard() {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-slate-500 font-medium">
+                  <td colSpan={7} className="py-12 text-center text-[#536c72] font-medium">
                     <Loader2 className="w-6 h-6 animate-spin text-primary mx-auto mb-2" />
                     Connecting to MongoDB secure datastore...
                   </td>
@@ -291,26 +293,26 @@ export default function AdminRequirementsDashboard() {
                 requirements.map((req, idx) => (
                   <tr 
                     key={req._id} 
-                    className={`border-b border-slate-100 dark:border-slate-850 hover:bg-slate-50/50 dark:hover:bg-slate-950/20 transition-all ${
-                      idx % 2 === 1 ? "bg-slate-50/20" : ""
+                    className={`border-b border-[#1d3840]/10 dark:border-slate-800 hover:bg-[#faf7f0]/70 dark:hover:bg-slate-950/20 transition-all ${
+                      idx % 2 === 1 ? "bg-[#edf5f2]" : ""
                     }`}
                   >
                     <td className="py-4 px-6 space-y-0.5">
-                      <div className="font-bold text-slate-900 dark:text-white">{req.personalDetails.fullName}</div>
-                      <div className="text-[10px] text-slate-500">{req.personalDetails.email} | {req.personalDetails.phone}</div>
-                      <div className="text-[9px] font-mono text-slate-400">ID: {req._id}</div>
+                      <div className="font-bold text-[#162d34] dark:text-white">{req.personalDetails.fullName}</div>
+                      <div className="text-[10px] text-[#536c72]">{req.personalDetails.email} | {req.personalDetails.phone}</div>
+                      <div className="text-[9px] font-mono text-[#536c72]">ID: {req._id}</div>
                     </td>
                     <td className="py-4 px-4 space-y-1">
                       <span className="inline-block text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-primary/10 text-primary">
                         {req.treatmentRequirement.lookingFor} Donor
                       </span>
-                      <div className="text-[10px] text-slate-500 font-semibold">{req.treatmentRequirement.purpose.toUpperCase()} Cycle</div>
+                      <div className="text-[10px] text-[#536c72] font-semibold">{req.treatmentRequirement.purpose.toUpperCase()} Cycle</div>
                     </td>
-                    <td className="py-4 px-4 text-slate-650">
+                    <td className="py-4 px-4 text-[#41595f]">
                       {new Date(req.createdAt).toLocaleDateString()}
-                      <span className="block text-[10px] text-slate-400">{new Date(req.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                      <span className="block text-[10px] text-[#536c72]">{new Date(req.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
                     </td>
-                    <td className="py-4 px-4 font-semibold text-slate-700 dark:text-slate-350">
+                    <td className="py-4 px-4 font-semibold text-[#1d3840] dark:text-slate-300">
                       {req.assignedStaff?.name || (
                         <span className="text-amber-600 text-[10px] font-bold bg-amber-50 px-2 py-0.5 rounded-md">UNASSIGNED</span>
                       )}
@@ -321,7 +323,7 @@ export default function AdminRequirementsDashboard() {
                           ? "bg-red-100 text-red-700" 
                           : req.priority === "High" 
                             ? "bg-amber-100 text-amber-700" 
-                            : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
+                            : "bg-[#edf5f2] text-[#41595f] dark:bg-slate-800 dark:text-[#536c72]"
                       }`}>
                         {req.priority}
                       </span>
@@ -331,7 +333,7 @@ export default function AdminRequirementsDashboard() {
                         req.status === "Matched" || req.status === "Completed"
                           ? "bg-emerald-100 text-emerald-700"
                           : req.status === "Rejected" || req.status === "Closed"
-                            ? "bg-red-100 text-red-750"
+                            ? "bg-red-100 text-[#c53b2c]"
                             : "bg-secondary/15 text-secondary-foreground"
                       }`}>
                         {req.status}
@@ -345,7 +347,7 @@ export default function AdminRequirementsDashboard() {
                               <Button
                                 size="sm"
                                 variant="ghost"
-                                className="h-8 w-8 p-0 rounded-lg text-slate-500 hover:text-foreground hover:bg-slate-100 dark:hover:bg-slate-800"
+                                className="h-8 w-8 p-0 rounded-lg text-[#536c72] hover:text-foreground hover:bg-[#edf5f2] dark:hover:bg-slate-800"
                                 title="Actions"
                               >
                                 <MoreHorizontal className="w-4 h-4" />
@@ -356,7 +358,7 @@ export default function AdminRequirementsDashboard() {
                             <DropdownMenuItem
                               render={
                                 <Link
-                                  href={`/admin/donor-requirements/${req._id}`}
+                                  href={`/donor-requirements/${req._id}`}
                                   className="flex items-center gap-2 text-xs font-semibold py-2 w-full cursor-pointer"
                                 >
                                   <Eye className="w-4 h-4 text-teal-600" />
@@ -372,7 +374,7 @@ export default function AdminRequirementsDashboard() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-slate-500 font-medium space-y-2">
+                  <td colSpan={7} className="py-12 text-center text-[#536c72] font-medium space-y-2">
                     <AlertCircle className="w-8 h-8 text-slate-300 mx-auto" />
                     <div>No patient matching requests found in the MongoDB datastore.</div>
                   </td>

@@ -52,7 +52,7 @@ export function StepProgress({ currentStep, completedSteps, onStepClick, donorTy
                       ? `${accent === "rose" ? "bg-rose-500 border-rose-500" : "bg-teal-500 border-teal-500"} text-white`
                       : isCurrent
                       ? `${accent === "rose" ? "bg-rose-500 border-rose-500 shadow-md shadow-rose-500/20" : "bg-teal-500 border-teal-500 border-2 shadow-md shadow-teal-500/20"} text-white`
-                      : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-400"
+                      : "bg-white dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-700 text-[#536c72]"
                   )}
                 >
                   {isCompleted ? <CheckCircle2 className="w-4 h-4" /> : step}
@@ -63,8 +63,8 @@ export function StepProgress({ currentStep, completedSteps, onStepClick, donorTy
                     isCurrent
                       ? `${accent === "rose" ? "text-rose-600" : "text-teal-600"}`
                       : isCompleted
-                      ? "text-slate-600 dark:text-slate-400"
-                      : "text-slate-400"
+                      ? "text-[#41595f] dark:text-[#536c72]"
+                      : "text-[#536c72]"
                   )}
                 >
                   {label}
@@ -81,7 +81,7 @@ export function StepProgress({ currentStep, completedSteps, onStepClick, donorTy
           <span className={cn("text-xs font-bold", accent === "rose" ? "text-rose-600" : "text-teal-600")}>
             Step {currentStep} of {STEP_LABELS.length}
           </span>
-          <span className="text-xs text-slate-500 font-medium">
+          <span className="text-xs text-[#536c72] font-medium">
             {STEP_LABELS[currentStep - 1] || "Review"}
           </span>
         </div>

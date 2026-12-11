@@ -575,8 +575,8 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-4">
-        <Loader2 className="w-12 h-12 text-slate-400 animate-spin" />
-        <p className="text-sm font-semibold text-slate-500">Initializing donor registry portal...</p>
+        <Loader2 className="w-12 h-12 text-[#536c72] animate-spin" />
+        <p className="text-sm font-semibold text-[#536c72]">Initializing donor registry portal...</p>
       </div>
     );
   }
@@ -584,25 +584,25 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
   if (isBlocked) {
     return (
       <div className="container mx-auto px-4 py-12 max-w-2xl">
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 md:p-10 shadow-lg space-y-8">
+        <div className="rounded-2xl border border-[#1d3840]/12 bg-white p-8 md:p-10 shadow-lg space-y-8">
           
           <div className="text-center space-y-3">
             <div className="mx-auto w-12 h-12 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center shadow-sm">
               <Lock className="w-6 h-6 animate-pulse" />
             </div>
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">
+            <h2 className="text-2xl font-extrabold tracking-tight text-[#162d34]">
               Registration Access Restricted
             </h2>
-            <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
+            <p className="text-xs text-[#536c72] max-w-md mx-auto leading-relaxed">
               {blockReason}
             </p>
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-2">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#536c72] border-b border-[#1d3840]/10 pb-2">
               Required Onboarding Workflow
             </h3>
-            <div className="space-y-3 text-xs pl-2 border-l border-slate-100">
+            <div className="space-y-3 text-xs pl-2 border-l border-[#1d3840]/10">
               {[
                 { label: "1. Submit Pre-Screening Inquiry", desc: "Submit an online form with basic medical & contact details." },
                 { label: "2. Clinic Evaluation", desc: "Our specialist embryologists and coordinators review your records." },
@@ -611,16 +611,16 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
               ].map((step, idx) => (
                 <div key={idx} className="relative pl-4 space-y-0.5">
                   <div className="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-slate-200" />
-                  <div className="font-bold text-slate-800">{step.label}</div>
-                  <div className="text-[11px] text-slate-400">{step.desc}</div>
+                  <div className="font-bold text-[#162d34]">{step.label}</div>
+                  <div className="text-[11px] text-[#536c72]">{step.desc}</div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-100 space-y-4">
+          <div className="pt-4 border-t border-[#1d3840]/10 space-y-4">
             <div className="flex flex-col gap-2">
-              <label className="text-xs font-semibold text-slate-700">
+              <label className="text-xs font-semibold text-[#1d3840]">
                 Choose a Donor Program:
               </label>
               <div className="grid grid-cols-2 gap-3">
@@ -630,7 +630,7 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
                   className={`py-2 px-3 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                     selectedInquiryType === "sperm"
                       ? "bg-teal-500/10 border-teal-500 text-teal-700"
-                      : "border-slate-200 bg-transparent text-slate-500"
+                      : "border-[#1d3840]/12 bg-transparent text-[#536c72]"
                   }`}
                 >
                   Sperm Donor
@@ -641,7 +641,7 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
                   className={`py-2 px-3 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                     selectedInquiryType === "egg"
                       ? "bg-rose-500/10 border-rose-500 text-rose-700"
-                      : "border-slate-200 bg-transparent text-slate-500"
+                      : "border-[#1d3840]/12 bg-transparent text-[#536c72]"
                   }`}
                 >
                   Egg Donor
@@ -655,8 +655,8 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
               </Button>
             </Link>
 
-            <div className="pt-4 border-t border-slate-100 space-y-3 text-left">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <div className="pt-4 border-t border-[#1d3840]/10 space-y-3 text-left">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#536c72]">
                 Already have a Registration ID?
               </h3>
               <div className="flex gap-2">
@@ -665,7 +665,7 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
                   placeholder="e.g. MED-SD-2026-123456"
                   value={manualRegId}
                   onChange={(e) => setManualRegId(e.target.value.trim())}
-                  className="flex-1 h-9 px-3 rounded-[10px] border border-slate-200 bg-white text-xs focus:outline-none focus:ring-1 focus:ring-teal-500"
+                  className="flex-1 h-9 px-3 rounded-[10px] border border-[#1d3840]/12 bg-white text-xs focus:outline-none focus:ring-1 focus:ring-teal-500"
                 />
                 <Button
                   type="button"
@@ -686,7 +686,7 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
             </div>
 
             <Link href="/" className="block w-full">
-              <Button variant="outline" className="w-full rounded-[10px] h-10 text-xs font-medium border-slate-200 hover:bg-slate-50:bg-slate-905 flex items-center justify-center gap-1">
+              <Button variant="outline" className="w-full rounded-[10px] h-10 text-xs font-medium border-[#1d3840]/12 hover:bg-[#faf7f0]/70:bg-slate-905 flex items-center justify-center gap-1">
                 Return to Home Page
               </Button>
             </Link>
@@ -702,17 +702,17 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
 
     return (
       <div className="container mx-auto px-4 py-12 max-w-md animate-in fade-in duration-350">
-        <div className="rounded-2xl border border-slate-200 bg-white shadow-xl overflow-hidden">
+        <div className="rounded-2xl border border-[#1d3840]/12 bg-white shadow-xl overflow-hidden">
 
           {/* Header */}
-          <div className="text-center space-y-2 px-8 pt-8 pb-6 border-b border-slate-100">
+          <div className="text-center space-y-2 px-8 pt-8 pb-6 border-b border-[#1d3840]/10">
             <div className="mx-auto w-12 h-12 rounded-xl bg-teal-500/10 text-teal-600 flex items-center justify-center shadow-sm">
               <ShieldCheck className="w-6 h-6" />
             </div>
-            <h2 className="text-xl font-bold tracking-tight text-slate-900">
+            <h2 className="text-xl font-bold tracking-tight text-[#162d34]">
               {donorType === "egg" ? "Egg Donor" : "Sperm Donor"} Registration
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#536c72]">
               Identity & Security Verification
             </p>
           </div>
@@ -728,7 +728,7 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
 
               {/* Aadhaar */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-700">12-Digit Aadhaar Number *</label>
+                <label className="text-xs font-bold text-[#1d3840]">12-Digit Aadhaar Number *</label>
                 <input
                   type="text"
                   placeholder="Enter 12-digit Aadhaar"
@@ -736,14 +736,14 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
                   disabled={otpSent || otpLoading}
                   value={aadhaarInput}
                   onChange={(e) => setAadhaarInput(e.target.value.replace(/[^0-9]/g, ""))}
-                  className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs font-mono tracking-wider focus:outline-none focus:ring-1 focus:ring-teal-500 focus:border-teal-500 text-slate-900"
+                  className="w-full h-10 px-3 rounded-xl border border-[#1d3840]/12 bg-white text-xs font-mono tracking-wider focus:outline-none focus:ring-1 focus:ring-teal-500 focus:border-teal-500 text-[#162d34]"
                 />
               </div>
 
               {/* Phone */}
               <div className="space-y-1.5">
                 <div className="flex justify-between items-center">
-                  <label className="text-xs font-bold text-slate-700">WhatsApp Mobile Number *</label>
+                  <label className="text-xs font-bold text-[#1d3840]">WhatsApp Mobile Number *</label>
                   {otpSent && (
                     <button
                       type="button"
@@ -761,7 +761,7 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
                   disabled={otpSent || otpLoading}
                   value={phoneInput}
                   onChange={(e) => setPhoneInput(e.target.value.replace(/[^0-9+]/g, ""))}
-                  className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs font-mono tracking-wider focus:outline-none focus:ring-1 focus:ring-teal-500 focus:border-teal-500 text-slate-900"
+                  className="w-full h-10 px-3 rounded-xl border border-[#1d3840]/12 bg-white text-xs font-mono tracking-wider focus:outline-none focus:ring-1 focus:ring-teal-500 focus:border-teal-500 text-[#162d34]"
                 />
               </div>
 
@@ -769,8 +769,8 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
               {donorType === "egg" && (
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center">
-                    <label className="text-xs font-bold text-slate-700">Agent Code</label>
-                    <span className="text-[10px] text-slate-400 font-normal">(Optional - leave blank if direct)</span>
+                    <label className="text-xs font-bold text-[#1d3840]">Agent Code</label>
+                    <span className="text-[10px] text-[#536c72] font-normal">(Optional - leave blank if direct)</span>
                   </div>
                   <input
                     type="text"
@@ -783,7 +783,7 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
                       setAgentCodeInput(val);
                       store.setAgentCode(val);
                     }}
-                    className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs font-mono tracking-wider focus:outline-none focus:ring-1 focus:ring-teal-500 focus:border-teal-500 text-slate-900 uppercase placeholder:normal-case"
+                    className="w-full h-10 px-3 rounded-xl border border-[#1d3840]/12 bg-white text-xs font-mono tracking-wider focus:outline-none focus:ring-1 focus:ring-teal-500 focus:border-teal-500 text-[#162d34] uppercase placeholder:normal-case"
                   />
                   {agentCodeInput && (
                     <p className="text-[10px] text-teal-600 font-medium">
@@ -797,7 +797,7 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
               {otpSent && (
                 <div className="space-y-1.5 animate-in fade-in slide-in-from-bottom-2 duration-200">
                   <div className="flex justify-between items-center">
-                    <label className="text-xs font-bold text-slate-700">6-Digit WhatsApp OTP *</label>
+                    <label className="text-xs font-bold text-[#1d3840]">6-Digit WhatsApp OTP *</label>
                     <div className="flex items-center gap-1.5">
                       <span className="text-[10px] text-teal-600 font-semibold truncate max-w-[140px]">Sent to +91 {phoneInput}</span>
                       <button
@@ -816,7 +816,7 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
                      disabled={otpLoading}
                      value={otpInput}
                      onChange={(e) => setOtpInput(e.target.value.replace(/[^0-9]/g, ""))}
-                     className="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-base font-mono tracking-widest text-center focus:outline-none focus:ring-1 focus:ring-teal-500 focus:border-teal-500 text-slate-900"
+                     className="w-full h-11 px-3 rounded-xl border border-[#1d3840]/12 bg-white text-base font-mono tracking-widest text-center focus:outline-none focus:ring-1 focus:ring-teal-500 focus:border-teal-500 text-[#162d34]"
                   />
                 </div>
               )}
@@ -849,12 +849,12 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
                     <button
                       type="button"
                       onClick={() => { setOtpSent(false); setOtpInput(""); setOtpError(""); }}
-                      className="text-[11px] font-semibold text-slate-500 hover:text-slate-700 hover:underline cursor-pointer"
+                      className="text-[11px] font-semibold text-[#536c72] hover:text-[#1d3840] hover:underline cursor-pointer"
                     >
                       ← Change Details
                     </button>
                     {resendCountdown > 0 ? (
-                      <span className="text-[11px] font-semibold text-slate-400">Resend in {resendCountdown}s</span>
+                      <span className="text-[11px] font-semibold text-[#536c72]">Resend in {resendCountdown}s</span>
                     ) : (
                       <button
                         type="button"
@@ -868,7 +868,7 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
                   </div>
                 </div>
               )}
-              <p className="text-center text-[10px] text-slate-450 leading-relaxed pt-3 border-t border-slate-100">
+              <p className="text-center text-[10px] text-[#536c72] leading-relaxed pt-3 border-t border-[#1d3840]/10">
                 Please ensure your Aadhaar card and verified mobile number match.
               </p>
             </div>
@@ -881,7 +881,7 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
   return (
     <div className="container mx-auto px-4 py-8 max-w-5xl">
       {/* Step Progress Tracker */}
-      <div className="bg-white border border-slate-250/60 p-4 rounded-xl shadow-xs flex justify-between items-center text-xs font-semibold text-slate-500 max-w-xl mx-auto w-full mb-6">
+      <div className="bg-white border border-[#1d3840]/15 p-4 rounded-xl shadow-xs flex justify-between items-center text-xs font-semibold text-[#536c72] max-w-xl mx-auto w-full mb-6">
         {[
           { num: 1, label: "Fill Information" },
           { num: 2, label: "Upload Documents" },
@@ -893,11 +893,11 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
                 ? "bg-teal-500/20 text-teal-600 font-extrabold border border-teal-550" 
                 : registrationStep > hdr.num 
                   ? "bg-emerald-600 text-white font-bold" 
-                  : "bg-slate-100 text-slate-400"
+                  : "bg-[#edf5f2] text-[#536c72]"
             }`}>
               {registrationStep > hdr.num ? "✓" : hdr.num}
             </span>
-            <span className={`inline text-[11px] ${registrationStep === hdr.num ? "text-slate-900 font-bold" : "text-slate-400"}`}>
+            <span className={`inline text-[11px] ${registrationStep === hdr.num ? "text-[#162d34] font-bold" : "text-[#536c72]"}`}>
               {hdr.label}
             </span>
             {hdr.num < 3 && <ChevronRight className="w-3 h-3 text-slate-350 inline" />}
@@ -908,10 +908,10 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
       <div className="flex flex-col gap-6">
 
         {/* Form Body */}
-        <Card className="rounded-[10px] border-slate-200 bg-white shadow-md flex flex-col">
-          <CardHeader className="border-b border-slate-100 flex flex-row items-center justify-between py-4">
+        <Card className="rounded-[10px] border-[#1d3840]/12 bg-white shadow-md flex flex-col">
+          <CardHeader className="border-b border-[#1d3840]/10 flex flex-row items-center justify-between py-4">
             <div>
-              <CardTitle className="text-xl font-bold text-slate-900">
+              <CardTitle className="text-xl font-bold text-[#162d34]">
                 {derivedType === "egg" ? "Egg Donor Registration" : "Sperm Donor Registration"}
               </CardTitle>
               <CardDescription className="text-xs mt-0.5">
@@ -920,14 +920,14 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
             </div>
             <div className="flex items-center gap-2.5">
               {isSaving ? (
-                <span className="text-[10px] text-slate-400 flex items-center gap-1.5 h-9 px-3">
+                <span className="text-[10px] text-[#536c72] flex items-center gap-1.5 h-9 px-3">
                   <Loader2 className="w-3.5 h-3.5 animate-spin" /> Saving Progress...
                 </span>
               ) : (
                 <Button
                   variant="outline"
                   onClick={() => saveDraft()}
-                  className="rounded-xl text-xs gap-1.5 h-9 px-4 font-semibold text-slate-600 border border-slate-200 hover:bg-slate-50:bg-slate-900 transition-all shadow-sm cursor-pointer"
+                  className="rounded-xl text-xs gap-1.5 h-9 px-4 font-semibold text-[#41595f] border border-[#1d3840]/12 hover:bg-[#faf7f0]/70:bg-slate-900 transition-all shadow-sm cursor-pointer"
                   title="Manual Save"
                 >
                   <Save className="w-4 h-4" /> Save Progress
@@ -947,7 +947,7 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
                     <span className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">1</span>
                     Identity & Contact Information
                   </h3>
-                  <div className="space-y-8 bg-slate-50/50 p-6 rounded-2xl border border-border">
+                  <div className="space-y-8 bg-[#faf7f0]/70 p-6 rounded-2xl border border-border">
                     <StepPersonalInfo errors={errors} donorType={derivedType} />
                     <hr className="border-border/40" />
                     <StepContactInfo errors={errors} />
@@ -962,7 +962,7 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
                     <span className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">2</span>
                     Medical Profile & Screening Data
                   </h3>
-                  <div className="space-y-8 bg-slate-50/50 p-6 rounded-2xl border border-border">
+                  <div className="space-y-8 bg-[#faf7f0]/70 p-6 rounded-2xl border border-border">
                     <StepMedicalInfo errors={errors} />
                     <hr className="border-border/40" />
                     <StepDonorInfo errors={errors} />
@@ -980,7 +980,7 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
                     <span className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">3</span>
                     Required Documents
                   </h3>
-                  <div className="space-y-8 bg-slate-50/50 p-6 rounded-2xl border border-border">
+                  <div className="space-y-8 bg-[#faf7f0]/70 p-6 rounded-2xl border border-border">
                     {/* StepLabReports (viral markers, blood report, other reports) removed */}
                     <StepDocuments errors={errors} />
                   </div>
@@ -993,7 +993,7 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
               <div className="space-y-8 animate-in fade-in duration-200">
                 {/* Full Registration & Contract Review */}
                 <div className="space-y-3">
-                  <h3 className="text-base font-bold text-slate-800 flex items-center gap-2 uppercase tracking-wide">
+                  <h3 className="text-base font-bold text-[#162d34] flex items-center gap-2 uppercase tracking-wide">
                     <span className="w-6 h-6 rounded-full bg-teal-550/10 text-teal-600 flex items-center justify-center text-xs font-bold">3</span>
                     Review Registration & Legal Contract
                   </h3>
@@ -1013,11 +1013,11 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
 
                 {/* Section 4: Consent agreements */}
                 <div className="space-y-3">
-                  <h3 className="text-base font-bold text-slate-800 flex items-center gap-2 uppercase tracking-wide">
+                  <h3 className="text-base font-bold text-[#162d34] flex items-center gap-2 uppercase tracking-wide">
                     <span className="w-6 h-6 rounded-full bg-teal-550/10 text-teal-600 flex items-center justify-center text-xs font-bold">4</span>
                     Legal Declarations & Consent
                   </h3>
-                  <div className="space-y-8 bg-slate-50/50 p-6 rounded-2xl border border-border">
+                  <div className="space-y-8 bg-[#faf7f0]/70 p-6 rounded-2xl border border-border">
                     <StepConsent errors={errors} />
                   </div>
                 </div>
@@ -1025,7 +1025,7 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
             )}
 
             {/* Bottom Actions */}
-            <div className="border-t border-slate-100 pt-6 flex items-center justify-between">
+            <div className="border-t border-[#1d3840]/10 pt-6 flex items-center justify-between">
               {registrationStep === 1 ? (
                 <Button
                   type="button"
@@ -1043,7 +1043,7 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
                   type="button"
                   variant="outline"
                   onClick={() => setRegistrationStep((prev) => prev - 1)}
-                  className="rounded-xl text-xs gap-1.5 h-10 px-4 font-semibold text-slate-600 border border-slate-200 hover:bg-slate-50:bg-slate-900 transition-all cursor-pointer"
+                  className="rounded-xl text-xs gap-1.5 h-10 px-4 font-semibold text-[#41595f] border border-[#1d3840]/12 hover:bg-[#faf7f0]/70:bg-slate-900 transition-all cursor-pointer"
                 >
                   ← Back
                 </Button>
@@ -1055,7 +1055,7 @@ export function RegistrationWizard({ donorType, draftId }: RegistrationWizardPro
                   variant="outline"
                   onClick={() => saveDraft()}
                   disabled={isSaving}
-                  className="rounded-xl text-xs gap-1.5 h-10 px-4 text-slate-500"
+                  className="rounded-xl text-xs gap-1.5 h-10 px-4 text-[#536c72]"
                 >
                   <Save className="w-3.5 h-3.5" /> Save Progress
                 </Button>

@@ -79,11 +79,27 @@ export default function CRMReportsPage() {
     toast.success("CSV export dispatched!");
   };
 
-  const handleExportExcel = () => {
-    toast.info("Excel workbook compilation started...");
-    setTimeout(() => {
+  const handleExportExcel = async () => {
+    if (!reportData) {
+      toast.error("No report data available to export.");
+      return;
+    }
+    try {
+      const XLSX = await import("xlsx");
+      const summaryRows = [
+        { Metric: "Total Requirements", Value: reportData.summary?.total ?? 0 },
+        { Metric: "Matched", Value: reportData.summary?.matched ?? 0 },
+        { Metric: "Pending", Value: reportData.summary?.pending ?? 0 },
+        { Metric: "Conversion Rate", Value: `${reportData.summary?.conversionRate ?? 0}%` },
+      ];
+      const ws = XLSX.utils.json_to_sheet(summaryRows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Matching Telemetry");
+      XLSX.writeFile(wb, `Mediyaz_Donor_Requirements_${new Date().toISOString().split("T")[0]}.xlsx`);
       toast.success("Mediyaz Matching Workbook (.xlsx) downloaded successfully!");
-    }, 1200);
+    } catch {
+      toast.error("Failed to generate Excel workbook.");
+    }
   };
 
   const handleExportPDF = () => {
@@ -93,7 +109,7 @@ export default function CRMReportsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center text-slate-550 select-none">
+      <div className="min-h-screen bg-[#faf7f0]/70 dark:bg-slate-950 flex flex-col items-center justify-center text-[#536c72] select-none">
         <Loader2 className="w-8 h-8 animate-spin text-primary mb-2" />
         <span>Compiling matching telemetry database records...</span>
       </div>
@@ -102,8 +118,8 @@ export default function CRMReportsPage() {
 
   if (!reportData) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center text-slate-550 select-none p-6 text-center">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">Reports data unavailable</h2>
+      <div className="min-h-screen bg-[#faf7f0]/70 dark:bg-slate-950 flex flex-col items-center justify-center text-[#536c72] select-none p-6 text-center">
+        <h2 className="text-xl font-bold text-[#162d34] dark:text-white">Reports data unavailable</h2>
         <Button onClick={() => router.back()} className="mt-4 rounded-xl bg-primary text-white text-xs">
           Go Back
         </Button>
@@ -112,19 +128,24 @@ export default function CRMReportsPage() {
   }
 
   return (
-    <div className="space-y-6 select-none pb-16 print:p-0 print:bg-white print:text-black">
+    <div className="space-y-6 pb-16 print:p-0 print:bg-white print:text-black">
       
       {/* Reports Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-4 border-slate-200 dark:border-slate-800 print:hidden">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-5 border-[#1d3840]/12 print:hidden">
         <div className="flex items-center gap-3">
-          <Button variant="outline" onClick={() => router.push("/admin/donor-requirements")} className="rounded-xl p-2.5 h-10 w-10">
-            <ArrowLeft className="w-4 h-4 text-slate-650" />
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label="Back to Donor Requirements"
+            onClick={() => router.push("/donor-requirements")}
+          >
+            <ArrowLeft className="w-4 h-4 text-[#41595f]" aria-hidden="true" />
           </Button>
           <div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            <h1 className="font-editorial text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#162d34]">
               Donor Requirements Analytical Reports
             </h1>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs sm:text-sm text-[#536c72] mt-0.5">
               Aggregated conversion charts, coordinator caseloads, and referral purpose ratios.
             </p>
           </div>
@@ -146,21 +167,21 @@ export default function CRMReportsPage() {
 
       {/* CRM Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <Card className="rounded-2xl border-slate-250/60 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-1">
-          <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Requirements Managed</div>
-          <div className="text-3xl font-black text-slate-900 dark:text-white">{reportData.totalRequests}</div>
+        <Card className="rounded-2xl border-[#1d3840]/15 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-1">
+          <div className="text-[10px] font-bold text-[#536c72] uppercase tracking-wider">Total Requirements Managed</div>
+          <div className="text-3xl font-bold text-[#162d34] dark:text-white">{reportData.totalRequests}</div>
           <div className="text-[10px] text-primary font-semibold flex items-center gap-1"><Users className="w-3.5 h-3.5" /> Altruistic Matching Register</div>
         </Card>
 
-        <Card className="rounded-2xl border-slate-250/60 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-1">
-          <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Overall Conversion Speed</div>
-          <div className="text-3xl font-black text-primary">{reportData.conversionRate}%</div>
+        <Card className="rounded-2xl border-[#1d3840]/15 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-1">
+          <div className="text-[10px] font-bold text-[#536c72] uppercase tracking-wider">Overall Conversion Speed</div>
+          <div className="text-3xl font-bold text-primary">{reportData.conversionRate}%</div>
           <div className="text-[10px] text-emerald-600 font-semibold flex items-center gap-1"><Percent className="w-3.5 h-3.5" /> Successful Matched to Treatment Started Ratio</div>
         </Card>
 
-        <Card className="rounded-2xl border-slate-250/60 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-1">
-          <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Average Registry Matching Time</div>
-          <div className="text-3xl font-black text-slate-900 dark:text-white">12.5 Days</div>
+        <Card className="rounded-2xl border-[#1d3840]/15 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-1">
+          <div className="text-[10px] font-bold text-[#536c72] uppercase tracking-wider">Average Registry Matching Time</div>
+          <div className="text-3xl font-bold text-[#162d34] dark:text-white">12.5 Days</div>
           <div className="text-[10px] text-secondary font-semibold flex items-center gap-1"><CheckCircle className="w-3.5 h-3.5" /> ALT Clinical SLA standard</div>
         </Card>
       </div>
@@ -169,10 +190,10 @@ export default function CRMReportsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
         {/* Chart A: Daily Submission volumes */}
-        <Card className="rounded-2xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-3">
+        <Card className="rounded-2xl border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-3">
           <CardHeader className="p-0">
-            <CardTitle className="text-base font-bold text-slate-900 dark:text-white">Daily Matching Request Volume</CardTitle>
-            <CardDescription className="text-[11px] text-slate-450">Count of incoming requirements submitted last 15 days.</CardDescription>
+            <CardTitle className="text-base font-bold text-[#162d34] dark:text-white">Daily Matching Request Volume</CardTitle>
+            <CardDescription className="text-[11px] text-[#536c72]">Count of incoming requirements submitted last 15 days.</CardDescription>
           </CardHeader>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
@@ -188,10 +209,10 @@ export default function CRMReportsPage() {
         </Card>
 
         {/* Chart B: Treatment purpose distribution */}
-        <Card className="rounded-2xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-3">
+        <Card className="rounded-2xl border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-3">
           <CardHeader className="p-0">
-            <CardTitle className="text-base font-bold text-slate-900 dark:text-white">Case Referral Purpose distribution</CardTitle>
-            <CardDescription className="text-[11px] text-slate-450">Proportion of matching queries sorted by cycle types.</CardDescription>
+            <CardTitle className="text-base font-bold text-[#162d34] dark:text-white">Case Referral Purpose distribution</CardTitle>
+            <CardDescription className="text-[11px] text-[#536c72]">Proportion of matching queries sorted by cycle types.</CardDescription>
           </CardHeader>
           <div className="h-64 flex flex-col sm:flex-row items-center justify-center gap-4">
             <div className="h-full w-full sm:w-1/2">
@@ -221,9 +242,9 @@ export default function CRMReportsPage() {
                 <div key={item.name} className="flex justify-between items-center">
                   <div className="flex items-center gap-2">
                     <div className="w-3.5 h-3.5 rounded-full shrink-0" style={{ backgroundColor: COLORS[index % COLORS.length] }} />
-                    <span className="font-bold text-slate-650 truncate max-w-xs">{item.name}</span>
+                    <span className="font-bold text-[#41595f] truncate max-w-xs">{item.name}</span>
                   </div>
-                  <span className="font-mono text-slate-500">{item.value} Cases</span>
+                  <span className="font-mono text-[#536c72]">{item.value} Cases</span>
                 </div>
               ))}
             </div>
@@ -233,17 +254,17 @@ export default function CRMReportsPage() {
       </div>
 
       {/* Coordinator caselog Performance table */}
-      <Card className="rounded-2xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
-        <CardHeader className="p-6 border-b border-slate-100 dark:border-slate-850">
-          <CardTitle className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+      <Card className="rounded-2xl border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
+        <CardHeader className="p-6 border-b border-[#1d3840]/10 dark:border-slate-800">
+          <CardTitle className="text-base font-bold text-[#162d34] dark:text-white flex items-center gap-2">
             <Award className="w-5 h-5 text-primary" /> Coordinator Matching SLA Performance
           </CardTitle>
-          <CardDescription className="text-[11px] text-slate-450">Active matching ratios and SLA clearances by clinical coordinator staff.</CardDescription>
+          <CardDescription className="text-[11px] text-[#536c72]">Active matching ratios and SLA clearances by clinical coordinator staff.</CardDescription>
         </CardHeader>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b bg-slate-50 dark:bg-slate-900 text-slate-500 font-bold uppercase tracking-wider text-[10px]">
+              <tr className="border-b bg-[#faf7f0]/70 dark:bg-slate-900 text-[#536c72] font-bold uppercase tracking-wider text-[10px]">
                 <th className="py-3.5 px-6">Staff Coordinator</th>
                 <th className="py-3.5 px-4 text-center">Assigned Cases</th>
                 <th className="py-3.5 px-4 text-center">Matching in Progress</th>
@@ -257,22 +278,22 @@ export default function CRMReportsPage() {
                 reportData.coordinatorPerformance.map((coord: any, idx: number) => (
                   <tr 
                     key={coord.id} 
-                    className={`border-b border-slate-100 dark:border-slate-850 hover:bg-slate-50/50 dark:hover:bg-slate-950/20 transition-all ${
-                      idx % 2 === 1 ? "bg-slate-50/20" : ""
+                    className={`border-b border-[#1d3840]/10 dark:border-slate-800 hover:bg-[#faf7f0]/70 dark:hover:bg-slate-950/20 transition-all ${
+                      idx % 2 === 1 ? "bg-[#edf5f2]" : ""
                     }`}
                   >
-                    <td className="py-4 px-6 font-bold text-slate-900 dark:text-white">
+                    <td className="py-4 px-6 font-bold text-[#162d34] dark:text-white">
                       {coord.name}
-                      <span className="block text-[10px] text-slate-450 font-normal">{coord.email}</span>
+                      <span className="block text-[10px] text-[#536c72] font-normal">{coord.email}</span>
                     </td>
-                    <td className="py-4 px-4 text-center font-bold text-slate-700 dark:text-slate-350">{coord.total}</td>
-                    <td className="py-4 px-4 text-center font-semibold text-slate-600 dark:text-slate-400">{coord.inProgress}</td>
+                    <td className="py-4 px-4 text-center font-bold text-[#1d3840] dark:text-slate-300">{coord.total}</td>
+                    <td className="py-4 px-4 text-center font-semibold text-[#41595f] dark:text-[#536c72]">{coord.inProgress}</td>
                     <td className="py-4 px-4 text-center font-semibold text-emerald-600">{coord.matched}</td>
                     <td className="py-4 px-4 text-center font-semibold text-emerald-700">{coord.completed}</td>
                     <td className="py-4 px-6 text-center">
                       <div className="flex items-center justify-center gap-2">
-                        <span className="font-bold text-slate-800 dark:text-white">{coord.conversionRate}%</span>
-                        <div className="w-16 h-2 bg-slate-150 rounded-full overflow-hidden inline-block border">
+                        <span className="font-bold text-[#162d34] dark:text-white">{coord.conversionRate}%</span>
+                        <div className="w-16 h-2 bg-[#edf5f2] rounded-full overflow-hidden inline-block border">
                           <div className="h-full bg-primary" style={{ width: `${coord.conversionRate}%` }} />
                         </div>
                       </div>
@@ -281,7 +302,7 @@ export default function CRMReportsPage() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-slate-500 font-medium">No assigned coordinator metrics computed yet.</td>
+                  <td colSpan={6} className="py-8 text-center text-[#536c72] font-medium">No assigned coordinator metrics computed yet.</td>
                 </tr>
               )}
             </tbody>

@@ -667,11 +667,11 @@ export function PreviousDonorFormDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-6xl w-[96vw] xl:max-w-7xl max-h-[94vh] flex flex-col p-0 gap-0 overflow-hidden bg-white dark:bg-slate-900 border shadow-2xl">
-        <DialogHeader className="p-5 border-b bg-slate-50/70 dark:bg-slate-900/50">
+        <DialogHeader className="p-5 border-b bg-[#faf7f0]/70 dark:bg-slate-900/50">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <DialogTitle className="text-xl font-bold text-slate-900 dark:text-slate-100">
+                <DialogTitle className="text-xl font-bold text-[#162d34] dark:text-slate-100">
                   {recordToEdit ? "Edit Previous Donor Record" : "Add Previous Donor Record"}
                 </DialogTitle>
                 <Badge
@@ -685,7 +685,7 @@ export function PreviousDonorFormDialog({
                   {donorType === "egg" ? "Egg Donor" : "Sperm Donor"}
                 </Badge>
               </div>
-              <DialogDescription className="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+              <DialogDescription className="text-xs text-[#536c72] mt-1 flex items-center gap-1.5">
                 <Info className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                 <span>Zero required fields. Fill details and upload available legacy documents as needed.</span>
               </DialogDescription>
@@ -702,7 +702,7 @@ export function PreviousDonorFormDialog({
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                   donorType === "egg"
                     ? "bg-white dark:bg-slate-900 text-rose-600 shadow-xs"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900"
+                    : "text-[#41595f] dark:text-[#536c72] hover:text-[#162d34]"
                 }`}
               >
                 <Heart className="w-3.5 h-3.5 text-rose-500" />
@@ -717,7 +717,7 @@ export function PreviousDonorFormDialog({
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                   donorType === "sperm"
                     ? "bg-white dark:bg-slate-900 text-teal-600 shadow-xs"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900"
+                    : "text-[#41595f] dark:text-[#536c72] hover:text-[#162d34]"
                 }`}
               >
                 <Dna className="w-3.5 h-3.5 text-teal-600" />
@@ -731,12 +731,12 @@ export function PreviousDonorFormDialog({
         <form onSubmit={handleSubmit} className="flex-1 flex flex-col min-h-0">
           <div className="flex-1 flex flex-col min-h-0">
             {/* Custom Tab Bar - Fully visible, vertically centered, no clipping */}
-            <div className="shrink-0 border-b bg-slate-50/90 dark:bg-slate-900/90 px-3 py-2 flex items-center gap-1.5 min-h-[54px]">
+            <div className="shrink-0 border-b bg-[#faf7f0]/70 dark:bg-slate-900/90 px-3 py-2 flex items-center gap-1.5 min-h-[54px]">
               <button
                 type="button"
                 onClick={() => scrollTabs("left")}
                 aria-label="Scroll tabs left"
-                className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-200/80 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800 transition shrink-0 cursor-pointer border border-slate-200 dark:border-slate-800 shadow-2xs"
+                className="h-8 w-8 rounded-lg flex items-center justify-center text-[#536c72] hover:text-[#162d34] hover:bg-slate-200/80 dark:text-[#536c72] dark:hover:text-slate-100 dark:hover:bg-slate-800 transition shrink-0 cursor-pointer border border-[#1d3840]/12 dark:border-slate-800 shadow-2xs"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -764,10 +764,10 @@ export function PreviousDonorFormDialog({
                       className={`shrink-0 whitespace-nowrap inline-flex items-center gap-2 h-9 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer select-none ${
                         isActive
                           ? "bg-teal-600 text-white shadow-sm font-bold ring-2 ring-teal-600/30 dark:bg-teal-500 dark:text-white"
-                          : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700/60 border border-slate-200 dark:border-slate-700 shadow-2xs"
+                          : "bg-white dark:bg-slate-800 text-[#1d3840] dark:text-slate-300 hover:text-[#162d34] dark:hover:text-white hover:bg-[#edf5f2] dark:hover:bg-slate-700/60 border border-[#1d3840]/12 dark:border-slate-700 shadow-2xs"
                       }`}
                     >
-                      <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-white" : "text-slate-500 dark:text-slate-400"}`} />
+                      <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-white" : "text-[#536c72] dark:text-[#536c72]"}`} />
                       <span>{tab.label}</span>
                     </button>
                   );
@@ -778,7 +778,7 @@ export function PreviousDonorFormDialog({
                 type="button"
                 onClick={() => scrollTabs("right")}
                 aria-label="Scroll tabs right"
-                className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-200/80 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800 transition shrink-0 cursor-pointer border border-slate-200 dark:border-slate-800 shadow-2xs"
+                className="h-8 w-8 rounded-lg flex items-center justify-center text-[#536c72] hover:text-[#162d34] hover:bg-slate-200/80 dark:text-[#536c72] dark:hover:text-slate-100 dark:hover:bg-slate-800 transition shrink-0 cursor-pointer border border-[#1d3840]/12 dark:border-slate-800 shadow-2xs"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -790,7 +790,7 @@ export function PreviousDonorFormDialog({
                 {/* 1. Basic Identity */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Full Name
                     </Label>
                     <Input
@@ -802,7 +802,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Gender
                     </Label>
                     <select
@@ -818,7 +818,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Blood Group
                     </Label>
                     <select
@@ -840,7 +840,7 @@ export function PreviousDonorFormDialog({
                 {/* 2. Age, Marital Status & Religion */}
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Date of Birth
                     </Label>
                     <Input
@@ -859,7 +859,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Age (Years)
                     </Label>
                     <Input
@@ -872,7 +872,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Marital Status
                     </Label>
                     <select
@@ -891,7 +891,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Religion
                     </Label>
                     <select
@@ -914,11 +914,11 @@ export function PreviousDonorFormDialog({
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   <div className="space-y-1.5 md:col-span-2">
                     <div className="flex items-center justify-between">
-                      <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                         Aadhaar Number (12 Digits)
                       </Label>
                       {aadhaarChecking && (
-                        <span className="text-[10px] text-slate-500 flex items-center gap-1">
+                        <span className="text-[10px] text-[#536c72] flex items-center gap-1">
                           <Loader2 className="w-3 h-3 animate-spin text-teal-600" />
                           Checking...
                         </span>
@@ -954,7 +954,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       PAN Card Number
                     </Label>
                     <Input
@@ -967,7 +967,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Education / Qualification
                     </Label>
                     <select
@@ -987,9 +987,9 @@ export function PreviousDonorFormDialog({
                 </div>
 
                 {/* 4. Physical Characteristics (All Dropdowns) */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5 p-3 rounded-xl bg-slate-50/70 dark:bg-slate-800/40 border">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5 p-3 rounded-xl bg-[#faf7f0]/70 dark:bg-slate-800/40 border">
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Height
                     </Label>
                     <select
@@ -1008,7 +1008,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Weight (kg)
                     </Label>
                     <select
@@ -1027,7 +1027,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Complexion
                     </Label>
                     <select
@@ -1046,7 +1046,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Eye Color
                     </Label>
                     <select
@@ -1065,7 +1065,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5 col-span-2 sm:col-span-1">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Hair Color
                     </Label>
                     <select
@@ -1087,7 +1087,7 @@ export function PreviousDonorFormDialog({
                 {/* 5. Family & Financial Information */}
                 <div className="grid grid-cols-1 md:grid-cols-5 gap-3.5">
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Father's Name
                     </Label>
                     <Input
@@ -1099,7 +1099,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Mother's Name
                     </Label>
                     <Input
@@ -1111,7 +1111,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Spouse / Husband Name
                     </Label>
                     <Input
@@ -1123,7 +1123,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Occupation
                     </Label>
                     <select
@@ -1142,7 +1142,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Monthly Income
                     </Label>
                     <select
@@ -1166,7 +1166,7 @@ export function PreviousDonorFormDialog({
               <div className={activeTab === "contact" ? "space-y-4" : "hidden"}>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Mobile Number
                     </Label>
                     <Input
@@ -1179,7 +1179,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Alternate Mobile
                     </Label>
                     <Input
@@ -1191,7 +1191,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Email Address
                     </Label>
                     <Input
@@ -1206,7 +1206,7 @@ export function PreviousDonorFormDialog({
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Current Address
                     </Label>
                     <textarea
@@ -1219,7 +1219,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Permanent Address
                     </Label>
                     <textarea
@@ -1234,7 +1234,7 @@ export function PreviousDonorFormDialog({
 
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       City / Town
                     </Label>
                     <Input
@@ -1246,7 +1246,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       District
                     </Label>
                     <Input
@@ -1258,7 +1258,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       State
                     </Label>
                     <select
@@ -1277,7 +1277,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Pincode
                     </Label>
                     <Input
@@ -1295,7 +1295,7 @@ export function PreviousDonorFormDialog({
               <div className={activeTab === "clinical" ? "space-y-4" : "hidden"}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Personal Medical History
                     </Label>
                     <textarea
@@ -1308,7 +1308,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Family Medical History
                     </Label>
                     <textarea
@@ -1323,7 +1323,7 @@ export function PreviousDonorFormDialog({
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Previous Surgeries
                     </Label>
                     <select
@@ -1342,7 +1342,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Known Allergies
                     </Label>
                     <Input
@@ -1354,7 +1354,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Genetic Disorders
                     </Label>
                     <select
@@ -1375,7 +1375,7 @@ export function PreviousDonorFormDialog({
 
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Diabetes
                     </Label>
                     <select
@@ -1390,7 +1390,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Hypertension
                     </Label>
                     <select
@@ -1405,7 +1405,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Smoking Status
                     </Label>
                     <select
@@ -1421,7 +1421,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Alcohol Consumption
                     </Label>
                     <select
@@ -1444,7 +1444,7 @@ export function PreviousDonorFormDialog({
                   <>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                           Menstrual Cycle Details
                         </Label>
                         <select
@@ -1463,7 +1463,7 @@ export function PreviousDonorFormDialog({
                       </div>
 
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                           Number of Deliveries (Living Children)
                         </Label>
                         <select
@@ -1482,7 +1482,7 @@ export function PreviousDonorFormDialog({
                       </div>
 
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                           Number of Abortions / Miscarriages
                         </Label>
                         <select
@@ -1503,7 +1503,7 @@ export function PreviousDonorFormDialog({
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                           Previous Egg Donations Count
                         </Label>
                         <select
@@ -1522,7 +1522,7 @@ export function PreviousDonorFormDialog({
                       </div>
 
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                           Ovarian Reserve / AMH
                         </Label>
                         <select
@@ -1541,7 +1541,7 @@ export function PreviousDonorFormDialog({
                       </div>
 
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                           IVF History Notes
                         </Label>
                         <Input
@@ -1555,7 +1555,7 @@ export function PreviousDonorFormDialog({
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                           Eggs Retrieved Count
                         </Label>
                         <Input
@@ -1567,7 +1567,7 @@ export function PreviousDonorFormDialog({
                       </div>
 
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                           Mature (MII) Eggs Count
                         </Label>
                         <Input
@@ -1579,7 +1579,7 @@ export function PreviousDonorFormDialog({
                       </div>
 
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                           Honorarium / Compensation (₹)
                         </Label>
                         <Input
@@ -1595,7 +1595,7 @@ export function PreviousDonorFormDialog({
                   <>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                           Semen Volume (ml)
                         </Label>
                         <select
@@ -1614,7 +1614,7 @@ export function PreviousDonorFormDialog({
                       </div>
 
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                           Sperm Motility (%)
                         </Label>
                         <select
@@ -1633,7 +1633,7 @@ export function PreviousDonorFormDialog({
                       </div>
 
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                           Sperm Count (million/ml)
                         </Label>
                         <select
@@ -1654,7 +1654,7 @@ export function PreviousDonorFormDialog({
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                           Total Vials Cryopreserved
                         </Label>
                         <select
@@ -1673,7 +1673,7 @@ export function PreviousDonorFormDialog({
                       </div>
 
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                           Liquefaction Time
                         </Label>
                         <Input
@@ -1685,7 +1685,7 @@ export function PreviousDonorFormDialog({
                       </div>
 
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                           Morphology
                         </Label>
                         <Input
@@ -1699,7 +1699,7 @@ export function PreviousDonorFormDialog({
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                           Abstinence Period (Days)
                         </Label>
                         <select
@@ -1718,7 +1718,7 @@ export function PreviousDonorFormDialog({
                       </div>
 
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                           Previous Donations Count
                         </Label>
                         <select
@@ -1737,7 +1737,7 @@ export function PreviousDonorFormDialog({
                       </div>
 
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                           Honorarium / Compensation (₹)
                         </Label>
                         <Input
@@ -1756,7 +1756,7 @@ export function PreviousDonorFormDialog({
               <div className={activeTab === "viral" ? "space-y-4" : "hidden"}>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       HIV I & II Status
                     </Label>
                     <select
@@ -1773,7 +1773,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       HBsAg (Hepatitis B)
                     </Label>
                     <select
@@ -1790,7 +1790,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       HCV (Hepatitis C)
                     </Label>
                     <select
@@ -1809,7 +1809,7 @@ export function PreviousDonorFormDialog({
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       VDRL / Syphilis
                     </Label>
                     <select
@@ -1826,7 +1826,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Thalassemia Screening
                     </Label>
                     <select
@@ -1845,7 +1845,7 @@ export function PreviousDonorFormDialog({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                       Screening / Lab Test Date
                     </Label>
                     <Input
@@ -1858,7 +1858,7 @@ export function PreviousDonorFormDialog({
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                     Clinical / Pathology Notes
                   </Label>
                   <textarea
@@ -1882,7 +1882,7 @@ export function PreviousDonorFormDialog({
 
                 {/* Section A: Lab Reports & Insurance Policies */}
                 <div className="space-y-3">
-                  <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5 border-b pb-1.5">
+                  <h4 className="text-xs font-bold text-[#162d34] dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5 border-b pb-1.5">
                     <Shield className="w-3.5 h-3.5 text-teal-600" />
                     {donorType === "egg" ? "Clinical Reports & Insurance Policies" : "Clinical & Lab Reports"}
                   </h4>
@@ -1942,7 +1942,7 @@ export function PreviousDonorFormDialog({
 
                 {/* Section B: Identity & Statutory Documents */}
                 <div className="space-y-3 pt-2">
-                  <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5 border-b pb-1.5">
+                  <h4 className="text-xs font-bold text-[#162d34] dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5 border-b pb-1.5">
                     <User className="w-3.5 h-3.5 text-teal-600" />
                     Identity & Statutory Documents
                   </h4>
@@ -2026,7 +2026,7 @@ export function PreviousDonorFormDialog({
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                         Hospital / ART Clinic
                       </Label>
                       <Input
@@ -2038,7 +2038,7 @@ export function PreviousDonorFormDialog({
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                         Treating Doctor Name
                       </Label>
                       <Input
@@ -2052,7 +2052,7 @@ export function PreviousDonorFormDialog({
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="space-y-1.5">
-                      <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                         Registration Date
                       </Label>
                       <Input
@@ -2064,7 +2064,7 @@ export function PreviousDonorFormDialog({
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                         Schedule Date
                       </Label>
                       <Input
@@ -2076,7 +2076,7 @@ export function PreviousDonorFormDialog({
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                         Pickup Date
                       </Label>
                       <Input
@@ -2090,7 +2090,7 @@ export function PreviousDonorFormDialog({
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <Label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">
                     General Archival Notes / Box / Remarks
                   </Label>
                   <textarea
@@ -2105,8 +2105,8 @@ export function PreviousDonorFormDialog({
             </div>
 
             {/* Dialog Footer */}
-            <DialogFooter className="p-4 border-t bg-slate-50/70 dark:bg-slate-900/50 flex items-center justify-between sm:justify-between">
-              <div className="text-xs text-slate-500 hidden sm:block">
+            <DialogFooter className="p-4 border-t bg-[#faf7f0]/70 dark:bg-slate-900/50 flex items-center justify-between sm:justify-between">
+              <div className="text-xs text-[#536c72] hidden sm:block">
                 All fields optional • Safe to save partial legacy records & documents
               </div>
               <div className="flex items-center gap-2">

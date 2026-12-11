@@ -150,7 +150,7 @@ export function Navbar() {
             <Link href="/dashboard">
               <Button
                 variant="outline"
-                className="border border-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900 font-bold text-xs h-9 px-5 rounded-full cursor-pointer"
+                className="border border-slate-300 hover:bg-[#faf7f0]/70 dark:hover:bg-slate-900 font-bold text-xs h-9 px-5 rounded-full cursor-pointer"
               >
                 Dashboard
               </Button>

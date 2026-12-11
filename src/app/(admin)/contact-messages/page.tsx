@@ -202,7 +202,7 @@ export default function AdminContactMessagesPage() {
       case "COMPLETED":
         return "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300";
       default:
-        return "bg-slate-100 text-slate-800 dark:bg-slate-900 dark:text-slate-300";
+        return "bg-[#edf5f2] text-[#162d34] dark:bg-slate-900 dark:text-slate-300";
     }
   };
 
@@ -219,12 +219,12 @@ export default function AdminContactMessagesPage() {
 
   return (
     <div className="space-y-6 pb-12">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#1d3840]/12 dark:border-slate-800 pb-5">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-2xl font-extrabold text-[#162d34] dark:text-white tracking-tight">
             Contact Form Submissions
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-[#536c72] mt-1">
             View and manage all customer inquiries and support messages submitted via the website contact form.
           </p>
         </div>
@@ -232,7 +232,7 @@ export default function AdminContactMessagesPage() {
 
       <div className="flex flex-col sm:flex-row gap-4 items-center justify-between">
         <div className="relative w-full sm:max-w-xs">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#536c72]" />
           <Input
             placeholder="Search by name, email or message..."
             value={search}
@@ -244,7 +244,7 @@ export default function AdminContactMessagesPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="h-10 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-teal-500"
+            className="h-10 text-xs rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 text-[#162d34] dark:text-white focus:outline-none focus:ring-1 focus:ring-teal-500"
           >
             <option value="">All Statuses</option>
             <option value="PENDING">Pending</option>
@@ -254,11 +254,11 @@ export default function AdminContactMessagesPage() {
         </div>
       </div>
 
-      <Card className="rounded-[10px] border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden bg-white dark:bg-slate-950">
+      <Card className="rounded-[10px] border-[#1d3840]/12 dark:border-slate-800 shadow-sm overflow-hidden bg-white dark:bg-slate-950">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 text-[11px] font-bold text-slate-550 dark:text-slate-400 uppercase tracking-wider">
+              <tr className="border-b border-[#1d3840]/10 dark:border-slate-800 bg-[#faf7f0]/70 dark:bg-slate-900/50 text-[11px] font-bold text-[#536c72] dark:text-[#536c72] uppercase tracking-wider">
                 <th className="py-4 px-6">Sender Details</th>
                 <th className="py-4 px-6">Message Preview</th>
                 <th className="py-4 px-6">Status</th>
@@ -266,36 +266,36 @@ export default function AdminContactMessagesPage() {
                 <th className="py-4 px-6 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/50 text-xs">
+            <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-800/50 text-xs">
               {loading ? (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center text-slate-400">
-                    <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2 text-teal-650" />
+                  <td colSpan={5} className="py-12 text-center text-[#536c72]">
+                    <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2 text-[#285b63]" />
                     Loading messages...
                   </td>
                 </tr>
               ) : filteredMessages.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center text-slate-400">
+                  <td colSpan={5} className="py-12 text-center text-[#536c72]">
                     <AlertCircle className="w-6 h-6 mx-auto mb-2 text-slate-300" />
                     No contact messages found.
                   </td>
                 </tr>
               ) : (
                 filteredMessages.map((msg) => (
-                  <tr key={msg._id} className="hover:bg-slate-50/50 dark:hover:bg-slate-900/30 transition-colors">
+                  <tr key={msg._id} className="hover:bg-[#faf7f0]/70 dark:hover:bg-slate-900/30 transition-colors">
                     <td className="py-4 px-6">
-                      <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                        <User className="w-3.5 h-3.5 text-slate-400" />
+                      <div className="font-bold text-[#162d34] dark:text-white flex items-center gap-1.5">
+                        <User className="w-3.5 h-3.5 text-[#536c72]" />
                         {msg.name}
                       </div>
-                      <div className="text-[11px] text-slate-500 flex items-center gap-1.5 mt-0.5">
-                        <Mail className="w-3 h-3 text-slate-450" />
+                      <div className="text-[11px] text-[#536c72] flex items-center gap-1.5 mt-0.5">
+                        <Mail className="w-3 h-3 text-[#536c72]" />
                         {msg.email}
                       </div>
                     </td>
                     <td className="py-4 px-6 max-w-md">
-                      <p className="line-clamp-2 text-slate-650 dark:text-slate-350 leading-relaxed">
+                      <p className="line-clamp-2 text-[#41595f] dark:text-slate-300 leading-relaxed">
                         {msg.message}
                       </p>
                     </td>
@@ -304,9 +304,9 @@ export default function AdminContactMessagesPage() {
                         {msg.status}
                       </span>
                     </td>
-                    <td className="py-4 px-6 text-slate-550 dark:text-slate-450">
+                    <td className="py-4 px-6 text-[#536c72] dark:text-[#536c72]">
                       <div className="flex items-center gap-1.5">
-                        <Clock className="w-3.5 h-3.5 text-slate-400" />
+                        <Clock className="w-3.5 h-3.5 text-[#536c72]" />
                         {new Date(msg.createdAt).toLocaleDateString("en-IN", {
                           day: "2-digit",
                           month: "short",
@@ -324,7 +324,7 @@ export default function AdminContactMessagesPage() {
                               <Button
                                 size="sm"
                                 variant="ghost"
-                                className="h-8 w-8 p-0 rounded-lg text-slate-500 hover:text-foreground hover:bg-slate-100 dark:hover:bg-slate-800"
+                                className="h-8 w-8 p-0 rounded-lg text-[#536c72] hover:text-foreground hover:bg-[#edf5f2] dark:hover:bg-slate-800"
                                 title="Actions"
                               >
                                 <MoreHorizontal className="w-4 h-4" />
@@ -377,8 +377,8 @@ export default function AdminContactMessagesPage() {
       <Dialog open={isDetailOpen} onOpenChange={setIsDetailOpen}>
         <DialogContent className="sm:max-w-lg rounded-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <MessageSquare className="w-5 h-5 text-teal-650" />
+            <DialogTitle className="text-base font-bold text-[#162d34] dark:text-white flex items-center gap-2">
+              <MessageSquare className="w-5 h-5 text-[#285b63]" />
               Contact Message Details
             </DialogTitle>
             <DialogDescription className="text-xs">
@@ -388,23 +388,23 @@ export default function AdminContactMessagesPage() {
 
            {selectedMessage && (
             <div className="space-y-4 pt-3">
-              <div className="bg-slate-50 dark:bg-slate-900/50 p-4 rounded-xl border border-slate-100 dark:border-slate-800">
-                <div className="grid grid-cols-2 gap-4 text-[10px] uppercase font-bold text-slate-400 dark:text-slate-550">
+              <div className="bg-[#faf7f0]/70 dark:bg-slate-900/50 p-4 rounded-xl border border-[#1d3840]/10 dark:border-slate-800">
+                <div className="grid grid-cols-2 gap-4 text-[10px] uppercase font-bold text-[#536c72] dark:text-[#536c72]">
                   <div>
                     <span>Sender</span>
-                    <p className="font-bold text-xs text-slate-800 dark:text-slate-200 normal-case mt-0.5">{selectedMessage.name}</p>
+                    <p className="font-bold text-xs text-[#162d34] dark:text-slate-200 normal-case mt-0.5">{selectedMessage.name}</p>
                   </div>
                   <div>
                     <span>Email Address</span>
-                    <p className="font-bold text-xs text-slate-800 dark:text-slate-200 normal-case mt-0.5">{selectedMessage.email}</p>
+                    <p className="font-bold text-xs text-[#162d34] dark:text-slate-200 normal-case mt-0.5">{selectedMessage.email}</p>
                   </div>
                 </div>
               </div>
 
               {/* Chat Conversation History Thread */}
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-400 dark:text-slate-550 uppercase tracking-wider block">Conversation Feed</label>
-                <div className="border border-slate-150 dark:border-slate-800/80 rounded-2xl p-4 max-h-[280px] overflow-y-auto space-y-4 bg-slate-50/50 dark:bg-slate-950/30">
+                <label className="text-[10px] font-bold text-[#536c72] dark:text-[#536c72] uppercase tracking-wider block">Conversation Feed</label>
+                <div className="border border-[#1d3840]/15 dark:border-slate-800/80 rounded-2xl p-4 max-h-[280px] overflow-y-auto space-y-4 bg-[#faf7f0]/70 dark:bg-slate-950/30">
                   
                   {getParsedChatFeed(selectedMessage).map((rep: any, idx: number) => {
                     const isAdmin = rep.sender === "Admin";
@@ -416,8 +416,8 @@ export default function AdminContactMessagesPage() {
                       >
                         <div className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-[10px] shrink-0 ${
                           isAdmin 
-                            ? "bg-teal-650 text-white" 
-                            : "bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-350"
+                            ? "bg-[#285b63] text-white" 
+                            : "bg-slate-200 dark:bg-slate-800 text-[#1d3840] dark:text-slate-300"
                         }`}>
                           {isAdmin ? "AD" : selectedMessage.name.slice(0, 2).toUpperCase()}
                         </div>
@@ -425,11 +425,11 @@ export default function AdminContactMessagesPage() {
                           <div className={`p-3 rounded-2xl shadow-sm text-xs leading-relaxed text-left whitespace-pre-wrap ${
                             isAdmin
                               ? "bg-teal-600 text-white rounded-tr-none"
-                              : "bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200 rounded-tl-none"
+                              : "bg-white dark:bg-slate-900 border border-[#1d3840]/10 dark:border-slate-800 text-[#162d34] dark:text-slate-200 rounded-tl-none"
                           }`}>
                             {rep.message}
                           </div>
-                          <div className="text-[9px] text-slate-400 px-1">
+                          <div className="text-[9px] text-[#536c72] px-1">
                             {displayName} • {new Date(rep.createdAt).toLocaleString("en-IN", {
                               day: "2-digit",
                               month: "short",
@@ -448,7 +448,7 @@ export default function AdminContactMessagesPage() {
 
               <div className="space-y-4 border-t dark:border-slate-800 pt-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-400">Communication State</label>
+                  <label className="text-xs font-bold text-[#1d3840] dark:text-[#536c72]">Communication State</label>
                   <div className="grid grid-cols-3 gap-2">
                     {(["PENDING", "REPLIED", "COMPLETED"] as const).map((s) => (
                       <button
@@ -458,7 +458,7 @@ export default function AdminContactMessagesPage() {
                         className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                           selectedMessage.status === s
                             ? "bg-teal-500/10 border-teal-500 text-teal-600 dark:text-teal-400"
-                            : "border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900 text-slate-600 dark:text-slate-400"
+                            : "border-[#1d3840]/12 dark:border-slate-800 hover:bg-[#faf7f0]/70 dark:hover:bg-slate-900 text-[#41595f] dark:text-[#536c72]"
                         }`}
                       >
                         {selectedMessage.status === s && <Check className="w-3.5 h-3.5" />}
@@ -469,17 +469,17 @@ export default function AdminContactMessagesPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-400">Reply Message (Sent to Customer's Email)</label>
+                  <label className="text-xs font-bold text-[#1d3840] dark:text-[#536c72]">Reply Message (Sent to Customer's Email)</label>
                   <div className="space-y-2">
                     <textarea
                       placeholder="Type the message that will be emailed to the sender..."
                       value={replyEmailText}
                       onChange={(e) => setReplyEmailText(e.target.value)}
-                      className="w-full min-h-[90px] p-3 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:outline-none focus:ring-1 focus:ring-teal-500 text-slate-900 dark:text-white"
+                      className="w-full min-h-[90px] p-3 text-xs rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 focus:outline-none focus:ring-1 focus:ring-teal-500 text-[#162d34] dark:text-white"
                     />
                     <div className="flex justify-between items-center text-[10px]">
-                      <p className="text-slate-400">
-                        Will be sent to: <span className="font-semibold text-slate-600 dark:text-slate-350">{selectedMessage.email}</span>
+                      <p className="text-[#536c72]">
+                        Will be sent to: <span className="font-semibold text-[#41595f] dark:text-slate-300">{selectedMessage.email}</span>
                       </p>
                       <Button
                         type="button"
@@ -494,20 +494,20 @@ export default function AdminContactMessagesPage() {
                 </div>
 
                 <div className="space-y-1.5 border-t dark:border-slate-800 pt-4">
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-400">Internal Admin Notes (Private)</label>
+                  <label className="text-xs font-bold text-[#1d3840] dark:text-[#536c72]">Internal Admin Notes (Private)</label>
                   <div className="space-y-2">
                     <textarea
                       placeholder="Add internal notes about responses, actions taken or follow-up details..."
                       value={adminNotes}
                       onChange={(e) => setAdminNotes(e.target.value)}
-                      className="w-full min-h-[60px] p-3 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:outline-none focus:ring-1 focus:ring-teal-500 text-slate-900 dark:text-white"
+                      className="w-full min-h-[60px] p-3 text-xs rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 focus:outline-none focus:ring-1 focus:ring-teal-500 text-[#162d34] dark:text-white"
                     />
                     <div className="flex justify-end">
                       <Button
                         type="button"
                         onClick={handleSaveAdminNotes}
                         disabled={actionLoading}
-                        className="rounded-xl text-xs h-8.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-750 dark:text-slate-300 border dark:border-slate-800 cursor-pointer"
+                        className="rounded-xl text-xs h-8.5 px-4 bg-[#edf5f2] hover:bg-slate-200 text-[#1d3840] dark:bg-slate-800 dark:hover:bg-slate-800 dark:text-slate-300 border dark:border-slate-800 cursor-pointer"
                       >
                         {actionLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : "Save Private Notes"}
                       </Button>

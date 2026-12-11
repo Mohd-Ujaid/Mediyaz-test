@@ -143,7 +143,7 @@ const statusMap: Record<string, StatusConfig> = {
   },
   DRAFT: {
     label: "Draft",
-    className: "bg-slate-50 text-slate-600 border-slate-200 dark:bg-slate-900/60 dark:text-slate-400 dark:border-slate-800",
+    className: "bg-[#faf7f0]/70 text-[#41595f] border-[#1d3840]/12 dark:bg-slate-900/60 dark:text-[#536c72] dark:border-slate-800",
     dotColor: "bg-slate-400",
     icon: FileText,
   },
@@ -195,7 +195,7 @@ const statusMap: Record<string, StatusConfig> = {
   },
   INACTIVE: {
     label: "Inactive",
-    className: "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-900/60 dark:text-slate-400 dark:border-slate-800",
+    className: "bg-[#edf5f2] text-[#41595f] border-[#1d3840]/12 dark:bg-slate-900/60 dark:text-[#536c72] dark:border-slate-800",
     dotColor: "bg-slate-400",
     icon: XCircle,
   },
@@ -218,7 +218,7 @@ export function StatusBadge({
   const normalizedKey = (status || "").toString().trim().toUpperCase().replace(/\s+/g, "_");
   const config = statusMap[normalizedKey] || {
     label: status ? status.replace(/_/g, " ") : "Unknown",
-    className: "bg-slate-50 text-slate-600 border-slate-200 dark:bg-slate-900/60 dark:text-slate-400 dark:border-slate-800",
+    className: "bg-[#faf7f0]/70 text-[#41595f] border-[#1d3840]/12 dark:bg-slate-900/60 dark:text-[#536c72] dark:border-slate-800",
     dotColor: "bg-slate-400",
     icon: Clock,
   };

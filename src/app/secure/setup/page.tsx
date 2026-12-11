@@ -121,19 +121,19 @@ export default function SuperAdminSetupPage() {
 
   if (checking) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-white">
+      <main className="min-h-screen flex items-center justify-center bg-[#faf7f0] dark:bg-slate-950 text-[#162d34] dark:text-white">
         <div className="flex flex-col items-center gap-3">
           <Loader2 className="w-8 h-8 animate-spin text-[#285b63]" />
-          <p className="text-xs text-slate-500 font-medium">Verifying Database Authority State...</p>
+          <p className="text-xs text-[#536c72] font-medium">Verifying Database Authority State...</p>
         </div>
-      </div>
+      </main>
     );
   }
 
   if (hasSuperAdmin) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-slate-50 via-white to-amber-50/20 dark:bg-slate-950 text-slate-900 dark:text-white p-4">
-        <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-8 rounded-3xl text-center space-y-5 shadow-xl shadow-slate-900/5">
+      <main className="min-h-screen flex items-center justify-center bg-[#faf7f0] dark:bg-slate-950 text-[#162d34] dark:text-white p-4">
+        <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-[#1d3840]/12 dark:border-slate-800 p-8 rounded-3xl text-center space-y-5 shadow-xl shadow-slate-900/5">
           <div className="flex justify-center">
             <img src="/logo.webp" alt="Mediyaz ART Bank" className="h-20 w-auto object-contain" />
           </div>
@@ -141,8 +141,8 @@ export default function SuperAdminSetupPage() {
             <ShieldCheck className="w-7 h-7" />
           </div>
           <div>
-            <h1 className="text-xl font-extrabold text-slate-900 dark:text-white">Super Administrator Configured</h1>
-            <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+            <h1 className="font-editorial text-2xl font-semibold text-[#162d34] dark:text-white">Super Administrator Configured</h1>
+            <p className="text-xs text-[#536c72] mt-2 leading-relaxed">
               This database already has an active Super Administrator. Direct initialization is permanently locked to prevent unauthorized privilege escalation.
             </p>
           </div>
@@ -156,15 +156,15 @@ export default function SuperAdminSetupPage() {
             </Link>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-b from-slate-50 via-white to-amber-50/20 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans p-4 sm:p-8 relative overflow-hidden select-none">
+    <main className="min-h-screen w-full flex items-center justify-center bg-[#faf7f0] dark:bg-slate-950 text-[#162d34] dark:text-slate-100 font-sans p-4 sm:p-8 relative overflow-hidden">
       <div className="w-full max-w-md space-y-6 relative z-10 my-auto">
         {/* Form Card */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 rounded-3xl shadow-xl shadow-slate-900/5 dark:shadow-none space-y-5">
+        <div className="bg-white dark:bg-slate-900 border border-[#1d3840]/12 dark:border-slate-800 p-6 sm:p-8 rounded-3xl shadow-xl shadow-slate-900/5 dark:shadow-none space-y-5">
           {/* Header */}
           <div className="text-center space-y-3">
             <div className="flex justify-center">
@@ -177,11 +177,11 @@ export default function SuperAdminSetupPage() {
             </div>
 
             <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center justify-center gap-2">
-                <Crown className="w-6 h-6 text-amber-500" />
+              <h1 className="font-editorial text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#162d34] dark:text-white flex items-center justify-center gap-2">
+                <Crown className="w-6 h-6 text-amber-500" aria-hidden="true" />
                 <span>Create Super Admin</span>
               </h1>
-              <p className="text-xs text-slate-500 mt-1 font-medium">
+              <p className="text-xs text-[#536c72] mt-1 font-medium">
                 No Super Administrator detected in this database. Establish root authority.
               </p>
             </div>
@@ -203,15 +203,16 @@ export default function SuperAdminSetupPage() {
 
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Full Name / Title</label>
+              <label htmlFor="setup-name" className="text-xs font-bold text-[#1d3840] dark:text-slate-300">Full Name / Title</label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <UserIcon className="w-4 h-4" />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#536c72]">
+                  <UserIcon className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <Input
+                  id="setup-name"
                   placeholder="e.g. Dr. Super Admin / Executive Director"
                   {...form.register("name")}
-                  className="pl-10 bg-slate-50/70 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-xl h-11 text-xs focus-visible:ring-2 focus-visible:ring-[#285b63]"
+                  className="pl-10 bg-[#faf7f0]/70 dark:bg-slate-950/70 border-[#1d3840]/12 dark:border-slate-800 text-[#162d34] dark:text-white rounded-xl h-11 text-xs focus-visible:ring-2 focus-visible:ring-[#285b63]"
                   disabled={loading || success}
                 />
               </div>
@@ -221,16 +222,17 @@ export default function SuperAdminSetupPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Root Email Address</label>
+              <label htmlFor="setup-email" className="text-xs font-bold text-[#1d3840] dark:text-slate-300">Root Email Address</label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <Mail className="w-4 h-4" />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#536c72]">
+                  <Mail className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <Input
+                  id="setup-email"
                   type="email"
-                  placeholder="superadmin@mediyaz.org"
+                  placeholder="superadmin@mediyazartbank.com"
                   {...form.register("email")}
-                  className="pl-10 bg-slate-50/70 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-xl h-11 text-xs focus-visible:ring-2 focus-visible:ring-[#285b63]"
+                  className="pl-10 bg-[#faf7f0]/70 dark:bg-slate-950/70 border-[#1d3840]/12 dark:border-slate-800 text-[#162d34] dark:text-white rounded-xl h-11 text-xs focus-visible:ring-2 focus-visible:ring-[#285b63]"
                   disabled={loading || success}
                 />
               </div>
@@ -240,22 +242,24 @@ export default function SuperAdminSetupPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Master Passphrase (min 8 chars)</label>
+              <label htmlFor="setup-password" className="text-xs font-bold text-[#1d3840] dark:text-slate-300">Master Passphrase (min 8 chars)</label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <Lock className="w-4 h-4" />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#536c72]">
+                  <Lock className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <Input
+                  id="setup-password"
                   type={showPassword ? "text" : "password"}
                   placeholder="••••••••••••"
                   {...form.register("password")}
-                  className="pl-10 pr-10 bg-slate-50/70 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-xl h-11 text-xs focus-visible:ring-2 focus-visible:ring-[#285b63]"
+                  className="pl-10 pr-10 bg-[#faf7f0]/70 dark:bg-slate-950/70 border-[#1d3840]/12 dark:border-slate-800 text-[#162d34] dark:text-white rounded-xl h-11 text-xs focus-visible:ring-2 focus-visible:ring-[#285b63]"
                   disabled={loading || success}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#536c72] hover:text-[#41595f] cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -266,16 +270,17 @@ export default function SuperAdminSetupPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Confirm Passphrase</label>
+              <label htmlFor="setup-confirm-password" className="text-xs font-bold text-[#1d3840] dark:text-slate-300">Confirm Passphrase</label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <Lock className="w-4 h-4" />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#536c72]">
+                  <Lock className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <Input
+                  id="setup-confirm-password"
                   type={showPassword ? "text" : "password"}
                   placeholder="••••••••••••"
                   {...form.register("confirmPassword")}
-                  className="pl-10 bg-slate-50/70 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-xl h-11 text-xs focus-visible:ring-2 focus-visible:ring-[#285b63]"
+                  className="pl-10 bg-[#faf7f0]/70 dark:bg-slate-950/70 border-[#1d3840]/12 dark:border-slate-800 text-[#162d34] dark:text-white rounded-xl h-11 text-xs focus-visible:ring-2 focus-visible:ring-[#285b63]"
                   disabled={loading || success}
                 />
               </div>
@@ -312,13 +317,13 @@ export default function SuperAdminSetupPage() {
         <div className="text-center pt-2">
           <Link
             href="/login"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors py-1 px-3 rounded-full hover:bg-slate-100"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#536c72] hover:text-[#162d34] transition-colors py-1 px-3 rounded-full hover:bg-[#edf5f2]"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Return to Operations Portal</span>
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

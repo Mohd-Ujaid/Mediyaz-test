@@ -45,10 +45,10 @@ export default function SpermPaymentModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-xl rounded-2xl p-5 sm:p-6 max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
+          <DialogTitle className="flex items-center gap-2 text-base font-bold text-[#162d34] dark:text-white">
             <CreditCard className="w-5 h-5 text-emerald-600" /> Assign Donor Deal &amp; Payment Status
           </DialogTitle>
-          <DialogDescription className="text-xs text-slate-500">
+          <DialogDescription className="text-xs text-[#536c72]">
             Assign compensation deal, payment terms, and donor paid/pending status for{" "}
             <strong className="text-foreground">
               {paymentReg?.personalInfo?.fullName || paymentReg?.registrationId}
@@ -80,7 +80,7 @@ export default function SpermPaymentModal({
                     className={`p-3 rounded-xl border cursor-pointer transition-all ${
                       isSelected
                         ? "bg-teal-50 border-teal-500 ring-2 ring-teal-500/20 dark:bg-teal-950/40 text-teal-900 dark:text-teal-200"
-                        : "bg-background hover:bg-muted/40 border-slate-200 dark:border-slate-800"
+                        : "bg-background hover:bg-muted/40 border-[#1d3840]/12 dark:border-slate-800"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
@@ -170,7 +170,7 @@ export default function SpermPaymentModal({
                 className={`p-3 rounded-xl border flex items-center justify-center gap-2 text-xs font-bold cursor-pointer transition-all ${
                   paymentForm.status === "PAID"
                     ? "bg-emerald-600 text-white border-emerald-700 shadow-sm ring-2 ring-emerald-500/30"
-                    : "bg-background text-slate-700 hover:bg-slate-50 border-slate-200 dark:border-slate-800"
+                    : "bg-background text-[#1d3840] hover:bg-[#faf7f0]/70 border-[#1d3840]/12 dark:border-slate-800"
                 }`}
               >
                 <CheckCircle2 className="w-4 h-4" /> ✓ DONOR PAID
@@ -182,7 +182,7 @@ export default function SpermPaymentModal({
                 className={`p-3 rounded-xl border flex items-center justify-center gap-2 text-xs font-bold cursor-pointer transition-all ${
                   paymentForm.status === "PENDING"
                     ? "bg-amber-500 text-white border-amber-600 shadow-sm ring-2 ring-amber-400/30"
-                    : "bg-background text-slate-700 hover:bg-slate-50 border-slate-200 dark:border-slate-800"
+                    : "bg-background text-[#1d3840] hover:bg-[#faf7f0]/70 border-[#1d3840]/12 dark:border-slate-800"
                 }`}
               >
                 <Clock className="w-4 h-4" /> ⏳ NOT PAID (PENDING)
@@ -270,7 +270,7 @@ export default function SpermPaymentModal({
             </div>
           )}
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <div className="flex justify-end gap-2 pt-3 border-t border-[#1d3840]/10 dark:border-slate-800">
             <Button
               variant="outline"
               size="sm"

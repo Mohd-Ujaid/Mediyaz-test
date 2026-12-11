@@ -306,13 +306,13 @@ export default function PrintViewer({
     const serverPdfUrl = `/api/donor-registration/${registration?.registrationId || registration?._id}/pdf/initial`;
 
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen w-full bg-slate-50 p-6">
-        <div className="max-w-md w-full bg-white rounded-2xl shadow-lg border border-slate-200 p-8 text-center space-y-4">
+      <div className="flex flex-col items-center justify-center min-h-screen w-full bg-[#faf7f0]/70 p-6">
+        <div className="max-w-md w-full bg-white rounded-2xl shadow-lg border border-[#1d3840]/12 p-8 text-center space-y-4">
           <div className="w-14 h-14 bg-rose-50 text-rose-600 rounded-full flex items-center justify-center mx-auto">
             <AlertCircle className="w-7 h-7" />
           </div>
-          <h2 className="text-lg font-bold text-slate-800">PDF Generation Issue</h2>
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <h2 className="text-lg font-bold text-[#162d34]">PDF Generation Issue</h2>
+          <p className="text-xs text-[#41595f] leading-relaxed">
             {error}
           </p>
           <div className="pt-2 flex flex-col gap-2.5">
@@ -326,7 +326,7 @@ export default function PrintViewer({
               href={serverPdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 px-4 rounded-xl text-xs font-semibold transition-colors"
+              className="w-full flex items-center justify-center gap-2 bg-[#edf5f2] hover:bg-slate-200 text-[#1d3840] py-2.5 px-4 rounded-xl text-xs font-semibold transition-colors"
             >
               <FileText className="w-4 h-4" /> Open via Server Engine
             </a>
@@ -348,11 +348,11 @@ export default function PrintViewer({
   }
 
   return (
-    <div className="flex flex-col h-screen w-screen justify-center items-center font-sans gap-3.5 bg-slate-50">
+    <div className="flex flex-col h-screen w-screen justify-center items-center font-sans gap-3.5 bg-[#faf7f0]/70">
       <div className="w-11 h-11 border-4 border-teal-600 border-t-transparent rounded-full animate-spin" />
       <div className="text-center">
-        <div className="text-slate-800 font-semibold text-sm">Preparing Document</div>
-        <div className="text-slate-500 text-xs mt-1">Generating {docTitle}...</div>
+        <div className="text-[#162d34] font-semibold text-sm">Preparing Document</div>
+        <div className="text-[#536c72] text-xs mt-1">Generating {docTitle}...</div>
       </div>
     </div>
   );

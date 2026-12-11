@@ -182,7 +182,7 @@ export default function PreviousDataPage() {
               <Database className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+              <h1 className="text-2xl font-bold tracking-tight text-[#162d34] dark:text-slate-100">
                 Previous Donor Data
               </h1>
               <p className="text-xs text-muted-foreground mt-0.5">
@@ -219,14 +219,14 @@ export default function PreviousDataPage() {
       {/* Stats Counter Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="p-4 border bg-white/60 dark:bg-slate-900/60 backdrop-blur-xs flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#edf5f2] dark:bg-slate-800 flex items-center justify-center text-[#1d3840] dark:text-slate-300 shrink-0">
             <Users className="w-5 h-5" />
           </div>
           <div>
             <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
               Total Records
             </p>
-            <p className="text-xl font-bold text-slate-900 dark:text-slate-100">
+            <p className="text-xl font-bold text-[#162d34] dark:text-slate-100">
               {stats.total}
             </p>
           </div>
@@ -279,7 +279,7 @@ export default function PreviousDataPage() {
       <Card className="p-4 border bg-white dark:bg-slate-900 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Tab buttons */}
-          <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl self-start sm:self-auto">
+          <div className="flex items-center bg-[#edf5f2] dark:bg-slate-800 p-1 rounded-xl self-start sm:self-auto">
             <button
               onClick={() => {
                 setActiveTab("all");
@@ -287,8 +287,8 @@ export default function PreviousDataPage() {
               }}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition ${
                 activeTab === "all"
-                  ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs"
-                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900"
+                  ? "bg-white dark:bg-slate-900 text-[#162d34] dark:text-slate-100 shadow-xs"
+                  : "text-[#41595f] dark:text-[#536c72] hover:text-[#162d34]"
               }`}
             >
               All Records ({stats.total})
@@ -301,7 +301,7 @@ export default function PreviousDataPage() {
               className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition ${
                 activeTab === "egg"
                   ? "bg-white dark:bg-slate-900 text-rose-600 shadow-xs"
-                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900"
+                  : "text-[#41595f] dark:text-[#536c72] hover:text-[#162d34]"
               }`}
             >
               <Heart className="w-3.5 h-3.5 text-rose-500" />
@@ -315,7 +315,7 @@ export default function PreviousDataPage() {
               className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition ${
                 activeTab === "sperm"
                   ? "bg-white dark:bg-slate-900 text-teal-600 shadow-xs"
-                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900"
+                  : "text-[#41595f] dark:text-[#536c72] hover:text-[#162d34]"
               }`}
             >
               <Dna className="w-3.5 h-3.5 text-teal-600" />
@@ -365,33 +365,33 @@ export default function PreviousDataPage() {
         {/* Records Table */}
         <div className="rounded-xl border overflow-x-auto">
           <Table>
-            <TableHeader className="bg-slate-50/80 dark:bg-slate-800/50">
+            <TableHeader className="bg-[#faf7f0]/70 dark:bg-slate-800/50">
               <TableRow>
-                <TableHead className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                <TableHead className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                   Record / Legacy ID
                 </TableHead>
-                <TableHead className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                <TableHead className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                   Donor Type
                 </TableHead>
-                <TableHead className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                <TableHead className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                   Donor Name
                 </TableHead>
-                <TableHead className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                <TableHead className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                   Aadhaar Number
                 </TableHead>
-                <TableHead className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                <TableHead className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                   Mobile
                 </TableHead>
-                <TableHead className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                <TableHead className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                   Blood Group
                 </TableHead>
-                <TableHead className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                <TableHead className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                   Hospital / Clinic
                 </TableHead>
-                <TableHead className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                <TableHead className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                   Reg / Schedule Date
                 </TableHead>
-                <TableHead className="text-xs font-bold text-right text-slate-700 dark:text-slate-300">
+                <TableHead className="text-xs font-bold text-right text-[#1d3840] dark:text-slate-300">
                   Actions
                 </TableHead>
               </TableRow>
@@ -410,11 +410,11 @@ export default function PreviousDataPage() {
                 <TableRow>
                   <TableCell colSpan={9} className="h-36 text-center">
                     <div className="flex flex-col items-center justify-center gap-2 text-muted-foreground text-xs">
-                      <Database className="w-8 h-8 text-slate-300 dark:text-slate-700 stroke-1" />
-                      <p className="font-semibold text-slate-600 dark:text-slate-400">
+                      <Database className="w-8 h-8 text-slate-300 dark:text-[#1d3840] stroke-1" />
+                      <p className="font-semibold text-[#41595f] dark:text-[#536c72]">
                         No previous donor records found.
                       </p>
-                      <p className="text-[11px] text-slate-400 max-w-sm">
+                      <p className="text-[11px] text-[#536c72] max-w-sm">
                         Use the "Add Previous Record" button above to enter historical paperwork or offline files with zero required fields.
                       </p>
                     </div>
@@ -430,12 +430,12 @@ export default function PreviousDataPage() {
                   return (
                     <TableRow
                       key={record._id}
-                      className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition text-xs"
+                      className="hover:bg-[#faf7f0]/70 dark:hover:bg-slate-800/40 transition text-xs"
                     >
                       {/* Code */}
                       <TableCell className="font-mono font-medium">
                         <div>
-                          <span className="font-bold text-slate-900 dark:text-slate-100">
+                          <span className="font-bold text-[#162d34] dark:text-slate-100">
                             {record.recordCode || "—"}
                           </span>
                           {record.legacyId && (
@@ -463,7 +463,7 @@ export default function PreviousDataPage() {
                       {/* Full Name */}
                       <TableCell className="font-medium">
                         <div>
-                          <span className="font-bold text-slate-900 dark:text-slate-100">
+                          <span className="font-bold text-[#162d34] dark:text-slate-100">
                             {p.fullName || "—"}
                           </span>
                           {p.age && (
@@ -478,7 +478,7 @@ export default function PreviousDataPage() {
                       <TableCell>
                         {aadhaar ? (
                           <div className="flex items-center gap-1.5">
-                            <span className="font-mono text-xs font-semibold text-slate-800 dark:text-slate-200">
+                            <span className="font-mono text-xs font-semibold text-[#162d34] dark:text-slate-200">
                               {aadhaar.length === 12
                                 ? `XXXX-XXXX-${aadhaar.slice(-4)}`
                                 : aadhaar}
@@ -486,7 +486,7 @@ export default function PreviousDataPage() {
                             <button
                               type="button"
                               onClick={() => handleCopyAadhaar(aadhaar)}
-                              className="text-muted-foreground hover:text-slate-900 transition p-0.5 rounded cursor-pointer"
+                              className="text-muted-foreground hover:text-[#162d34] transition p-0.5 rounded cursor-pointer"
                               title="Copy full Aadhaar"
                             >
                               {copiedAadhaar === aadhaar ? (
@@ -539,7 +539,7 @@ export default function PreviousDataPage() {
                               setRecordToView(record);
                               setViewDialogOpen(true);
                             }}
-                            className="h-7 w-7 text-slate-600 hover:text-slate-900"
+                            className="h-7 w-7 text-[#41595f] hover:text-[#162d34]"
                             title="View Record"
                           >
                             <Eye className="w-3.5 h-3.5" />

@@ -171,7 +171,7 @@ export function SpermRegDetailDialog({
                         onOpenEdit(selectedReg);
                         onOpenChange(false);
                       }}
-                      className="h-8 rounded-xl text-xs gap-1.5 text-emerald-600 border-emerald-250 hover:bg-emerald-50 shadow-xs cursor-pointer"
+                      className="h-8 rounded-xl text-xs gap-1.5 text-emerald-600 border-emerald-300 hover:bg-emerald-50 shadow-xs cursor-pointer"
                     >
                       <Edit3 className="w-3.5 h-3.5" /> Edit Registration
                     </Button>
@@ -252,7 +252,7 @@ export function SpermRegDetailDialog({
                           )}
                           <div className="flex items-center gap-1.5 mb-1">
                             <div
-                              className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black ${
+                              className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
                                 step.done
                                   ? "bg-emerald-500 text-white"
                                   : step.locked
@@ -319,7 +319,7 @@ export function SpermRegDetailDialog({
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                       {/* Left Column: Form Details */}
-                      <div className="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border space-y-3">
+                      <div className="p-4 rounded-xl bg-[#faf7f0]/70 dark:bg-slate-900/40 border space-y-3">
                         <div className="flex items-center justify-between">
                           <h4 className="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 flex items-center gap-1.5">
                             <FileText className="w-3.5 h-3.5" />
@@ -466,7 +466,7 @@ export function SpermRegDetailDialog({
                       </div>
 
                       {/* Right Column: Uploaded Identity Documents */}
-                      <div className="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border space-y-3">
+                      <div className="p-4 rounded-xl bg-[#faf7f0]/70 dark:bg-slate-900/40 border space-y-3">
                         <div className="flex items-center justify-between">
                           <h4 className="text-xs font-bold uppercase tracking-wider text-blue-600 flex items-center gap-1.5">
                             <ShieldCheck className="w-3.5 h-3.5" />
@@ -623,7 +623,7 @@ export function SpermRegDetailDialog({
                             Complete! (Proceed to Step 2)
                           </div>
                         ) : (
-                          <div className="text-slate-700 dark:text-slate-300">
+                          <div className="text-[#1d3840] dark:text-slate-300">
                             Confirm that the name, father name, age (21–55), and
                             Aadhaar on the uploaded cards match the form above.
                           </div>
@@ -1297,7 +1297,7 @@ export function SpermRegDetailDialog({
                             />
                             <label
                               htmlFor="nitrogenLevelOk"
-                              className="font-semibold text-slate-700 dark:text-slate-300 cursor-pointer"
+                              className="font-semibold text-[#1d3840] dark:text-slate-300 cursor-pointer"
                             >
                               Liquid Nitrogen Level Verified &amp; Maintained at
                               -196°C

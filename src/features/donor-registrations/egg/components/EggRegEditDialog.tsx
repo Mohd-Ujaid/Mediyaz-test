@@ -827,7 +827,7 @@ export function EggRegEditDialog({
                 </div>
               ) : (
                 <div className="space-y-3">
-                  <div className="p-4 rounded-xl border bg-slate-50 dark:bg-slate-900/40 space-y-2">
+                  <div className="p-4 rounded-xl border bg-[#faf7f0]/70 dark:bg-slate-900/40 space-y-2">
                     <p className="text-xs font-bold">
                       Step-by-Step Instructions:
                     </p>

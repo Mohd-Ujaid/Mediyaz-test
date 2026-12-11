@@ -10,18 +10,18 @@ export function StepLabReports({ errors }: { errors?: Record<string, string> }) 
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-bold text-slate-900 dark:text-white">Laboratory Reports</h3>
-        <p className="text-xs text-slate-500 mt-1">
+        <h3 className="text-lg font-bold text-[#162d34] dark:text-white">Laboratory Reports</h3>
+        <p className="text-xs text-[#536c72] mt-1">
           Upload your recent laboratory test reports. All files must be in PDF format.
         </p>
       </div>
 
       {/* Viral Markers (multiple upload) */}
-      <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
-        <h4 className="text-sm font-bold text-slate-700 dark:text-slate-300">
+      <div className="p-4 rounded-xl bg-[#faf7f0]/70 dark:bg-slate-900 border border-[#1d3840]/12 dark:border-slate-800 space-y-3">
+        <h4 className="text-sm font-bold text-[#1d3840] dark:text-slate-300">
           Viral Markers <span className="text-red-500">*</span>
         </h4>
-        <p className="text-[10px] text-slate-400">
+        <p className="text-[10px] text-[#536c72]">
           Upload PDF reports for HIV, Hepatitis B, Hepatitis C, and VDRL.
         </p>
         <FileUploadField
@@ -40,8 +40,8 @@ export function StepLabReports({ errors }: { errors?: Record<string, string> }) 
         {labReports.viralMarkers && labReports.viralMarkers.length > 0 && (
           <div className="space-y-2 mt-2">
             {labReports.viralMarkers.map((report: any, idx: number) => (
-              <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <span className="text-xs font-medium text-slate-600 truncate">{report.name}</span>
+              <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-white dark:bg-slate-800 border border-[#1d3840]/12 dark:border-slate-700">
+                <span className="text-xs font-medium text-[#41595f] truncate">{report.name}</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -72,9 +72,9 @@ export function StepLabReports({ errors }: { errors?: Record<string, string> }) 
       />
 
       {/* Other Reports (multiple upload) */}
-      <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-[#1E293B] space-y-3">
-        <h4 className="text-sm font-bold text-slate-700 dark:text-slate-300">Other Reports</h4>
-        <p className="text-[10px] text-slate-400">Upload any additional medical reports (PDF format only).</p>
+      <div className="p-4 rounded-xl bg-[#faf7f0]/70 dark:bg-slate-900 border border-[#1d3840]/12 dark:border-[#1E293B] space-y-3">
+        <h4 className="text-sm font-bold text-[#1d3840] dark:text-slate-300">Other Reports</h4>
+        <p className="text-[10px] text-[#536c72]">Upload any additional medical reports (PDF format only).</p>
         <FileUploadField
           label="Additional Report PDF"
           value={null}
@@ -90,8 +90,8 @@ export function StepLabReports({ errors }: { errors?: Record<string, string> }) 
         {labReports.otherReports && labReports.otherReports.length > 0 && (
           <div className="space-y-2 mt-2">
             {labReports.otherReports.map((report: any, idx: number) => (
-              <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800">
-                <span className="text-xs font-medium text-slate-600 truncate">{report.name}</span>
+              <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-white dark:bg-slate-850 border border-[#1d3840]/12 dark:border-slate-800">
+                <span className="text-xs font-medium text-[#41595f] truncate">{report.name}</span>
                 <button
                   type="button"
                   onClick={() => {

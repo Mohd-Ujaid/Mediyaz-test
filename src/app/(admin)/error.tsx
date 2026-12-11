@@ -18,22 +18,22 @@ export default function AdminSectionError({
 
   return (
     <div className="min-h-[70vh] flex items-center justify-center p-6">
-      <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm p-8 text-center space-y-5">
+      <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-[#1d3840]/12 dark:border-slate-800 rounded-2xl shadow-sm p-8 text-center space-y-5">
         <div className="mx-auto w-16 h-16 bg-rose-50 dark:bg-rose-950/40 rounded-2xl flex items-center justify-center border border-rose-200 dark:border-rose-900">
           <AlertTriangle className="w-8 h-8 text-rose-600 dark:text-rose-400" />
         </div>
 
         <div className="space-y-2">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+          <h2 className="text-xl font-bold text-[#162d34] dark:text-slate-100 tracking-tight">
             Unable to load this section
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#536c72] dark:text-[#536c72] leading-relaxed">
             An unexpected error interrupted rendering for this admin view. Your navigation and session remain intact.
           </p>
         </div>
 
         {error?.digest && (
-          <div className="bg-slate-50 dark:bg-slate-800/60 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-500">
+          <div className="bg-[#faf7f0]/70 dark:bg-slate-800/60 px-3 py-2 rounded-lg border border-[#1d3840]/12 dark:border-slate-800 text-[11px] font-mono text-[#536c72]">
             Reference ID: {error.digest}
           </div>
         )}

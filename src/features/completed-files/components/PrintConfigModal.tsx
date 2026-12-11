@@ -267,7 +267,7 @@ export function PrintConfigModal({
                     type="button"
                     variant="outline"
                     onClick={() => onQuickPrint(selectedReg, false)}
-                    className="rounded-xl text-xs h-9 px-3 text-slate-700 dark:text-slate-300 hover:text-teal-600"
+                    className="rounded-xl text-xs h-9 px-3 text-[#1d3840] dark:text-slate-300 hover:text-teal-600"
                     title="Quick print without letterhead background"
                   >
                     Print Without Letterhead

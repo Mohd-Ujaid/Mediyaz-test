@@ -45,15 +45,15 @@ function PdfPageSheet({
 }) {
   if (inline) {
     return (
-      <div className="p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-900/10 mb-6 last:mb-0">
+      <div className="p-6 md:p-8 rounded-2xl border border-[#1d3840]/12 dark:border-slate-800 bg-[#edf5f2] dark:bg-slate-900/10 mb-6 last:mb-0">
         {/* Document Title */}
-        <div className="pb-3 border-b border-slate-150 dark:border-slate-850 mb-4 text-center">
+        <div className="pb-3 border-b border-[#1d3840]/15 dark:border-slate-800 mb-4 text-center">
           <h4 className="text-sm md:text-base font-extrabold uppercase tracking-wide text-teal-600 dark:text-teal-400">
             {title}
           </h4>
         </div>
         {/* Page Content */}
-        <div className="space-y-4 text-xs text-slate-700 dark:text-slate-350 leading-relaxed text-justify">
+        <div className="space-y-4 text-xs text-[#1d3840] dark:text-slate-300 leading-relaxed text-justify">
           {children}
         </div>
       </div>
@@ -64,13 +64,13 @@ function PdfPageSheet({
     <div className="bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 shadow-xl rounded-xl p-6 md:p-10 max-w-4xl mx-auto space-y-6 font-serif relative overflow-hidden print:border-none print:shadow-none print:p-0 print:break-after-page mb-12 print:mb-0">
       {/* Document Title */}
       <div className="text-center pb-4">
-        <h2 className="text-lg md:text-xl font-extrabold uppercase tracking-wide text-slate-900 dark:text-white underline underline-offset-4">
+        <h2 className="text-lg md:text-xl font-extrabold uppercase tracking-wide text-[#162d34] dark:text-white underline underline-offset-4">
           {title}
         </h2>
       </div>
 
       {/* Page Content */}
-      <div className="space-y-6 text-sm text-slate-800 dark:text-slate-300 leading-relaxed flex flex-col min-h-full">
+      <div className="space-y-6 text-sm text-[#162d34] dark:text-slate-300 leading-relaxed flex flex-col min-h-full">
         {children}
       </div>
     </div>
@@ -154,7 +154,7 @@ export function ReviewPage({
                 oocyte to needy couple/woman and agree to abide by following
                 terms.
               </p>
-              <p className="text-slate-600 dark:text-slate-400">
+              <p className="text-[#41595f] dark:text-[#536c72]">
                 मैं <DynamicField value={p.fullName} /> पत्नी{" "}
                 <DynamicField value={p.spouseName || "______________"} />, मकान
                 नं. <DynamicField value={formatAddress(c.currentAddress, c.city, c.state, c.country, c.pincode)} /> और आधार नंबर{" "}
@@ -172,7 +172,7 @@ export function ReviewPage({
                     as on today is more than twenty-three years and less than
                     thirty-five years.
                   </p>
-                  <p className="text-slate-600 dark:text-slate-400 mt-1">
+                  <p className="text-[#41595f] dark:text-[#536c72] mt-1">
                     मेरी जन्म तिथि <DynamicField value={p.dateOfBirth} /> है और
                     आज की मेरी आयु तेईस वर्ष से अधिक और पैंतीस वर्ष से कम है ।
                   </p>
@@ -184,7 +184,7 @@ export function ReviewPage({
                     reproductive technology services arising due to infertility,
                     disease and/or social and medical concerns.
                   </p>
-                  <p className="text-slate-600 dark:text-slate-400 mt-1">
+                  <p className="text-[#41595f] dark:text-[#536c72] mt-1">
                     मैं सहमत हूं कि मैं गैर-वाणिज्यिक उद्देश्य के लिए और बांझपन,
                     बीमारी और/या सामाजिक और चिकित्सा चिंताओं के कारण उत्पन्न
                     होने वाली सहायक प्रजनन प्रौद्योगिकी सेवाओं के उद्देश्यों के
@@ -198,7 +198,7 @@ export function ReviewPage({
                     Reproductive Technology (Regulation) Act, 2021 and Rules
                     made thereunder.
                   </p>
-                  <p className="text-slate-600 dark:text-slate-400 mt-1">
+                  <p className="text-[#41595f] dark:text-[#536c72] mt-1">
                     मैं सहमत हूं कि मैं पैथोलॉजी टेस्ट कराने की इच्छुक हूं, जो
                     कि सहायक प्रजनन प्रौद्योगिकी (विनियमन) अधिनियम, 2021 और उसके
                     तहत बनाए गए नियमों के प्रावधानों के तहत किया जाना आवश्यक है।
@@ -210,7 +210,7 @@ export function ReviewPage({
                     I am not suffering from any known infectious diseases or
                     genetic disorders.
                   </p>
-                  <p className="text-slate-600 dark:text-slate-400 mt-1">
+                  <p className="text-[#41595f] dark:text-[#536c72] mt-1">
                     मैं पुष्टि करती हूं कि इस स्तर पर और जहां तक ​​मेरी जानकारी
                     है, मैं किसी ज्ञात संक्रामक रोग या आनुवंशिक विकार से पीड़ित
                     नहीं हूं।
@@ -225,7 +225,7 @@ export function ReviewPage({
                     purposes specified in the Assisted Reproductive Technology
                     (Regulation) Act, 2021.
                   </p>
-                  <p className="text-slate-600 dark:text-slate-400 mt-1">
+                  <p className="text-[#41595f] dark:text-[#536c72] mt-1">
                     मैं सहमत हूं कि मैं अपना ऊसाइट/ अंडाणु जरूरतमंद दंपति/महिला
                     को दान कर दूंगी और जब भी एआरटी बैंक अर्थात् (मेडियाज़ एआरटी
                     बैंक) द्वारा सूचित किया जाएगा तो मैं एआरटी क्लिनिक जाऊंगी...
@@ -238,7 +238,7 @@ export function ReviewPage({
                     event the identity of recipient is come within my knowledge
                     as per law.
                   </p>
-                  <p className="text-slate-600 dark:text-slate-400 mt-1">
+                  <p className="text-[#41595f] dark:text-[#536c72] mt-1">
                     मैं सहमत हूं और पुष्टि करती हूं कि मैं प्राप्तकर्ता की पहचान
                     जानने की कोशिश नहीं करूंगी और कानून के अनुसार प्राप्तकर्ता
                     की पहचान मेरी जानकारी में आने की स्थिति में किसी भी व्यक्ति
@@ -255,7 +255,7 @@ export function ReviewPage({
                     never donate my oocyte to any couple/woman more than one in
                     my life.
                   </p>
-                  <p className="text-slate-600 dark:text-slate-400 mt-1">
+                  <p className="text-[#41595f] dark:text-[#536c72] mt-1">
                     मैं वचन देती हूं और पुष्टि करती हूं कि मैं पहली बार एआरटी
                     बैंक अर्थात् (मेडियाज़ एआरटी बैंक) के साथ अपना ओसाइट/अंडाणु
                     दान करने के लिए खुद को पंजीकृत कर रही हूं...
@@ -266,7 +266,7 @@ export function ReviewPage({
                     I confirm and verify that the above-mentioned facts are true
                     and correct to the best of my knowledge.
                   </p>
-                  <p className="text-slate-600 dark:text-slate-400 mt-1">
+                  <p className="text-[#41595f] dark:text-[#536c72] mt-1">
                     मैं पुष्टि करती हूं और सत्यापित करती हूं कि उपर्युक्त तथ्य
                     मेरी सर्वोत्तम जानकारी के अनुसार सत्य और सही हैं।
                   </p>
@@ -285,7 +285,7 @@ export function ReviewPage({
                       className="max-h-12 max-w-[150px] object-contain inline-block"
                     />
                   ) : (
-                    <span className="text-slate-400 italic text-xs">
+                    <span className="text-[#536c72] italic text-xs">
                       No Signature Uploaded
                     </span>
                   )}
@@ -343,7 +343,7 @@ export function ReviewPage({
                   deemed to mean and include legal representatives,
                   administrators, etc., of the said ART Bank);
                 </p>
-                <p className="text-slate-600 dark:text-slate-400">
+                <p className="text-[#41595f] dark:text-[#536c72]">
                   पहला भाग (मेडियाज़ एआरटी बैंक), जिसका कार्यालय 366/4,
                   गोविंदपुरी कालका जी नई दिल्ली 110019 में है...
                 </p>
@@ -365,7 +365,7 @@ export function ReviewPage({
                   legal representatives, administrators, etc., of the said
                   Clinic)
                 </p>
-                <p className="text-slate-600 dark:text-slate-400">
+                <p className="text-[#41595f] dark:text-[#536c72]">
                   दूसरा भाग है, मैं <DynamicField value={p.fullName} /> पत्नी{" "}
                   <DynamicField value={p.spouseName || "______________"} />,
                   मकान नं. <DynamicField value={formatAddress(c.currentAddress, c.city, c.state, c.country, c.pincode)} />
@@ -382,7 +382,7 @@ export function ReviewPage({
                     other purposes, to collect, screen and supply oocyte donor
                     to ART clinics for use in ART procedures.
                   </p>
-                  <p className="text-slate-600 dark:text-slate-400">
+                  <p className="text-[#41595f] dark:text-[#536c72]">
                     पहला भाग एआरटी बैंक है जो अन्य उद्देश्यों के साथ-साथ एआरटी
                     प्रक्रियाओं में उपयोग के लिए एआरटी क्लीनिकों में ओओसाइट डोनर
                     को इकट्ठा करने, स्क्रीन करने और आपूर्ति करने के लिए स्थापित
@@ -395,7 +395,7 @@ export function ReviewPage({
                     donate her oocytes to the ART clinic against a consideration
                     for the same.
                   </p>
-                  <p className="text-slate-600 dark:text-slate-400">
+                  <p className="text-[#41595f] dark:text-[#536c72]">
                     दूसरा भाग एक व्यक्ति का है जो स्वेच्छा से एआरटी क्लिनिक को
                     अपने अंडाणु दान करने के लिए सहमत हो गया है।
                   </p>
@@ -406,7 +406,7 @@ export function ReviewPage({
                     form this contract to facilitate the process with the laid
                     down terms and conditions.
                   </p>
-                  <p className="text-slate-600 dark:text-slate-400">
+                  <p className="text-[#41595f] dark:text-[#536c72]">
                     इसलिए, एआरटी बैंक और दाता ने निर्धारित नियमों और शर्तों के
                     साथ प्रक्रिया को सुविधाजनक बनाने के लिए यह अनुबंध तैयार किया
                     है।
@@ -486,7 +486,7 @@ export function ReviewPage({
                     For MEDIYAZ ART BANK
                   </div>
                   <div>Proprietor</div>
-                  <div className="mt-1 font-normal text-xs text-slate-500">
+                  <div className="mt-1 font-normal text-xs text-[#536c72]">
                     First Part
                   </div>
                 </div>
@@ -500,7 +500,7 @@ export function ReviewPage({
                         className="max-h-12 max-w-[150px] object-contain inline-block"
                       />
                     ) : (
-                      <span className="text-slate-400 italic text-xs">
+                      <span className="text-[#536c72] italic text-xs">
                         No Signature Uploaded
                       </span>
                     )}
@@ -508,7 +508,7 @@ export function ReviewPage({
                   <div className="border-t border-black w-48 mx-auto pt-2">
                     Signature of Donor
                   </div>
-                  <div className="mt-1 font-normal text-xs text-slate-500">
+                  <div className="mt-1 font-normal text-xs text-[#536c72]">
                     Second Part
                   </div>
                 </div>
@@ -518,59 +518,59 @@ export function ReviewPage({
 
           {/* SHEET 3: BASIC INFORMATION */}
           <PdfPageSheet pageNum={3} title="Basic Onboarding Information" inline={inline}>
-            <div className="space-y-6 text-slate-800 dark:text-slate-200">
+            <div className="space-y-6 text-[#162d34] dark:text-slate-200">
               {/* Grid for Personal Details */}
               <div className="space-y-2">
-                <h5 className="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800 pb-1">
+                <h5 className="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider border-b border-[#1d3840]/12 dark:border-slate-800 pb-1">
                   Personal Details
                 </h5>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
                   <div>
-                    <span className="text-slate-400 dark:text-slate-500 block">Full Name:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Full Name:</span>
                     <span className="font-bold">{p.fullName || "—"}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 dark:text-slate-500 block">Father's Name:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Father's Name:</span>
                     <span className="font-bold">{p.fatherName || "—"}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 dark:text-slate-500 block">Mother's Name:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Mother's Name:</span>
                     <span className="font-bold">{p.motherName || "—"}</span>
                   </div>
                   {donorType === "egg" && (
                     <>
                       <div>
-                        <span className="text-slate-400 dark:text-slate-500 block">Husband's Name:</span>
+                        <span className="text-[#536c72] dark:text-[#536c72] block">Husband's Name:</span>
                         <span className="font-bold">{p.husbandName || p.spouseName || "—"}</span>
                       </div>
                       <div>
-                        <span className="text-slate-400 dark:text-slate-500 block">Husband's Occupation:</span>
+                        <span className="text-[#536c72] dark:text-[#536c72] block">Husband's Occupation:</span>
                         <span className="font-bold">{p.husbandOccupation || p.spouseOccupation || "—"}</span>
                       </div>
                     </>
                   )}
                   <div>
-                    <span className="text-slate-400 dark:text-slate-500 block">Gender:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Gender:</span>
                     <span className="font-bold capitalize">{p.gender || "—"}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 dark:text-slate-500 block">Date of Birth:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Date of Birth:</span>
                     <span className="font-bold">{p.dateOfBirth || "—"}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 dark:text-slate-500 block">Age:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Age:</span>
                     <span className="font-bold">{p.age || "—"} years</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 dark:text-slate-500 block">Marital Status:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Marital Status:</span>
                     <span className="font-bold">{p.maritalStatus || "—"}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 dark:text-slate-500 block">Nationality:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Nationality:</span>
                     <span className="font-bold">{p.nationality || "—"}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 dark:text-slate-500 block">Aadhaar Number:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Aadhaar Number:</span>
                     <span className="font-bold tracking-wider">{p.aadhaarNumber || "—"}</span>
                   </div>
                 </div>
@@ -578,30 +578,30 @@ export function ReviewPage({
 
               {/* Grid for Contact Details */}
               <div className="space-y-2">
-                <h5 className="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800 pb-1">
+                <h5 className="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider border-b border-[#1d3840]/12 dark:border-slate-800 pb-1">
                   Contact Details
                 </h5>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
                   <div>
-                    <span className="text-slate-400 dark:text-slate-500 block">Mobile Number:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Mobile Number:</span>
                     <span className="font-bold">{c.mobileNumber || "—"}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 dark:text-slate-500 block">Alternate Mobile:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Alternate Mobile:</span>
                     <span className="font-bold">{c.alternateMobile || "—"}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 dark:text-slate-500 block">Email Address:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Email Address:</span>
                     <span className="font-bold">{c.emailAddress || "—"}</span>
                   </div>
                   <div className="col-span-2">
-                    <span className="text-slate-400 dark:text-slate-500 block">Current Address:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Current Address:</span>
                     <span className="font-bold">
                       {formatAddress(c.currentAddress, c.city, c.state, c.country, c.pincode) || "—"}
                     </span>
                   </div>
                   <div>
-                    <span className="text-slate-400 dark:text-slate-500 block">Permanent Address:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Permanent Address:</span>
                     <span className="font-bold">
                       {formatAddress(c.permanentAddress, c.city, c.state, c.country, c.pincode) || "—"}
                     </span>
@@ -611,32 +611,32 @@ export function ReviewPage({
 
               {/* Grid for Physical Characteristics */}
               <div className="space-y-2">
-                <h5 className="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800 pb-1">
+                <h5 className="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider border-b border-[#1d3840]/12 dark:border-slate-800 pb-1">
                   Physical Characteristics & Traits
                 </h5>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
                   <div>
-                    <span className="text-slate-400 dark:text-slate-500 block">Height:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Height:</span>
                     <span className="font-bold">{p.height || "—"}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 dark:text-slate-500 block">Weight:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Weight:</span>
                     <span className="font-bold">{p.weight || "—"}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 dark:text-slate-500 block">Blood Group:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Blood Group:</span>
                     <span className="font-bold">{p.bloodGroup || "—"}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 dark:text-slate-500 block">Eye Color:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Eye Color:</span>
                     <span className="font-bold">{p.eyeColor || "—"}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 dark:text-slate-500 block">Hair Color:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Hair Color:</span>
                     <span className="font-bold">{p.hairColor || "—"}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 dark:text-slate-500 block">Complexion:</span>
+                    <span className="text-[#536c72] dark:text-[#536c72] block">Complexion:</span>
                     <span className="font-bold">{p.complexion || "—"}</span>
                   </div>
                 </div>
@@ -665,7 +665,7 @@ export function ReviewPage({
               <DynamicField value={p.dateOfBirth} />, is willing to donate my
               Sperm to needy couple/woman and agree to abide by following terms.
             </p>
-            <p className="text-slate-600 dark:text-slate-400">
+            <p className="text-[#41595f] dark:text-[#536c72]">
               मैं, श्री <DynamicField value={p.fullName} />, आयु{" "}
               <DynamicField value={p.age} /> वर्ष, निवासी{" "}
               <DynamicField value={formatAddress(c.currentAddress, c.city, c.state, c.country, c.pincode)} />; आधार कार्ड संख्या{" "}
@@ -682,7 +682,7 @@ export function ReviewPage({
                   on today is more than twenty-one years and less than
                   fifty-five years.
                 </p>
-                <p className="text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-[#41595f] dark:text-[#536c72] mt-1">
                   मेरी जन्मतिथि <DynamicField value={p.dateOfBirth} /> है, आज के
                   हिसाब से मेरी उम्र इक्कीस साल से ज़्यादा और पचपन साल से कम है।
                 </p>
@@ -694,7 +694,7 @@ export function ReviewPage({
                   reproductive technology services arising due to infertility,
                   disease and/or social and medical concerns.
                 </p>
-                <p className="text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-[#41595f] dark:text-[#536c72] mt-1">
                   मैं सहमत हूँ कि मैं अपने स्पर्म को गैर-व्यावसायिक उद्देश्य के
                   लिए और बांझपन, बीमारी और/या सामाजिक और मेडिकल चिंताओं के कारण
                   होने वाली असिस्टेड रिप्रोडक्टिव टेक्नोलॉजी सेवाओं के
@@ -708,7 +708,7 @@ export function ReviewPage({
                   Reproductive Technology (Regulation) Act, 2021 and Rules made
                   thereunder.
                 </p>
-                <p className="text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-[#41595f] dark:text-[#536c72] mt-1">
                   मैं सहमत हूं कि मैं पैथोलॉजी टेस्ट कराने की इच्छुक हूं, जो कि
                   सहायक प्रजनन प्रौद्योगिकी (विनियमन) अधिनियम, 2021 और उसके तहत
                   बनाए गए नियमों के प्रावधानों के तहत किया जाना आवश्यक है।
@@ -720,7 +720,7 @@ export function ReviewPage({
                   am not suffering from any known infectious diseases or genetic
                   disorders.
                 </p>
-                <p className="text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-[#41595f] dark:text-[#536c72] mt-1">
                   मैं पुष्टि करती हूं कि इस स्तर पर और जहां तक ​​मेरी जानकारी
                   है, मैं किसी ज्ञात संक्रामक रोग या आनुवंशिक विकार से पीड़ित
                   नहीं हूं।
@@ -734,7 +734,7 @@ export function ReviewPage({
                   preserved, same may be used for the purposes specified in the
                   Assisted Reproductive Technology (Regulation) Act, 2021.
                 </p>
-                <p className="text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-[#41595f] dark:text-[#536c72] mt-1">
                   मैं सहमत हूँ कि मैं ज़रूरतमंद कपल/महिला को अपना स्पर्म डोनेट
                   करूँगा और जब भी ART बैंक, यानी मेडियाज़ आर्ट बैंक द्वारा मुझे
                   बताया जाएगा, तो मैं वहाँ जाऊँगा...
@@ -746,7 +746,7 @@ export function ReviewPage({
                   recipient and disclose the same to any person in the event the
                   identity of recipient is come within my knowledge as per law.
                 </p>
-                <p className="text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-[#41595f] dark:text-[#536c72] mt-1">
                   मैं सहमत हूँ और पुष्टि करता हूँ कि मैं प्राप्तकर्ता की पहचान
                   जानने की कोशिश नहीं करूँगा और अगर कानून के अनुसार प्राप्तकर्ता
                   की पहचान मेरे सामने आती है, तो मैं उसे किसी भी व्यक्ति को नहीं
@@ -762,7 +762,7 @@ export function ReviewPage({
                   donated my sperm to any couple/woman in past and will never
                   donate my oocyte to any couple/woman more than one in my life.
                 </p>
-                <p className="text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-[#41595f] dark:text-[#536c72] mt-1">
                   मैं यह वादा करता हूँ और पुष्टि करता हूँ कि मैं पहली बार ART
                   बैंक यानी (मेडियज़ आर्ट बैंक) में अपना स्पर्म डोनेट करने के
                   लिए रजिस्टर कर रहा हूँ...
@@ -773,7 +773,7 @@ export function ReviewPage({
                   I confirm and verify that the above-mentioned facts are true
                   and correct to the best of my knowledge.
                 </p>
-                <p className="text-slate-600 dark:text-slate-400 mt-1">
+                <p className="text-[#41595f] dark:text-[#536c72] mt-1">
                   मैं पुष्टि करता हूँ और वेरिफ़ाई करता हूँ कि ऊपर बताए गए तथ्य
                   मेरी जानकारी के अनुसार सही और सच हैं।
                 </p>
@@ -792,7 +792,7 @@ export function ReviewPage({
                     className="max-h-12 max-w-[150px] object-contain inline-block"
                   />
                 ) : (
-                  <span className="text-slate-400 italic text-xs">
+                  <span className="text-[#536c72] italic text-xs">
                     No Signature Uploaded
                   </span>
                 )}
@@ -937,7 +937,7 @@ export function ReviewPage({
                       className="max-h-12 max-w-[150px] object-contain inline-block"
                     />
                   ) : (
-                    <span className="text-slate-400 italic text-xs">
+                    <span className="text-[#536c72] italic text-xs">
                       No Signature Uploaded
                     </span>
                   )}
@@ -1006,7 +1006,7 @@ export function ReviewPage({
                     className="max-h-12 max-w-[150px] object-contain inline-block"
                   />
                 ) : (
-                  <span className="text-slate-400 italic text-xs">
+                  <span className="text-[#536c72] italic text-xs">
                     No Signature Uploaded
                   </span>
                 )}
@@ -1075,59 +1075,59 @@ export function ReviewPage({
 
         {/* SHEET 4: BASIC INFORMATION */}
         <PdfPageSheet pageNum={4} title="Basic Onboarding Information" inline={inline}>
-          <div className="space-y-6 text-slate-800 dark:text-slate-200">
+          <div className="space-y-6 text-[#162d34] dark:text-slate-200">
             {/* Grid for Personal Details */}
             <div className="space-y-2">
-              <h5 className="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800 pb-1">
+              <h5 className="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider border-b border-[#1d3840]/12 dark:border-slate-800 pb-1">
                 Personal Details
               </h5>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
                 <div>
-                  <span className="text-slate-400 dark:text-slate-500 block">Full Name:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Full Name:</span>
                   <span className="font-bold">{p.fullName || "—"}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 dark:text-slate-500 block">Father's Name:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Father's Name:</span>
                   <span className="font-bold">{p.fatherName || "—"}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 dark:text-slate-500 block">Mother's Name:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Mother's Name:</span>
                   <span className="font-bold">{p.motherName || "—"}</span>
                 </div>
                 {donorType === "egg" && (
                   <>
                     <div>
-                      <span className="text-slate-400 dark:text-slate-500 block">Husband's Name:</span>
+                      <span className="text-[#536c72] dark:text-[#536c72] block">Husband's Name:</span>
                       <span className="font-bold">{p.husbandName || p.spouseName || "—"}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 dark:text-slate-500 block">Husband's Occupation:</span>
+                      <span className="text-[#536c72] dark:text-[#536c72] block">Husband's Occupation:</span>
                       <span className="font-bold">{p.husbandOccupation || p.spouseOccupation || "—"}</span>
                     </div>
                   </>
                 )}
                 <div>
-                  <span className="text-slate-400 dark:text-slate-500 block">Gender:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Gender:</span>
                   <span className="font-bold capitalize">{p.gender || "—"}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 dark:text-slate-500 block">Date of Birth:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Date of Birth:</span>
                   <span className="font-bold">{p.dateOfBirth || "—"}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 dark:text-slate-500 block">Age:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Age:</span>
                   <span className="font-bold">{p.age || "—"} years</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 dark:text-slate-500 block">Marital Status:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Marital Status:</span>
                   <span className="font-bold">{p.maritalStatus || "—"}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 dark:text-slate-500 block">Nationality:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Nationality:</span>
                   <span className="font-bold">{p.nationality || "—"}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 dark:text-slate-500 block">Aadhaar Number:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Aadhaar Number:</span>
                   <span className="font-bold tracking-wider">{p.aadhaarNumber || "—"}</span>
                 </div>
               </div>
@@ -1135,30 +1135,30 @@ export function ReviewPage({
 
             {/* Grid for Contact Details */}
             <div className="space-y-2">
-              <h5 className="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800 pb-1">
+              <h5 className="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider border-b border-[#1d3840]/12 dark:border-slate-800 pb-1">
                 Contact Details
               </h5>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
                 <div>
-                  <span className="text-slate-400 dark:text-slate-500 block">Mobile Number:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Mobile Number:</span>
                   <span className="font-bold">{c.mobileNumber || "—"}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 dark:text-slate-500 block">Alternate Mobile:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Alternate Mobile:</span>
                   <span className="font-bold">{c.alternateMobile || "—"}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 dark:text-slate-500 block">Email Address:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Email Address:</span>
                   <span className="font-bold">{c.emailAddress || "—"}</span>
                 </div>
                 <div className="col-span-2">
-                  <span className="text-slate-400 dark:text-slate-500 block">Current Address:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Current Address:</span>
                   <span className="font-bold">
                     {formatAddress(c.currentAddress, c.city, c.state, c.country, c.pincode) || "—"}
                   </span>
                 </div>
                 <div>
-                  <span className="text-slate-400 dark:text-slate-500 block">Permanent Address:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Permanent Address:</span>
                   <span className="font-bold">
                     {formatAddress(c.permanentAddress, c.city, c.state, c.country, c.pincode) || "—"}
                   </span>
@@ -1168,32 +1168,32 @@ export function ReviewPage({
 
             {/* Grid for Physical Characteristics */}
             <div className="space-y-2">
-              <h5 className="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800 pb-1">
+              <h5 className="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider border-b border-[#1d3840]/12 dark:border-slate-800 pb-1">
                 Physical Characteristics & Traits
               </h5>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
                 <div>
-                  <span className="text-slate-400 dark:text-slate-500 block">Height:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Height:</span>
                   <span className="font-bold">{p.height || "—"}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 dark:text-slate-500 block">Weight:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Weight:</span>
                   <span className="font-bold">{p.weight || "—"}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 dark:text-slate-500 block">Blood Group:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Blood Group:</span>
                   <span className="font-bold">{p.bloodGroup || "—"}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 dark:text-slate-500 block">Eye Color:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Eye Color:</span>
                   <span className="font-bold">{p.eyeColor || "—"}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 dark:text-slate-500 block">Hair Color:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Hair Color:</span>
                   <span className="font-bold">{p.hairColor || "—"}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 dark:text-slate-500 block">Complexion:</span>
+                  <span className="text-[#536c72] dark:text-[#536c72] block">Complexion:</span>
                   <span className="font-bold">{p.complexion || "—"}</span>
                 </div>
               </div>

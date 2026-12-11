@@ -87,7 +87,7 @@ export function HospitalPaymentModal({
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-slate-800/50 space-y-3">
+              <div className="p-3.5 rounded-xl border bg-[#faf7f0]/70 dark:bg-slate-800/50 space-y-3">
                 <div className="flex items-center justify-between border-b pb-2">
                   <span className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center gap-1.5">
                     <Receipt className="w-3.5 h-3.5 text-teal-600" />
@@ -179,7 +179,7 @@ export function HospitalPaymentModal({
                       Reimbursement ₹{currentReimb.toLocaleString("en-IN")} + Service ₹{currentServ.toLocaleString("en-IN")}
                     </span>
                   </div>
-                  <span className="text-base font-black text-teal-700 dark:text-teal-300">
+                  <span className="text-base font-bold text-teal-700 dark:text-teal-300">
                     = ₹{currentTotal.toLocaleString("en-IN")} Deal
                   </span>
                 </div>
@@ -222,7 +222,7 @@ export function HospitalPaymentModal({
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
                         currentTdsPct === preset.value
                           ? "bg-amber-600 text-white border-amber-600 shadow-xs"
-                          : "bg-background border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-muted"
+                          : "bg-background border-[#1d3840]/12 dark:border-slate-700 text-[#1d3840] dark:text-slate-300 hover:bg-muted"
                       }`}
                     >
                       {preset.label}

@@ -230,7 +230,7 @@ export function StepPersonalInfo({ errors, donorType: propDonorType }: { errors?
     if (isFieldPrefilled) {
       return `${baseStyle} border-emerald-500 bg-emerald-500/5 ring-1 ring-emerald-500/20`;
     }
-    return `${baseStyle} border-slate-200 dark:border-slate-800`;
+    return `${baseStyle} border-[#1d3840]/12 dark:border-slate-800`;
   };
 
   const getSelectClassName = (fieldKey: string, baseStyle = "w-full h-9 px-3 rounded-[10px] border bg-white dark:bg-slate-955 text-xs focus:outline-none focus:ring-1 focus:ring-teal-500 focus:border-teal-500", isFieldPrefilled = false) => {
@@ -241,7 +241,7 @@ export function StepPersonalInfo({ errors, donorType: propDonorType }: { errors?
     if (isFieldPrefilled) {
       return `${baseStyle} border-emerald-500 bg-emerald-500/5 ring-1 ring-emerald-500/20`;
     }
-    return `${baseStyle} border-slate-200 dark:border-slate-800`;
+    return `${baseStyle} border-[#1d3840]/12 dark:border-slate-800`;
   };
 
   const getContactFieldClassName = (fieldKey: string, baseStyle = "w-full h-9 px-3 rounded-[10px] border bg-white dark:bg-slate-955 text-xs focus-visible:ring-teal-500") => {
@@ -249,7 +249,7 @@ export function StepPersonalInfo({ errors, donorType: propDonorType }: { errors?
     if (hasError) {
       return `${baseStyle} border-red-500 focus-visible:ring-red-500 focus-visible:border-red-500 ring-1 ring-red-500/20`;
     }
-    return `${baseStyle} border-slate-200 dark:border-slate-800`;
+    return `${baseStyle} border-[#1d3840]/12 dark:border-slate-800`;
   };
 
   const getContactSelectClassName = (fieldKey: string, baseStyle = "w-full h-9 px-3 rounded-[10px] border bg-white dark:bg-slate-955 text-xs focus:outline-none focus:ring-1 focus:ring-teal-500 focus:border-teal-500") => {
@@ -257,7 +257,7 @@ export function StepPersonalInfo({ errors, donorType: propDonorType }: { errors?
     if (hasError) {
       return `${baseStyle} border-red-500 focus:ring-red-500 focus:border-red-500 ring-1 ring-red-500/20`;
     }
-    return `${baseStyle} border-slate-200 dark:border-slate-800`;
+    return `${baseStyle} border-[#1d3840]/12 dark:border-slate-800`;
   };
 
   const renderError = (fieldKey: string) => {
@@ -275,14 +275,14 @@ export function StepPersonalInfo({ errors, donorType: propDonorType }: { errors?
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-bold text-slate-900 dark:text-white">Personal Information</h3>
-        <p className="text-xs text-slate-500 mt-1">Please fill in your personal details accurately as per government-issued ID.</p>
+        <h3 className="text-lg font-bold text-[#162d34] dark:text-white">Personal Information</h3>
+        <p className="text-xs text-[#536c72] mt-1">Please fill in your personal details accurately as per government-issued ID.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {/* Full Name */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300 flex items-center justify-between">
             <span>Full Name <span className="text-red-500">*</span></span>
             {isPrefilled && <span className="text-[9px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-400 font-bold px-1.5 py-0.2 rounded scale-90">Prefilled from Inquiry</span>}
           </label>
@@ -297,21 +297,21 @@ export function StepPersonalInfo({ errors, donorType: propDonorType }: { errors?
 
         {/* Father Name */}
         {/* <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Father&apos;s Name <span className="text-red-500">*</span></label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Father&apos;s Name <span className="text-red-500">*</span></label>
           <Input placeholder="Enter father's name" value={personalInfo.fatherName} onChange={(e) => updatePersonalInfo({ fatherName: e.target.value })} className={getFieldClassName("fatherName")} />
           {renderError("fatherName")}
         </div> */}
 
         {/* Mother Name */}
         {/* <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Mother&apos;s Name <span className="text-red-500">*</span></label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Mother&apos;s Name <span className="text-red-500">*</span></label>
           <Input placeholder="Enter mother's name" value={personalInfo.motherName} onChange={(e) => updatePersonalInfo({ motherName: e.target.value })} className={getFieldClassName("motherName")} />
           {renderError("motherName")}
         </div> */}
 
         {/* Gender */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300 flex items-center justify-between">
             <span>Gender <span className="text-red-500">*</span></span>
             {isPrefilled && <span className="text-[9px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-400 font-bold px-1.5 py-0.2 rounded scale-90">Prefilled from Inquiry</span>}
           </label>
@@ -328,7 +328,7 @@ export function StepPersonalInfo({ errors, donorType: propDonorType }: { errors?
 
         {/* Date of Birth */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300 flex items-center justify-between">
             <span>Date of Birth <span className="text-red-500">*</span></span>
             {isPrefilled && <span className="text-[9px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-400 font-bold px-1.5 py-0.2 rounded scale-90">Prefilled from Inquiry</span>}
           </label>
@@ -343,21 +343,21 @@ export function StepPersonalInfo({ errors, donorType: propDonorType }: { errors?
 
         {/* Age (Auto-calculated) */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center justify-between">
-            <span>Age <span className="text-[10px] text-slate-400">(Auto)</span></span>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300 flex items-center justify-between">
+            <span>Age <span className="text-[10px] text-[#536c72]">(Auto)</span></span>
             {isPrefilled && <span className="text-[9px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-400 font-bold px-1.5 py-0.2 rounded scale-90">Prefilled from Inquiry</span>}
           </label>
           <Input 
             value={personalInfo.age ?? ""} 
             readOnly 
-            className={getFieldClassName("age", "rounded-[10px] text-xs h-9 bg-slate-50 dark:bg-slate-900 text-slate-800", isPrefilled)} 
+            className={getFieldClassName("age", "rounded-[10px] text-xs h-9 bg-[#faf7f0]/70 dark:bg-slate-900 text-[#162d34]", isPrefilled)} 
           />
           {renderError("age")}
         </div>
 
         {/* Marital Status */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Marital Status <span className="text-red-500">*</span></label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Marital Status <span className="text-red-500">*</span></label>
           <select 
             value={personalInfo.maritalStatus || ""} 
             onChange={(e) => {
@@ -380,7 +380,7 @@ export function StepPersonalInfo({ errors, donorType: propDonorType }: { errors?
         {donorType === "egg" && (personalInfo.maritalStatus === "Married" || personalInfo.maritalStatus === "Divorced" || personalInfo.maritalStatus === "Widowed") && (
           <>
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Husband&apos;s Name <span className="text-[10px] text-slate-400 font-normal">(Optional)</span></label>
+              <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Husband&apos;s Name <span className="text-[10px] text-[#536c72] font-normal">(Optional)</span></label>
               <Input 
                 placeholder="Enter husband's name" 
                 value={personalInfo.spouseName || personalInfo.husbandName || ""} 
@@ -391,7 +391,7 @@ export function StepPersonalInfo({ errors, donorType: propDonorType }: { errors?
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Husband&apos;s Education <span className="text-[10px] text-slate-400 font-normal">(Optional)</span></label>
+              <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Husband&apos;s Education <span className="text-[10px] text-[#536c72] font-normal">(Optional)</span></label>
               <Input 
                 placeholder="e.g. 10th, Graduate" 
                 value={personalInfo.spouseEducation || ""} 
@@ -402,7 +402,7 @@ export function StepPersonalInfo({ errors, donorType: propDonorType }: { errors?
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Husband&apos;s Occupation <span className="text-[10px] text-slate-400 font-normal">(Optional)</span></label>
+              <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Husband&apos;s Occupation <span className="text-[10px] text-[#536c72] font-normal">(Optional)</span></label>
               <Input 
                 placeholder="e.g. Job, Business" 
                 value={personalInfo.spouseOccupation || personalInfo.husbandOccupation || ""} 
@@ -416,7 +416,7 @@ export function StepPersonalInfo({ errors, donorType: propDonorType }: { errors?
 
         {/* Blood Group */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Blood Group <span className="text-red-500">*</span></label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Blood Group <span className="text-red-500">*</span></label>
           <select value={personalInfo.bloodGroup || ""} onChange={(e) => updatePersonalInfo({ bloodGroup: e.target.value as any })}
             className={getSelectClassName("bloodGroup")}>
             <option value="" disabled>Select Blood Group</option>
@@ -427,7 +427,7 @@ export function StepPersonalInfo({ errors, donorType: propDonorType }: { errors?
 
         {/* Religion */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Religion <span className="text-red-500">*</span></label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Religion <span className="text-red-500">*</span></label>
           <select value={personalInfo.religion || ""} onChange={(e) => updatePersonalInfo({ religion: e.target.value })}
             className={getSelectClassName("religion")}>
             <option value="">Select Religion</option>
@@ -444,7 +444,7 @@ export function StepPersonalInfo({ errors, donorType: propDonorType }: { errors?
 
         {/* Monthly Income */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Monthly Income <span className="text-[10px] text-slate-400">(Optional)</span></label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Monthly Income <span className="text-[10px] text-[#536c72]">(Optional)</span></label>
           <Input placeholder="e.g. 15k or 15000" value={personalInfo.monthlyIncome || ""} onChange={(e) => updatePersonalInfo({ monthlyIncome: e.target.value })} className={getFieldClassName("monthlyIncome")} />
           {renderError("monthlyIncome")}
         </div>
@@ -452,7 +452,7 @@ export function StepPersonalInfo({ errors, donorType: propDonorType }: { errors?
         {/* Hobby (Only for Sperm Donors) */}
         {donorType === "sperm" && (
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Hobby <span className="text-[10px] text-slate-400">(Optional)</span></label>
+            <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Hobby <span className="text-[10px] text-[#536c72]">(Optional)</span></label>
             <Input placeholder="e.g. Listening Music, Reading" value={personalInfo.hobby || ""} onChange={(e) => updatePersonalInfo({ hobby: e.target.value })} className={getFieldClassName("hobby")} />
             {renderError("hobby")}
           </div>
@@ -462,76 +462,76 @@ export function StepPersonalInfo({ errors, donorType: propDonorType }: { errors?
 
         {/* Education */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Education <span className="text-red-500">*</span></label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Education <span className="text-red-500">*</span></label>
           <Input placeholder="Highest qualification" value={personalInfo.education} onChange={(e) => updatePersonalInfo({ education: e.target.value })} className={getFieldClassName("education")} />
           {renderError("education")}
         </div>
 
         {/* Occupation */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Occupation <span className="text-red-500">*</span></label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Occupation <span className="text-red-500">*</span></label>
           <Input placeholder="Current profession" value={personalInfo.occupation} onChange={(e) => updatePersonalInfo({ occupation: e.target.value })} className={getFieldClassName("occupation")} />
           {renderError("occupation")}
         </div>
 
         {/* Height */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Height <span className="text-red-500">*</span></label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Height <span className="text-red-500">*</span></label>
           <Input placeholder="e.g. 175 cm" value={personalInfo.height} onChange={(e) => updatePersonalInfo({ height: e.target.value })} className={getFieldClassName("height")} />
           {renderError("height")}
         </div>
 
         {/* Weight */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Weight <span className="text-red-500">*</span></label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Weight <span className="text-red-500">*</span></label>
           <Input placeholder="e.g. 70 kg" value={personalInfo.weight} onChange={(e) => updatePersonalInfo({ weight: e.target.value })} className={getFieldClassName("weight")} />
           {renderError("weight")}
         </div>
 
         {/* Eye Color */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Eye Color</label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Eye Color</label>
           <Input placeholder="Brown / Blue / Green" value={personalInfo.eyeColor || ""} onChange={(e) => updatePersonalInfo({ eyeColor: e.target.value })} className={getFieldClassName("eyeColor")} />
           {renderError("eyeColor")}
         </div>
 
         {/* Hair Color */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Hair Color</label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Hair Color</label>
           <Input placeholder="Black / Brown / Blonde" value={personalInfo.hairColor || ""} onChange={(e) => updatePersonalInfo({ hairColor: e.target.value })} className={getFieldClassName("hairColor")} />
           {renderError("hairColor")}
         </div>
 
         {/* Complexion */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Skin Colour</label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Skin Colour</label>
           <Input placeholder="Fair / Wheatish / Dark" value={personalInfo.complexion || ""} onChange={(e) => updatePersonalInfo({ complexion: e.target.value })} className={getFieldClassName("complexion")} />
           {renderError("complexion")}
         </div>
 
         {/* Aadhaar Number */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Aadhaar Number <span className="text-red-500">*</span></label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Aadhaar Number <span className="text-red-500">*</span></label>
           <Input 
             placeholder="12-digit Aadhaar number" 
             maxLength={12} 
             value={personalInfo.aadhaarNumber} 
             disabled 
-            className="rounded-[10px] text-xs h-9 bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-800 cursor-not-allowed text-slate-500" 
+            className="rounded-[10px] text-xs h-9 bg-[#edf5f2] dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800 cursor-not-allowed text-[#536c72]" 
           />
           {renderError("aadhaarNumber")}
         </div>
 
         {/* PAN Number */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">PAN Number <span className="text-[10px] text-slate-400">(Optional)</span></label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">PAN Number <span className="text-[10px] text-[#536c72]">(Optional)</span></label>
           <Input placeholder="ABCDE1234F" maxLength={10} value={personalInfo.panNumber || ""} onChange={(e) => updatePersonalInfo({ panNumber: e.target.value.toUpperCase() })} className={getFieldClassName("panNumber")} />
           {renderError("panNumber")}
         </div>
 
         {/* Country */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Country <span className="text-red-500">*</span></label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">Country <span className="text-red-500">*</span></label>
           <select
             value={customCountry ? "Other" : (contactInfo.country || "India")}
             onChange={(e) => {
@@ -570,7 +570,7 @@ export function StepPersonalInfo({ errors, donorType: propDonorType }: { errors?
 
         {/* State */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">State <span className="text-red-500">*</span></label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">State <span className="text-red-500">*</span></label>
           {!customCountry && contactInfo.country === "India" ? (
             <>
               <select
@@ -619,7 +619,7 @@ export function StepPersonalInfo({ errors, donorType: propDonorType }: { errors?
 
         {/* City */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">City <span className="text-red-500">*</span></label>
+          <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300">City <span className="text-red-500">*</span></label>
           {!customCountry && contactInfo.country === "India" && !customState ? (
             <>
               <select
@@ -667,12 +667,12 @@ export function StepPersonalInfo({ errors, donorType: propDonorType }: { errors?
 
       {/* Optional Sourcing Coordinator / Agent Code */}
       {effectiveDonorType === "egg" && (
-        <div className="border-t border-slate-100 dark:border-slate-800 pt-5 space-y-2">
+        <div className="border-t border-[#1d3840]/10 dark:border-slate-800 pt-5 space-y-2">
           <div>
-            <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200">
-              Agent / Coordinator Code <span className="text-slate-400 font-normal">(Optional)</span>
+            <h4 className="text-xs font-bold text-[#162d34] dark:text-slate-200">
+              Agent / Coordinator Code <span className="text-[#536c72] font-normal">(Optional)</span>
             </h4>
-            <p className="text-[11px] text-slate-500">If you are working with an authorized coordinator, enter their code.</p>
+            <p className="text-[11px] text-[#536c72]">If you are working with an authorized coordinator, enter their code.</p>
           </div>
           <div className="max-w-xs">
             <Input

@@ -230,7 +230,7 @@ export default function EggDetailDialog({
                             <GitBranch className="w-3 h-3 text-teal-600" />
                             {selectedReg.assignedBranch}
                             {selectedReg.assignedDoctor && (
-                              <span className="text-slate-400 font-normal">
+                              <span className="text-[#536c72] font-normal">
                                 • Dr. {selectedReg.assignedDoctor.replace(/^Dr\.?\s*/i, "")}
                               </span>
                             )}
@@ -256,7 +256,7 @@ export default function EggDetailDialog({
                         onOpenEdit(selectedReg);
                         onOpenChange(false);
                       }}
-                      className="h-8 text-xs text-emerald-600 border-emerald-250 hover:bg-emerald-50 rounded-xl gap-1 shadow-xs"
+                      className="h-8 text-xs text-emerald-600 border-emerald-300 hover:bg-emerald-50 rounded-xl gap-1 shadow-xs"
                     >
                       <Edit3 className="w-3.5 h-3.5" /> Edit Record
                     </Button>
@@ -280,7 +280,7 @@ export default function EggDetailDialog({
                             );
                           }
                         }}
-                        className="h-8 text-xs text-rose-600 border-rose-250 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl gap-1 shadow-xs"
+                        className="h-8 text-xs text-rose-600 border-[#c53b2c]/30 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl gap-1 shadow-xs"
                         title="Cancel registration"
                       >
                         <XCircle className="w-3.5 h-3.5" /> Cancel File
@@ -305,7 +305,7 @@ export default function EggDetailDialog({
                             );
                           }
                         }}
-                        className="h-8 text-xs text-emerald-600 border-emerald-250 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 rounded-xl gap-1 shadow-xs"
+                        className="h-8 text-xs text-emerald-600 border-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 rounded-xl gap-1 shadow-xs"
                         title="Re-approve registration"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" /> Re-Approve File
@@ -420,7 +420,7 @@ export default function EggDetailDialog({
                               ? "bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200"
                               : autoInfo.isEligibleForWaitingForm13
                               ? "bg-amber-50/70 dark:bg-amber-950/20 border-amber-200 ring-1 ring-amber-300"
-                              : "bg-slate-50 dark:bg-slate-900 border-slate-200"
+                              : "bg-[#faf7f0]/70 dark:bg-slate-900 border-[#1d3840]/12"
                           }`}
                         >
                           <div className="flex items-center gap-1.5 font-bold text-[11px]">
@@ -818,7 +818,7 @@ export default function EggDetailDialog({
                               )}
                             </div>
                           ) : (
-                            <div className="text-slate-600 dark:text-slate-400">
+                            <div className="text-[#41595f] dark:text-[#536c72]">
                               Upload the signed Form 13 PDF from the clinic to complete this file and move to Completed Files.
                             </div>
                           )}
@@ -853,7 +853,7 @@ export default function EggDetailDialog({
                                 size="sm"
                                 variant="outline"
                                 onClick={() => onOpenForm13Modal(selectedReg)}
-                                className="h-8 rounded-xl text-xs text-slate-700 hover:bg-slate-50"
+                                className="h-8 rounded-xl text-xs text-[#1d3840] hover:bg-[#faf7f0]/70"
                               >
                                 Replace PDF
                               </Button>
@@ -985,7 +985,7 @@ export default function EggDetailDialog({
                               )}
                             </div>
                           ) : (
-                            <div className="text-slate-600 dark:text-slate-400">
+                            <div className="text-[#41595f] dark:text-[#536c72]">
                               Upload the signed Form 14 screening certificate from the clinic.
                             </div>
                           )}
@@ -1012,7 +1012,7 @@ export default function EggDetailDialog({
                               <Button
                                 size="sm"
                                 onClick={() => onPrintForm14(selectedReg)}
-                                className="h-8 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white gap-1.5 shadow-xs"
+                                className="h-8 rounded-xl text-xs font-bold bg-[#1d3840] hover:bg-[#162d34] text-white gap-1.5 shadow-xs"
                               >
                                 <Printer className="w-3.5 h-3.5" /> Print Form 14 PDF
                               </Button>
@@ -1020,7 +1020,7 @@ export default function EggDetailDialog({
                                 size="sm"
                                 variant="outline"
                                 onClick={() => onOpenForm14Modal(selectedReg)}
-                                className="h-8 rounded-xl text-xs text-slate-700 hover:bg-slate-50"
+                                className="h-8 rounded-xl text-xs text-[#1d3840] hover:bg-[#faf7f0]/70"
                               >
                                 Replace PDF
                               </Button>
@@ -1071,7 +1071,7 @@ export default function EggDetailDialog({
                                 <Button
                                   size="sm"
                                   onClick={() => onOpenForm14Modal(selectedReg)}
-                                  className="h-8 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white gap-1.5 shadow-xs"
+                                  className="h-8 rounded-xl text-xs font-bold bg-[#1d3840] hover:bg-[#162d34] text-white gap-1.5 shadow-xs"
                                 >
                                   <Upload className="w-3.5 h-3.5" /> Upload Form 14 PDF
                                 </Button>

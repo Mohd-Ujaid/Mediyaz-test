@@ -447,10 +447,10 @@ export default function AdminReportsPage() {
     <div className="space-y-6 pb-12 print:bg-white print:p-0 animate-in fade-in duration-200">
       
       {/* Executive Console Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 print:hidden border-b border-slate-200 dark:border-slate-800 pb-5">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 print:hidden border-b border-[#1d3840]/12 dark:border-slate-800 pb-5">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+            <h1 className="text-2xl font-extrabold text-[#162d34] dark:text-white tracking-tight flex items-center gap-2">
               <FileSpreadsheet className="w-6 h-6 text-[#285b63]" />
               Analytical Reporting &amp; Regulatory Console
             </h1>
@@ -458,7 +458,7 @@ export default function AdminReportsPage() {
               Statutory Audits
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-[#536c72] mt-1">
             Generate, filter, and export administrative audits for donor dossiers, Form 13/14 filings, billing ledgers, and clinic quotas.
           </p>
         </div>
@@ -469,9 +469,9 @@ export default function AdminReportsPage() {
             variant="outline"
             size="sm"
             disabled={loading}
-            className="rounded-xl text-xs h-9 gap-1.5 border-slate-200 dark:border-slate-800"
+            className="rounded-xl text-xs h-9 gap-1.5 border-[#1d3840]/12 dark:border-slate-800"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#285b63]" : "text-slate-500"}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#285b63]" : "text-[#536c72]"}`} />
             <span>Sync</span>
           </Button>
 
@@ -489,7 +489,7 @@ export default function AdminReportsPage() {
             onClick={() => window.print()}
             variant="outline"
             size="sm"
-            className="rounded-xl text-xs h-9 gap-1.5 border-slate-200 dark:border-slate-800"
+            className="rounded-xl text-xs h-9 gap-1.5 border-[#1d3840]/12 dark:border-slate-800"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print Dossier</span>
@@ -514,65 +514,65 @@ export default function AdminReportsPage() {
             className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
               category === cat.id 
                 ? "border-teal-500 bg-teal-50/70 dark:bg-teal-950/40 ring-1 ring-teal-500/30 shadow-xs" 
-                : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900"
+                : "border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 hover:bg-[#faf7f0]/70 dark:hover:bg-slate-900"
             }`}
           >
             <cat.icon className={`w-4 h-4 mb-2 ${cat.color}`} />
-            <div className="font-extrabold text-xs text-slate-900 dark:text-white leading-tight">{cat.label}</div>
-            <div className="text-[9px] text-slate-400 mt-0.5 leading-snug line-clamp-1">{cat.desc}</div>
+            <div className="font-extrabold text-xs text-[#162d34] dark:text-white leading-tight">{cat.label}</div>
+            <div className="text-[9px] text-[#536c72] mt-0.5 leading-snug line-clamp-1">{cat.desc}</div>
           </button>
         ))}
       </div>
 
       {/* Real-time Summary Cards for Active Filtered Set */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 print:hidden">
-        <Card className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 shadow-2xs">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{reportSummary.metric1Label}</span>
-          <div className="text-xl sm:text-2xl font-black font-mono text-slate-900 dark:text-white mt-1 tabular-nums">
+        <Card className="rounded-2xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 shadow-2xs">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#536c72]">{reportSummary.metric1Label}</span>
+          <div className="text-xl sm:text-2xl font-bold font-mono text-[#162d34] dark:text-white mt-1 tabular-nums">
             {reportSummary.metric1Value}
           </div>
         </Card>
-        <Card className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 shadow-2xs">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{reportSummary.metric2Label}</span>
-          <div className="text-xl sm:text-2xl font-black font-mono text-slate-900 dark:text-white mt-1 tabular-nums">
+        <Card className="rounded-2xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 shadow-2xs">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#536c72]">{reportSummary.metric2Label}</span>
+          <div className="text-xl sm:text-2xl font-bold font-mono text-[#162d34] dark:text-white mt-1 tabular-nums">
             {reportSummary.metric2Value}
           </div>
         </Card>
-        <Card className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 shadow-2xs">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{reportSummary.metric3Label}</span>
-          <div className="text-xl sm:text-2xl font-black font-mono text-slate-900 dark:text-white mt-1 tabular-nums">
+        <Card className="rounded-2xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 shadow-2xs">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#536c72]">{reportSummary.metric3Label}</span>
+          <div className="text-xl sm:text-2xl font-bold font-mono text-[#162d34] dark:text-white mt-1 tabular-nums">
             {reportSummary.metric3Value}
           </div>
         </Card>
-        <Card className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 shadow-2xs">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{reportSummary.metric4Label}</span>
-          <div className="text-xl sm:text-2xl font-black font-mono text-slate-900 dark:text-white mt-1 tabular-nums">
+        <Card className="rounded-2xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 shadow-2xs">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#536c72]">{reportSummary.metric4Label}</span>
+          <div className="text-xl sm:text-2xl font-bold font-mono text-[#162d34] dark:text-white mt-1 tabular-nums">
             {reportSummary.metric4Value}
           </div>
         </Card>
       </div>
 
       {/* Advanced Filter Studio */}
-      <Card className="rounded-2xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 space-y-3 print:hidden shadow-xs">
+      <Card className="rounded-2xl border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 space-y-3 print:hidden shadow-xs">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
           
           {/* Search Box */}
           <div className="space-y-1 sm:col-span-2">
-            <label className="text-[10px] font-bold uppercase text-slate-400">Search Filter</label>
+            <label className="text-[10px] font-bold uppercase text-[#536c72]">Search Filter</label>
             <div className="relative">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#536c72]" />
               <Input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by ID, candidate name, phone, or clinic..."
-                className="pl-9 h-9 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                className="pl-9 h-9 rounded-xl text-xs bg-[#faf7f0]/70 dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#536c72] hover:text-[#41595f]"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -583,11 +583,11 @@ export default function AdminReportsPage() {
           {/* Gamete Type Filter */}
           {["registrations", "inquiries", "donors"].includes(category) && (
             <div className="space-y-1">
-              <label className="text-[10px] font-bold uppercase text-slate-400">Gamete Stream</label>
+              <label className="text-[10px] font-bold uppercase text-[#536c72]">Gamete Stream</label>
               <select
                 value={gameteType}
                 onChange={(e) => setGameteType(e.target.value as any)}
-                className="w-full h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 text-xs font-semibold focus:outline-none"
+                className="w-full h-9 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-[#faf7f0]/70 dark:bg-slate-900 px-3 text-xs font-semibold focus:outline-none"
               >
                 <option value="all">All Gametes (Egg &amp; Sperm)</option>
                 <option value="egg">Egg Donors Only</option>
@@ -599,11 +599,11 @@ export default function AdminReportsPage() {
           {/* Status Filter */}
           {["registrations", "financial", "inquiries", "hospitals", "donors"].includes(category) && (
             <div className="space-y-1">
-              <label className="text-[10px] font-bold uppercase text-slate-400">Workflow Status</label>
+              <label className="text-[10px] font-bold uppercase text-[#536c72]">Workflow Status</label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="w-full h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 text-xs font-semibold focus:outline-none"
+                className="w-full h-9 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-[#faf7f0]/70 dark:bg-slate-900 px-3 text-xs font-semibold focus:outline-none"
               >
                 <option value="">All Statuses</option>
                 {category === "registrations" && (
@@ -653,11 +653,11 @@ export default function AdminReportsPage() {
           {/* Blood Group Filter */}
           {["registrations", "donors", "inventory"].includes(category) && (
             <div className="space-y-1">
-              <label className="text-[10px] font-bold uppercase text-slate-400">Blood Group</label>
+              <label className="text-[10px] font-bold uppercase text-[#536c72]">Blood Group</label>
               <select
                 value={bloodGroup}
                 onChange={(e) => setBloodGroup(e.target.value)}
-                className="w-full h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 text-xs font-semibold focus:outline-none"
+                className="w-full h-9 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-[#faf7f0]/70 dark:bg-slate-900 px-3 text-xs font-semibold focus:outline-none"
               >
                 <option value="">All Blood Groups</option>
                 {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map(bg => (
@@ -669,23 +669,23 @@ export default function AdminReportsPage() {
 
           {/* Date Range Start */}
           <div className="space-y-1">
-            <label className="text-[10px] font-bold uppercase text-slate-400">From Date</label>
+            <label className="text-[10px] font-bold uppercase text-[#536c72]">From Date</label>
             <Input
               type="date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="h-9 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+              className="h-9 rounded-xl text-xs bg-[#faf7f0]/70 dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800"
             />
           </div>
 
           {/* Date Range End */}
           <div className="space-y-1">
-            <label className="text-[10px] font-bold uppercase text-slate-400">To Date</label>
+            <label className="text-[10px] font-bold uppercase text-[#536c72]">To Date</label>
             <Input
               type="date"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="h-9 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+              className="h-9 rounded-xl text-xs bg-[#faf7f0]/70 dark:bg-slate-900 border-[#1d3840]/12 dark:border-slate-800"
             />
           </div>
 
@@ -693,7 +693,7 @@ export default function AdminReportsPage() {
 
         {/* Clear Filters Reset Button */}
         {(search || startDate || endDate || bloodGroup || status || gameteType !== "all") && (
-          <div className="pt-2 flex justify-end border-t border-slate-100 dark:border-slate-900">
+          <div className="pt-2 flex justify-end border-t border-[#1d3840]/10 dark:border-slate-900">
             <Button
               variant="ghost"
               size="sm"
@@ -714,20 +714,20 @@ export default function AdminReportsPage() {
       </Card>
 
       {/* Main Report Table Container */}
-      <Card className="rounded-2xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden shadow-sm">
-        <CardHeader className="p-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40 flex flex-row items-center justify-between">
+      <Card className="rounded-2xl border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden shadow-sm">
+        <CardHeader className="p-4 border-b border-[#1d3840]/10 dark:border-slate-800 bg-[#faf7f0]/70 dark:bg-slate-900/40 flex flex-row items-center justify-between">
           <div>
-            <CardTitle className="text-sm font-extrabold capitalize text-slate-900 dark:text-white flex items-center gap-2">
+            <CardTitle className="text-sm font-extrabold capitalize text-[#162d34] dark:text-white flex items-center gap-2">
               <span>{category} Statutory Roster</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800 text-[#1d3840] dark:text-slate-300 font-bold">
                 {filteredReportData.length} records
               </span>
             </CardTitle>
-            <CardDescription className="text-[10px] text-slate-400" suppressHydrationWarning>
+            <CardDescription className="text-[10px] text-[#536c72]" suppressHydrationWarning>
               Audit snapshot compiled on {mounted ? new Date().toLocaleString("en-IN") : "statutory sync"}
             </CardDescription>
           </div>
-          <div className="text-xs font-semibold text-slate-500 print:hidden">
+          <div className="text-xs font-semibold text-[#536c72] print:hidden">
             Scope: Pan-India ART Operations
           </div>
         </CardHeader>
@@ -735,7 +735,7 @@ export default function AdminReportsPage() {
           {loading ? (
             <DataTableSkeleton rows={8} />
           ) : filteredReportData.length === 0 ? (
-            <div className="text-center py-20 text-xs text-slate-400 font-medium flex flex-col items-center justify-center gap-2">
+            <div className="text-center py-20 text-xs text-[#536c72] font-medium flex flex-col items-center justify-center gap-2">
               <AlertCircle className="w-8 h-8 text-slate-300" />
               <span>No matching records found for the applied reporting filters.</span>
             </div>
@@ -746,7 +746,7 @@ export default function AdminReportsPage() {
                 {/* 1. REGISTRATIONS ROSTER */}
                 {category === "registrations" && (
                   <>
-                    <thead className="bg-slate-50 dark:bg-slate-900 text-slate-500 font-semibold border-b dark:border-slate-800 text-[11px]">
+                    <thead className="bg-[#faf7f0]/70 dark:bg-slate-900 text-[#536c72] font-semibold border-b dark:border-slate-800 text-[11px]">
                       <tr>
                         <th className="p-3.5">Registration ID</th>
                         <th className="p-3.5">Candidate Name</th>
@@ -758,38 +758,38 @@ export default function AdminReportsPage() {
                         <th className="p-3.5 text-right">Filing Date</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-800">
                       {filteredReportData.map((reg, idx) => (
-                        <tr key={idx} className="hover:bg-slate-50/50 dark:hover:bg-slate-900/50 transition-colors">
+                        <tr key={idx} className="hover:bg-[#faf7f0]/70 dark:hover:bg-slate-900/50 transition-colors">
                           <td className="p-3.5 font-mono font-bold text-[#285b63] dark:text-teal-400">
                             {reg.registrationId}
                           </td>
-                          <td className="p-3.5 font-bold text-slate-900 dark:text-white">
+                          <td className="p-3.5 font-bold text-[#162d34] dark:text-white">
                             {reg.personalInfo?.fullName || "Altruistic Donor"}
                           </td>
                           <td className="p-3.5 font-semibold">
-                            <span className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                            <span className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
                               reg.donorType === "egg"
-                                ? "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
-                                : "bg-cyan-50 text-cyan-700 dark:bg-cyan-950/40 dark:text-cyan-300"
+                                ? "bg-[#c53b2c]/10 text-[#c53b2c]"
+                                : "bg-[#edf5f2] text-[#285b63]"
                             }`}>
-                              {reg.donorType === "egg" ? "🥚 EGG" : "🧬 SPERM"}
+                              {reg.donorType === "egg" ? "Egg" : "Sperm"}
                             </span>
                           </td>
                           <td className="p-3.5 font-bold text-rose-600 font-mono">
                             {reg.personalInfo?.bloodGroup || "—"}
                           </td>
                           <td className="p-3.5 space-y-0.5 text-[11px]">
-                            <div className="font-medium text-slate-800 dark:text-slate-200">{reg.contactInfo?.mobileNumber || "—"}</div>
-                            <div className="text-[10px] text-slate-400">{reg.contactInfo?.emailAddress || ""}</div>
+                            <div className="font-medium text-[#162d34] dark:text-slate-200">{reg.contactInfo?.mobileNumber || "—"}</div>
+                            <div className="text-[10px] text-[#536c72]">{reg.contactInfo?.emailAddress || ""}</div>
                           </td>
-                          <td className="p-3.5 text-[11px] font-medium text-slate-700 dark:text-slate-300">
+                          <td className="p-3.5 text-[11px] font-medium text-[#1d3840] dark:text-slate-300">
                             {reg.assignedHospital?.name || "Unassigned"}
                           </td>
                           <td className="p-3.5">
                             <StatusBadge status={reg.status} size="xs" />
                           </td>
-                          <td className="p-3.5 text-right text-slate-400 font-mono text-[11px]">
+                          <td className="p-3.5 text-right text-[#536c72] font-mono text-[11px]">
                             {new Date(reg.createdAt).toLocaleDateString("en-IN")}
                           </td>
                         </tr>
@@ -801,7 +801,7 @@ export default function AdminReportsPage() {
                 {/* 2. FINANCIAL / INVOICES ROSTER */}
                 {category === "financial" && (
                   <>
-                    <thead className="bg-slate-50 dark:bg-slate-900 text-slate-500 font-semibold border-b dark:border-slate-800 text-[11px]">
+                    <thead className="bg-[#faf7f0]/70 dark:bg-slate-900 text-[#536c72] font-semibold border-b dark:border-slate-800 text-[11px]">
                       <tr>
                         <th className="p-3.5">Invoice #</th>
                         <th className="p-3.5">Donor Dossier</th>
@@ -813,24 +813,24 @@ export default function AdminReportsPage() {
                         <th className="p-3.5 text-right">Invoice Date</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-800">
                       {filteredReportData.map((inv, idx) => {
                         const billed = Number(inv.totalAgreedAmount || inv.amount || 0);
                         const received = Number(inv.receivedAmount || (inv.paymentStatus === "RECEIVED" ? billed : 0));
                         const due = Math.max(0, billed - received);
                         return (
-                          <tr key={idx} className="hover:bg-slate-50/50 dark:hover:bg-slate-900/50 transition-colors">
+                          <tr key={idx} className="hover:bg-[#faf7f0]/70 dark:hover:bg-slate-900/50 transition-colors">
                             <td className="p-3.5 font-mono font-bold text-blue-600 dark:text-blue-400">
                               {inv.invoiceNumber}
                             </td>
                             <td className="p-3.5">
-                              <div className="font-bold text-slate-900 dark:text-white">{inv.donorName}</div>
-                              <div className="font-mono text-[10px] text-slate-400">{inv.registrationId}</div>
+                              <div className="font-bold text-[#162d34] dark:text-white">{inv.donorName}</div>
+                              <div className="font-mono text-[10px] text-[#536c72]">{inv.registrationId}</div>
                             </td>
-                            <td className="p-3.5 font-medium text-slate-800 dark:text-slate-200">
+                            <td className="p-3.5 font-medium text-[#162d34] dark:text-slate-200">
                               {inv.hospitalName}
                             </td>
-                            <td className="p-3.5 text-right font-mono font-bold text-slate-900 dark:text-white">
+                            <td className="p-3.5 text-right font-mono font-bold text-[#162d34] dark:text-white">
                               {formatInr(billed)}
                             </td>
                             <td className="p-3.5 text-right font-mono font-bold text-emerald-600 dark:text-emerald-400">
@@ -842,7 +842,7 @@ export default function AdminReportsPage() {
                             <td className="p-3.5">
                               <StatusBadge status={inv.paymentStatus} size="xs" />
                             </td>
-                            <td className="p-3.5 text-right text-slate-400 font-mono text-[11px]">
+                            <td className="p-3.5 text-right text-[#536c72] font-mono text-[11px]">
                               {inv.invoiceDate ? new Date(inv.invoiceDate).toLocaleDateString("en-IN") : "—"}
                             </td>
                           </tr>
@@ -855,7 +855,7 @@ export default function AdminReportsPage() {
                 {/* 3. CANDIDATE INQUIRIES ROSTER */}
                 {category === "inquiries" && (
                   <>
-                    <thead className="bg-slate-50 dark:bg-slate-900 text-slate-500 font-semibold border-b dark:border-slate-800 text-[11px]">
+                    <thead className="bg-[#faf7f0]/70 dark:bg-slate-900 text-[#536c72] font-semibold border-b dark:border-slate-800 text-[11px]">
                       <tr>
                         <th className="p-3.5">Candidate Name</th>
                         <th className="p-3.5">Gamete Interest</th>
@@ -866,29 +866,29 @@ export default function AdminReportsPage() {
                         <th className="p-3.5 text-right">Inquiry Date</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-800">
                       {filteredReportData.map((inq, idx) => (
-                        <tr key={idx} className="hover:bg-slate-50/50 dark:hover:bg-slate-900/50 transition-colors">
-                          <td className="p-3.5 font-bold text-slate-900 dark:text-white">
+                        <tr key={idx} className="hover:bg-[#faf7f0]/70 dark:hover:bg-slate-900/50 transition-colors">
+                          <td className="p-3.5 font-bold text-[#162d34] dark:text-white">
                             {inq.fullName}
                           </td>
                           <td className="p-3.5 font-bold uppercase text-[10px]">
                             {inq.donationInterest}
                           </td>
                           <td className="p-3.5 space-y-0.5 text-[11px]">
-                            <div className="font-semibold text-slate-800 dark:text-slate-200">{inq.mobileNumber}</div>
-                            <div className="text-[10px] text-slate-400">{inq.emailAddress}</div>
+                            <div className="font-semibold text-[#162d34] dark:text-slate-200">{inq.mobileNumber}</div>
+                            <div className="text-[10px] text-[#536c72]">{inq.emailAddress}</div>
                           </td>
-                          <td className="p-3.5 text-slate-600 dark:text-slate-400">
+                          <td className="p-3.5 text-[#41595f] dark:text-[#536c72]">
                             {inq.city ? `${inq.city}, ${inq.state}` : "—"}
                           </td>
-                          <td className="p-3.5 text-slate-500 text-[11px]">
+                          <td className="p-3.5 text-[#536c72] text-[11px]">
                             {inq.preferredContactTime || "Anytime"}
                           </td>
                           <td className="p-3.5">
                             <StatusBadge status={inq.status} size="xs" />
                           </td>
-                          <td className="p-3.5 text-right text-slate-400 font-mono text-[11px]">
+                          <td className="p-3.5 text-right text-[#536c72] font-mono text-[11px]">
                             {new Date(inq.createdAt).toLocaleDateString("en-IN")}
                           </td>
                         </tr>
@@ -900,7 +900,7 @@ export default function AdminReportsPage() {
                 {/* 4. CLINIC NETWORK ROSTER */}
                 {category === "hospitals" && (
                   <>
-                    <thead className="bg-slate-50 dark:bg-slate-900 text-slate-500 font-semibold border-b dark:border-slate-800 text-[11px]">
+                    <thead className="bg-[#faf7f0]/70 dark:bg-slate-900 text-[#536c72] font-semibold border-b dark:border-slate-800 text-[11px]">
                       <tr>
                         <th className="p-3.5">Clinic Name</th>
                         <th className="p-3.5">Reg Number</th>
@@ -910,21 +910,21 @@ export default function AdminReportsPage() {
                         <th className="p-3.5">Operational State</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-800">
                       {filteredReportData.map((h, idx) => (
-                        <tr key={idx} className="hover:bg-slate-50/50 dark:hover:bg-slate-900/50 transition-colors">
-                          <td className="p-3.5 font-bold text-slate-900 dark:text-white">
+                        <tr key={idx} className="hover:bg-[#faf7f0]/70 dark:hover:bg-slate-900/50 transition-colors">
+                          <td className="p-3.5 font-bold text-[#162d34] dark:text-white">
                             {h.name}
                           </td>
-                          <td className="p-3.5 font-mono text-slate-500">
+                          <td className="p-3.5 font-mono text-[#536c72]">
                             {h.registrationNumber || "—"}
                           </td>
-                          <td className="p-3.5 text-slate-700 dark:text-slate-300">
+                          <td className="p-3.5 text-[#1d3840] dark:text-slate-300">
                             {h.city}, {h.state}
                           </td>
                           <td className="p-3.5">
-                            <div className="font-semibold text-slate-800 dark:text-slate-200">{h.contactPerson || "Primary Admin"}</div>
-                            <div className="text-[10px] text-slate-400">{h.contactPhone || h.phone || ""}</div>
+                            <div className="font-semibold text-[#162d34] dark:text-slate-200">{h.contactPerson || "Primary Admin"}</div>
+                            <div className="text-[10px] text-[#536c72]">{h.contactPhone || h.phone || ""}</div>
                           </td>
                           <td className="p-3.5 text-[11px] text-purple-700 dark:text-purple-300 font-medium">
                             {(h.doctors || []).length} registered specialists
@@ -941,7 +941,7 @@ export default function AdminReportsPage() {
                 {/* 5. APPROVED ART DONORS ROSTER */}
                 {category === "donors" && (
                   <>
-                    <thead className="bg-slate-50 dark:bg-slate-900 text-slate-500 font-semibold border-b dark:border-slate-800 text-[11px]">
+                    <thead className="bg-[#faf7f0]/70 dark:bg-slate-900 text-[#536c72] font-semibold border-b dark:border-slate-800 text-[11px]">
                       <tr>
                         <th className="p-3.5">Donor Code</th>
                         <th className="p-3.5">Gamete Type</th>
@@ -951,9 +951,9 @@ export default function AdminReportsPage() {
                         <th className="p-3.5">Verification Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-800">
                       {filteredReportData.map((d, idx) => (
-                        <tr key={idx} className="hover:bg-slate-50/50 dark:hover:bg-slate-900/50 transition-colors">
+                        <tr key={idx} className="hover:bg-[#faf7f0]/70 dark:hover:bg-slate-900/50 transition-colors">
                           <td className="p-3.5 font-mono font-bold text-teal-600 dark:text-teal-400">
                             {d.donorCode || d.donorId}
                           </td>
@@ -963,7 +963,7 @@ export default function AdminReportsPage() {
                           <td className="p-3.5 font-bold text-rose-600 font-mono">
                             {d.bloodType || d.personalInformation?.bloodGroup}
                           </td>
-                          <td className="p-3.5 text-slate-700 dark:text-slate-300">
+                          <td className="p-3.5 text-[#1d3840] dark:text-slate-300">
                             {d.age} yrs • {d.heightFormatted || `${d.heightCm} cm`}
                           </td>
                           <td className="p-3.5">
@@ -981,20 +981,20 @@ export default function AdminReportsPage() {
                 {/* 6. BLOOD GROUP CENSUS ROSTER */}
                 {category === "inventory" && (
                   <>
-                    <thead className="bg-slate-50 dark:bg-slate-900 text-slate-500 font-semibold border-b dark:border-slate-800 text-[11px]">
+                    <thead className="bg-[#faf7f0]/70 dark:bg-slate-900 text-[#536c72] font-semibold border-b dark:border-slate-800 text-[11px]">
                       <tr>
                         <th className="p-3.5">Blood Group</th>
                         <th className="p-3.5">Verified Donors Count</th>
                         <th className="p-3.5">Inventory Classification</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-800">
                       {filteredReportData.map((item, idx) => (
-                        <tr key={idx} className="hover:bg-slate-50/50 dark:hover:bg-slate-900/50 transition-colors">
+                        <tr key={idx} className="hover:bg-[#faf7f0]/70 dark:hover:bg-slate-900/50 transition-colors">
                           <td className="p-3.5 font-bold font-mono text-base text-rose-600">
                             {item.bloodGroup}
                           </td>
-                          <td className="p-3.5 font-black font-mono text-slate-900 dark:text-white tabular-nums">
+                          <td className="p-3.5 font-bold font-mono text-[#162d34] dark:text-white tabular-nums">
                             {item.units} profiles
                           </td>
                           <td className="p-3.5">
@@ -1017,7 +1017,7 @@ export default function AdminReportsPage() {
                 {/* 7. MARKETING & REFERRAL ATTRIBUTION */}
                 {category === "marketing" && (
                   <>
-                    <thead className="bg-slate-50 dark:bg-slate-900 text-slate-500 font-semibold border-b dark:border-slate-800 text-[11px]">
+                    <thead className="bg-[#faf7f0]/70 dark:bg-slate-900 text-[#536c72] font-semibold border-b dark:border-slate-800 text-[11px]">
                       <tr>
                         <th className="p-3.5">Acquisition Channel</th>
                         <th className="p-3.5">Inquiries Generated</th>
@@ -1025,19 +1025,19 @@ export default function AdminReportsPage() {
                         <th className="p-3.5">Disbursed Count</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-800">
                       {filteredReportData.map((item, idx) => (
-                        <tr key={idx} className="hover:bg-slate-50/50 dark:hover:bg-slate-900/50 transition-colors">
-                          <td className="p-3.5 font-bold text-slate-900 dark:text-white">
+                        <tr key={idx} className="hover:bg-[#faf7f0]/70 dark:hover:bg-slate-900/50 transition-colors">
+                          <td className="p-3.5 font-bold text-[#162d34] dark:text-white">
                             {item.source}
                           </td>
-                          <td className="p-3.5 font-mono font-bold text-slate-800 dark:text-slate-200 tabular-nums">
+                          <td className="p-3.5 font-mono font-bold text-[#162d34] dark:text-slate-200 tabular-nums">
                             {item.count} leads
                           </td>
                           <td className="p-3.5 font-mono font-bold text-emerald-600 dark:text-emerald-400">
                             {formatInr(item.totalRewards || 0)}
                           </td>
-                          <td className="p-3.5 font-medium text-slate-500">
+                          <td className="p-3.5 font-medium text-[#536c72]">
                             {item.paidCount} payouts
                           </td>
                         </tr>

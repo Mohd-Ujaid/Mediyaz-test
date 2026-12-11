@@ -8,11 +8,11 @@ const ReactPdfViewer = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex flex-col h-screen w-screen justify-center items-center font-sans gap-3.5 bg-slate-50">
+      <div className="flex flex-col h-screen w-screen justify-center items-center font-sans gap-3.5 bg-[#faf7f0]/70">
         <div className="w-11 h-11 border-4 border-teal-600 border-t-transparent rounded-full animate-spin" />
         <div className="text-center">
-          <div className="text-slate-800 font-semibold text-sm">Preparing Document</div>
-          <div className="text-slate-500 text-xs mt-1">Loading PDF Statement...</div>
+          <div className="text-[#162d34] font-semibold text-sm">Preparing Document</div>
+          <div className="text-[#536c72] text-xs mt-1">Loading PDF Statement...</div>
         </div>
       </div>
     ),
@@ -99,13 +99,13 @@ export default function LedgerPrintViewer({
       active = false;
       if (createdUrl) URL.revokeObjectURL(createdUrl);
     };
-  }, [type, hospitalId, status, donorType, search]);
+  }, [type, hospitalId, status, donorType, search, branch, startDate, endDate, year, month]);
 
   if (error) {
     return (
-      <div className="flex flex-col h-screen w-screen justify-center items-center font-sans gap-3 p-6 bg-slate-50 text-center">
+      <div className="flex flex-col h-screen w-screen justify-center items-center font-sans gap-3 p-6 bg-[#faf7f0]/70 text-center">
         <div className="text-rose-600 font-bold text-base">PDF Generation Failed</div>
-        <p className="text-slate-600 text-xs max-w-md">{error}</p>
+        <p className="text-[#41595f] text-xs max-w-md">{error}</p>
         <button
           onClick={() => window.location.reload()}
           className="mt-2 px-4 py-2 bg-slate-800 text-white rounded-lg text-xs font-semibold hover:bg-slate-900"
@@ -118,11 +118,11 @@ export default function LedgerPrintViewer({
 
   if (!pdfUrl) {
     return (
-      <div className="flex flex-col h-screen w-screen justify-center items-center font-sans gap-3.5 bg-slate-50 select-none">
+      <div className="flex flex-col h-screen w-screen justify-center items-center font-sans gap-3.5 bg-[#faf7f0]/70 select-none">
         <div className="w-11 h-11 border-4 border-teal-600 border-t-transparent rounded-full animate-spin" />
         <div className="text-center">
-          <div className="text-slate-800 font-semibold text-sm">Preparing Document</div>
-          <div className="text-slate-500 text-xs mt-1">Generating {docTitle}...</div>
+          <div className="text-[#162d34] font-semibold text-sm">Preparing Document</div>
+          <div className="text-[#536c72] text-xs mt-1">Generating {docTitle}...</div>
         </div>
       </div>
     );

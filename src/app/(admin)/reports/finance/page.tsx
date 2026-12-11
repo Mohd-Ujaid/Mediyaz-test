@@ -50,6 +50,18 @@ export default function TaxAndFinanceReportsPage() {
   const [tdsSummaryData, setTdsSummaryData] = useState<any[]>([]);
   const [tdsEntriesData, setTdsEntriesData] = useState<any[]>([]);
   const [clinicSummaryData, setClinicSummaryData] = useState<any[]>([]);
+  const [allHospitals, setAllHospitals] = useState<Array<{ _id: string; name: string }>>([]);
+
+  useEffect(() => {
+    fetch("/api/hospitals?limit=200")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.success && Array.isArray(data.hospitals)) {
+          setAllHospitals(data.hospitals);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   // Form 16A Modal
   const [isCertModalOpen, setIsCertModalOpen] = useState(false);
@@ -234,49 +246,39 @@ export default function TaxAndFinanceReportsPage() {
   return (
     <div className="space-y-6 pb-16">
       {/* Top Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1d3840]/12 pb-5">
         <div className="flex items-center gap-3.5">
-          <Link href="/invoices">
-            <Button variant="ghost" size="sm" className="h-9 w-9 p-0 rounded-xl">
-              <ArrowLeft className="h-5 w-5" />
-            </Button>
+          <Link
+            href="/invoices"
+            aria-label="Back to Invoices"
+            className="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#1d3840]/15 bg-white text-[#41595f] hover:bg-[#edf5f2] hover:text-[#162d34] transition-colors shrink-0"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </Link>
-          <div className="h-12 w-12 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-purple-500/20">
-            <BarChart3 className="h-6 w-6" />
-          </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-                Tax & Financial Audits
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="font-editorial text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#162d34]">
+                Tax &amp; Financial Audits
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200">
-                GSTR-1 & Form 16A
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#edf5f2] text-[#285b63] border border-[#285b63]/20">
+                GSTR-1 &amp; Form 16A
               </span>
             </div>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs sm:text-sm text-[#536c72] mt-1">
               Financial Year, Quarter, and Clinic breakdown for GST returns, TDS deductions, and revenue clearance.
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <Button
-            size="sm"
-            onClick={() => setIsCertModalOpen(true)}
-            className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs h-9 gap-1.5 shadow-sm"
-          >
-            <Plus className="h-4 w-4" />
-            + Record Form 16A Certificate
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Button onClick={() => setIsCertModalOpen(true)}>
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>Record Form 16A Certificate</span>
           </Button>
 
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleExportExcel}
-            className="text-xs h-9 gap-1.5 text-emerald-700 border-emerald-200 hover:bg-emerald-50"
-          >
-            <FileSpreadsheet className="h-4 w-4" />
-            Export GSTR / TDS Excel
+          <Button variant="outline" onClick={handleExportExcel}>
+            <FileSpreadsheet className="h-4 w-4 text-[#285b63]" aria-hidden="true" />
+            <span>Export GSTR / TDS Excel</span>
           </Button>
 
           <Button
@@ -293,14 +295,14 @@ export default function TaxAndFinanceReportsPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap items-center gap-2 bg-slate-100 dark:bg-slate-800/80 p-1.5 rounded-2xl w-fit">
+      <div className="flex flex-wrap items-center gap-2 bg-[#edf5f2] dark:bg-slate-800/80 p-1.5 rounded-2xl w-fit">
         <button
           type="button"
           onClick={() => setActiveTab("OVERVIEW")}
           className={`px-4 py-2 rounded-xl font-bold text-xs transition-all ${
             activeTab === "OVERVIEW"
-              ? "bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 shadow-sm"
-              : "text-slate-600 dark:text-slate-400 hover:text-slate-900"
+              ? "bg-white dark:bg-slate-700 text-[#162d34] dark:text-slate-100 shadow-sm"
+              : "text-[#41595f] dark:text-[#536c72] hover:text-[#162d34]"
           }`}
         >
           Overview & Monthly Trends
@@ -311,7 +313,7 @@ export default function TaxAndFinanceReportsPage() {
           onClick={() => setActiveTab("GST_INVOICES")}
           className={`px-4 py-2 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all ${
             activeTab === "GST_INVOICES"
-              ? "bg-indigo-600 text-white shadow-sm"
+              ? "bg-[#1d3840] text-white shadow-sm"
               : "text-indigo-700 dark:text-indigo-400 hover:bg-indigo-100/50"
           }`}
         >
@@ -360,11 +362,11 @@ export default function TaxAndFinanceReportsPage() {
       </div>
 
       {/* Shared Filter Bar */}
-      <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center gap-3">
+      <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 shadow-sm flex flex-wrap items-center gap-3">
         <select
           value={selectedFy}
           onChange={(e) => setSelectedFy(e.target.value)}
-          className="h-8.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200"
+          className="h-8.5 px-3 rounded-xl border border-[#1d3840]/12 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-[#162d34] dark:text-slate-200"
         >
           <option value="ALL">All Financial Years</option>
           <option value="2027-28">FY 2027-28</option>
@@ -376,7 +378,7 @@ export default function TaxAndFinanceReportsPage() {
         <select
           value={selectedQuarter}
           onChange={(e) => setSelectedQuarter(e.target.value)}
-          className="h-8.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200"
+          className="h-8.5 px-3 rounded-xl border border-[#1d3840]/12 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-[#162d34] dark:text-slate-200"
         >
           <option value="ALL">All Quarters</option>
           <option value="Q1">Q1 (Apr - Jun)</option>
@@ -385,7 +387,7 @@ export default function TaxAndFinanceReportsPage() {
           <option value="Q4">Q4 (Jan - Mar)</option>
         </select>
 
-        <div className="flex items-center gap-1.5 text-xs text-slate-500">
+        <div className="flex items-center gap-1.5 text-xs text-[#536c72]">
           <span>From:</span>
           <Input
             type="date"
@@ -423,58 +425,58 @@ export default function TaxAndFinanceReportsPage() {
       {activeTab === "OVERVIEW" && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 shadow-sm">
-              <span className="text-xs text-slate-500 font-semibold uppercase">Total Invoiced & Billed</span>
-              <div className="text-2xl font-bold text-slate-900 dark:text-slate-100 mt-1">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-[#1d3840]/12 shadow-sm">
+              <span className="text-xs text-[#536c72] font-semibold uppercase">Total Invoiced & Billed</span>
+              <div className="text-2xl font-bold text-[#162d34] dark:text-slate-100 mt-1">
                 ₹{(overviewData.summary?.totalBilled || 0).toLocaleString("en-IN")}
               </div>
-              <p className="text-xs text-slate-400 mt-1">{overviewData.summary?.totalRecords || 0} Total Records</p>
+              <p className="text-xs text-[#536c72] mt-1">{overviewData.summary?.totalRecords || 0} Total Records</p>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 shadow-sm">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-[#1d3840]/12 shadow-sm">
               <span className="text-xs text-emerald-600 font-semibold uppercase">Net Cash Realized</span>
               <div className="text-2xl font-bold text-emerald-600 mt-1">
                 ₹{(overviewData.summary?.totalReceived || 0).toLocaleString("en-IN")}
               </div>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-[#536c72] mt-1">
                 Clearance Rate: {overviewData.summary?.collectionRate || 0}%
               </p>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 shadow-sm">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-[#1d3840]/12 shadow-sm">
               <span className="text-xs text-amber-600 font-semibold uppercase">TDS Withheld by Clinics</span>
               <div className="text-2xl font-bold text-amber-600 mt-1">
                 ₹{(overviewData.summary?.totalTds || 0).toLocaleString("en-IN")}
               </div>
-              <p className="text-xs text-slate-400 mt-1">To reconcile with Form 16A</p>
+              <p className="text-xs text-[#536c72] mt-1">To reconcile with Form 16A</p>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 shadow-sm">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-[#1d3840]/12 shadow-sm">
               <span className="text-xs text-indigo-600 font-semibold uppercase">Total GST Output (18%)</span>
               <div className="text-2xl font-bold text-indigo-600 mt-1">
                 ₹{(overviewData.summary?.totalGst || 0).toLocaleString("en-IN")}
               </div>
-              <p className="text-xs text-slate-400 mt-1">CGST + SGST + IGST</p>
+              <p className="text-xs text-[#536c72] mt-1">CGST + SGST + IGST</p>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 shadow-sm">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-[#1d3840]/12 shadow-sm">
               <span className="text-xs text-rose-600 font-semibold uppercase">Pending Liability</span>
               <div className="text-2xl font-bold text-rose-600 mt-1">
                 ₹{(overviewData.summary?.totalPending || 0).toLocaleString("en-IN")}
               </div>
-              <p className="text-xs text-slate-400 mt-1">Outstanding collections</p>
+              <p className="text-xs text-[#536c72] mt-1">Outstanding collections</p>
             </div>
           </div>
 
           {/* Monthly Trends Table */}
-          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-            <div className="p-4 border-b border-slate-200 font-bold text-sm text-slate-900 dark:text-slate-100 flex items-center justify-between">
+          <div className="bg-white dark:bg-slate-900 rounded-xl border border-[#1d3840]/12 shadow-sm overflow-hidden">
+            <div className="p-4 border-b border-[#1d3840]/12 font-bold text-sm text-[#162d34] dark:text-slate-100 flex items-center justify-between">
               <span>Month-by-Month Financial Trend</span>
-              <span className="text-xs text-slate-500 font-normal">Audited Billing & Collection Data</span>
+              <span className="text-xs text-[#536c72] font-normal">Audited Billing & Collection Data</span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left">
-                <thead className="bg-slate-50 dark:bg-slate-800 text-slate-600 font-semibold border-b border-slate-200">
+                <thead className="bg-[#faf7f0]/70 dark:bg-slate-800 text-[#41595f] font-semibold border-b border-[#1d3840]/12">
                   <tr>
                     <th className="p-3">Period</th>
                     <th className="p-3 text-center">Cases</th>
@@ -485,16 +487,16 @@ export default function TaxAndFinanceReportsPage() {
                     <th className="p-3 text-right font-bold">Clearance %</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-800">
                   {(overviewData.monthlyTrends || []).map((m: any) => (
-                    <tr key={m.monthKey} className="hover:bg-slate-50">
-                      <td className="p-3 font-semibold text-slate-900 dark:text-slate-100">{m.monthKey}</td>
+                    <tr key={m.monthKey} className="hover:bg-[#faf7f0]/70">
+                      <td className="p-3 font-semibold text-[#162d34] dark:text-slate-100">{m.monthKey}</td>
                       <td className="p-3 text-center">{m.count}</td>
-                      <td className="p-3 text-right font-bold text-slate-900">₹{m.billed.toLocaleString("en-IN")}</td>
+                      <td className="p-3 text-right font-bold text-[#162d34]">₹{m.billed.toLocaleString("en-IN")}</td>
                       <td className="p-3 text-right font-semibold text-emerald-600">₹{m.received.toLocaleString("en-IN")}</td>
                       <td className="p-3 text-right font-semibold text-amber-600">₹{m.tds.toLocaleString("en-IN")}</td>
                       <td className="p-3 text-right font-semibold text-indigo-600">₹{m.gst.toLocaleString("en-IN")}</td>
-                      <td className="p-3 text-right font-bold text-slate-900">
+                      <td className="p-3 text-right font-bold text-[#162d34]">
                         {m.billed > 0 ? Math.round((m.received / m.billed) * 100) : 0}%
                       </td>
                     </tr>
@@ -508,20 +510,20 @@ export default function TaxAndFinanceReportsPage() {
 
       {/* TAB CONTENT: 2. GSTR-1 INVOICE REGISTER */}
       {activeTab === "GST_INVOICES" && (
-        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="p-4 border-b border-slate-200 font-bold text-sm text-slate-900 flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-900 rounded-xl border border-[#1d3840]/12 shadow-sm overflow-hidden">
+          <div className="p-4 border-b border-[#1d3840]/12 font-bold text-sm text-[#162d34] flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Receipt className="h-4 w-4 text-indigo-600" />
               <span>GSTR-1 Compliant Tax Invoice Register</span>
             </div>
-            <div className="text-xs text-slate-500 font-normal">
+            <div className="text-xs text-[#536c72] font-normal">
               Total Taxable: ₹{(gstData.totals?.taxableValue || 0).toLocaleString("en-IN")} • Total GST: ₹
               {(gstData.totals?.totalGst || 0).toLocaleString("en-IN")}
             </div>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="bg-slate-50 dark:bg-slate-800 text-slate-600 font-semibold border-b border-slate-200">
+              <thead className="bg-[#faf7f0]/70 dark:bg-slate-800 text-[#41595f] font-semibold border-b border-[#1d3840]/12">
                 <tr>
                   <th className="p-3">#</th>
                   <th className="p-3">Invoice No</th>
@@ -537,28 +539,28 @@ export default function TaxAndFinanceReportsPage() {
                   <th className="p-3 text-right font-bold">Total Invoice Value</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-800">
                 {(gstData.invoices || []).map((i: any) => (
-                  <tr key={i.invoiceNumber} className="hover:bg-slate-50">
+                  <tr key={i.invoiceNumber} className="hover:bg-[#faf7f0]/70">
                     <td className="p-3">{i.sNo}</td>
                     <td className="p-3 font-mono font-bold text-indigo-600">#{i.invoiceNumber}</td>
-                    <td className="p-3 text-slate-600">{i.invoiceDate}</td>
+                    <td className="p-3 text-[#41595f]">{i.invoiceDate}</td>
                     <td className="p-3">
-                      <div className="font-semibold text-slate-900">{i.hospitalName}</div>
-                      <div className="text-[10px] font-mono text-slate-500">{i.hospitalGstin}</div>
+                      <div className="font-semibold text-[#162d34]">{i.hospitalName}</div>
+                      <div className="text-[10px] font-mono text-[#536c72]">{i.hospitalGstin}</div>
                     </td>
                     <td className="p-3">
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#edf5f2] text-[#1d3840]">
                         {i.supplyType} ({i.placeOfSupply})
                       </span>
                     </td>
-                    <td className="p-3 text-right font-semibold text-slate-900">₹{i.taxableValue.toLocaleString("en-IN")}</td>
-                    <td className="p-3 text-right text-slate-600">₹{i.cgstAmount.toLocaleString("en-IN")}</td>
-                    <td className="p-3 text-right text-slate-600">₹{i.sgstAmount.toLocaleString("en-IN")}</td>
-                    <td className="p-3 text-right text-slate-600">₹{i.igstAmount.toLocaleString("en-IN")}</td>
+                    <td className="p-3 text-right font-semibold text-[#162d34]">₹{i.taxableValue.toLocaleString("en-IN")}</td>
+                    <td className="p-3 text-right text-[#41595f]">₹{i.cgstAmount.toLocaleString("en-IN")}</td>
+                    <td className="p-3 text-right text-[#41595f]">₹{i.sgstAmount.toLocaleString("en-IN")}</td>
+                    <td className="p-3 text-right text-[#41595f]">₹{i.igstAmount.toLocaleString("en-IN")}</td>
                     <td className="p-3 text-right font-bold text-indigo-600">₹{i.totalGst.toLocaleString("en-IN")}</td>
-                    <td className="p-3 text-right text-slate-600">₹{i.donorReimbursement.toLocaleString("en-IN")}</td>
-                    <td className="p-3 text-right font-bold text-slate-900">₹{i.totalInvoiceValue.toLocaleString("en-IN")}</td>
+                    <td className="p-3 text-right text-[#41595f]">₹{i.donorReimbursement.toLocaleString("en-IN")}</td>
+                    <td className="p-3 text-right font-bold text-[#162d34]">₹{i.totalInvoiceValue.toLocaleString("en-IN")}</td>
                   </tr>
                 ))}
               </tbody>
@@ -569,8 +571,8 @@ export default function TaxAndFinanceReportsPage() {
 
       {/* TAB CONTENT: 3. TDS RECONCILIATION & FORM 16A */}
       {activeTab === "TDS_SUMMARY" && (
-        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="p-4 border-b border-slate-200 font-bold text-sm text-slate-900 flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-900 rounded-xl border border-[#1d3840]/12 shadow-sm overflow-hidden">
+          <div className="p-4 border-b border-[#1d3840]/12 font-bold text-sm text-[#162d34] flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4 text-amber-600" />
               <span>Clinic TDS Deductions vs Form 16A Certificate Matrix</span>
@@ -581,7 +583,7 @@ export default function TaxAndFinanceReportsPage() {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="bg-slate-50 dark:bg-slate-800 text-slate-600 font-semibold border-b border-slate-200">
+              <thead className="bg-[#faf7f0]/70 dark:bg-slate-800 text-[#41595f] font-semibold border-b border-[#1d3840]/12">
                 <tr>
                   <th className="p-3">Clinic Name</th>
                   <th className="p-3">FY</th>
@@ -592,17 +594,17 @@ export default function TaxAndFinanceReportsPage() {
                   <th className="p-3 text-right font-bold">Total TDS Deducted</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-800">
                 {tdsSummaryData.map((t: any, idx: number) => (
-                  <tr key={idx} className="hover:bg-slate-50">
-                    <td className="p-3 font-semibold text-slate-900">{t.hospitalName}</td>
+                  <tr key={idx} className="hover:bg-[#faf7f0]/70">
+                    <td className="p-3 font-semibold text-[#162d34]">{t.hospitalName}</td>
                     <td className="p-3 font-mono">{t.financialYear}</td>
                     {["Q1", "Q2", "Q3", "Q4"].map((q) => {
                       const amount = t[q] || 0;
                       const cert = t.certificates?.[q];
                       return (
                         <td key={q} className="p-3 text-center">
-                          <div className="font-semibold text-slate-900">₹{amount.toLocaleString("en-IN")}</div>
+                          <div className="font-semibold text-[#162d34]">₹{amount.toLocaleString("en-IN")}</div>
                           {cert ? (
                             <span className="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-100 text-emerald-800">
                               Form 16A: {cert.certificateNo || "Matched"}
@@ -612,7 +614,7 @@ export default function TaxAndFinanceReportsPage() {
                               Cert Pending
                             </span>
                           ) : (
-                            <span className="text-slate-400 text-[10px]">-</span>
+                            <span className="text-[#536c72] text-[10px]">-</span>
                           )}
                         </td>
                       );
@@ -630,13 +632,13 @@ export default function TaxAndFinanceReportsPage() {
 
       {/* TAB CONTENT: 4. ALL TDS DEDUCTIONS */}
       {activeTab === "TDS_ENTRIES" && (
-        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="p-4 border-b border-slate-200 font-bold text-sm text-slate-900">
+        <div className="bg-white dark:bg-slate-900 rounded-xl border border-[#1d3840]/12 shadow-sm overflow-hidden">
+          <div className="p-4 border-b border-[#1d3840]/12 font-bold text-sm text-[#162d34]">
             Individual TDS Deductions per Transaction Allocation
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="bg-slate-50 dark:bg-slate-800 text-slate-600 font-semibold border-b border-slate-200">
+              <thead className="bg-[#faf7f0]/70 dark:bg-slate-800 text-[#41595f] font-semibold border-b border-[#1d3840]/12">
                 <tr>
                   <th className="p-3">Payment No & Date</th>
                   <th className="p-3">Reference UTR</th>
@@ -648,24 +650,24 @@ export default function TaxAndFinanceReportsPage() {
                   <th className="p-3 text-center">TDS Section</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-800">
                 {tdsEntriesData.map((e: any, idx: number) => (
-                  <tr key={idx} className="hover:bg-slate-50">
+                  <tr key={idx} className="hover:bg-[#faf7f0]/70">
                     <td className="p-3">
                       <div className="font-mono font-bold text-indigo-600">{e.paymentNo}</div>
-                      <div className="text-[10px] text-slate-500">{e.paymentDate}</div>
+                      <div className="text-[10px] text-[#536c72]">{e.paymentDate}</div>
                     </td>
                     <td className="p-3 font-mono">{e.reference || "-"}</td>
-                    <td className="p-3 font-semibold text-slate-900">{e.hospitalName}</td>
+                    <td className="p-3 font-semibold text-[#162d34]">{e.hospitalName}</td>
                     <td className="p-3">
-                      <div className="font-semibold text-slate-900">{e.donorName}</div>
-                      <div className="text-[10px] font-mono text-slate-500">{e.invoiceNumber}</div>
+                      <div className="font-semibold text-[#162d34]">{e.donorName}</div>
+                      <div className="text-[10px] font-mono text-[#536c72]">{e.invoiceNumber}</div>
                     </td>
-                    <td className="p-3 text-right text-slate-900">₹{e.grossAmount.toLocaleString("en-IN")}</td>
+                    <td className="p-3 text-right text-[#162d34]">₹{e.grossAmount.toLocaleString("en-IN")}</td>
                     <td className="p-3 text-right font-bold text-amber-600">₹{e.tdsAmount.toLocaleString("en-IN")}</td>
                     <td className="p-3 text-right font-bold text-emerald-600">₹{e.netAmount.toLocaleString("en-IN")}</td>
                     <td className="p-3 text-center">
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-100 text-slate-700">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#edf5f2] text-[#1d3840]">
                         {e.tdsSection}
                       </span>
                     </td>
@@ -679,13 +681,13 @@ export default function TaxAndFinanceReportsPage() {
 
       {/* TAB CONTENT: 5. CLINIC REVENUE MATRIX */}
       {activeTab === "CLINIC_SUMMARY" && (
-        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="p-4 border-b border-slate-200 font-bold text-sm text-slate-900">
+        <div className="bg-white dark:bg-slate-900 rounded-xl border border-[#1d3840]/12 shadow-sm overflow-hidden">
+          <div className="p-4 border-b border-[#1d3840]/12 font-bold text-sm text-[#162d34]">
             ART Clinic Revenue, Tax & Collection Efficiency Leaderboard
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="bg-slate-50 dark:bg-slate-800 text-slate-600 font-semibold border-b border-slate-200">
+              <thead className="bg-[#faf7f0]/70 dark:bg-slate-800 text-[#41595f] font-semibold border-b border-[#1d3840]/12">
                 <tr>
                   <th className="p-3">Clinic Name</th>
                   <th className="p-3">State</th>
@@ -698,18 +700,18 @@ export default function TaxAndFinanceReportsPage() {
                   <th className="p-3 text-right font-bold">Clearance %</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-[#1d3840]/10 dark:divide-slate-800">
                 {clinicSummaryData.map((c: any) => (
-                  <tr key={c.hospitalId} className="hover:bg-slate-50">
-                    <td className="p-3 font-semibold text-slate-900">{c.hospitalName}</td>
-                    <td className="p-3 text-slate-600">{c.state}</td>
+                  <tr key={c.hospitalId} className="hover:bg-[#faf7f0]/70">
+                    <td className="p-3 font-semibold text-[#162d34]">{c.hospitalName}</td>
+                    <td className="p-3 text-[#41595f]">{c.state}</td>
                     <td className="p-3 text-center">{c.totalCases}</td>
-                    <td className="p-3 text-right font-bold text-slate-900">₹{c.totalBilled.toLocaleString("en-IN")}</td>
+                    <td className="p-3 text-right font-bold text-[#162d34]">₹{c.totalBilled.toLocaleString("en-IN")}</td>
                     <td className="p-3 text-right font-semibold text-emerald-600">₹{c.totalReceived.toLocaleString("en-IN")}</td>
                     <td className="p-3 text-right text-amber-600">₹{c.totalTds.toLocaleString("en-IN")}</td>
                     <td className="p-3 text-right text-indigo-600">₹{c.totalGst.toLocaleString("en-IN")}</td>
                     <td className="p-3 text-right font-bold text-rose-600">₹{c.totalPending.toLocaleString("en-IN")}</td>
-                    <td className="p-3 text-right font-bold text-slate-900">{c.collectionRate}%</td>
+                    <td className="p-3 text-right font-bold text-[#162d34]">{c.collectionRate}%</td>
                   </tr>
                 ))}
               </tbody>
@@ -724,22 +726,28 @@ export default function TaxAndFinanceReportsPage() {
           <DialogContent className="max-w-md p-6">
             <DialogHeader>
               <DialogTitle className="text-lg font-bold">Record Form 16A Certificate</DialogTitle>
-              <DialogDescription className="text-xs text-slate-500">
+              <DialogDescription className="text-xs text-[#536c72]">
                 Enter the Form 16A certificate details received from the clinic to reconcile deducted TDS.
               </DialogDescription>
             </DialogHeader>
 
             <form onSubmit={handleSaveCert} className="space-y-4 mt-3">
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700">ART Clinic *</label>
+                <label htmlFor="form16a-clinic" className="text-xs font-semibold text-[#162d34]">
+                  ART Clinic *
+                </label>
                 <select
+                  id="form16a-clinic"
                   value={certForm.hospitalId}
                   onChange={(e) => setCertForm({ ...certForm, hospitalId: e.target.value })}
                   required
-                  className="w-full text-xs rounded-lg border border-slate-300 p-2"
+                  className="w-full min-h-[42px] text-sm rounded-xl border border-[#1d3840]/20 bg-white px-3 py-2 text-[#162d34]"
                 >
-                  <option value="">Select Clinic...</option>
-                  {clinicSummaryData.map((c: any) => (
+                  <option value="">Select Clinic…</option>
+                  {(allHospitals.length > 0
+                    ? allHospitals.map((h) => ({ hospitalId: h._id, hospitalName: h.name }))
+                    : clinicSummaryData
+                  ).map((c: { hospitalId: string; hospitalName: string }) => (
                     <option key={c.hospitalId} value={c.hospitalId}>
                       {c.hospitalName}
                     </option>
@@ -749,7 +757,7 @@ export default function TaxAndFinanceReportsPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-slate-700">Financial Year</label>
+                  <label className="text-xs font-semibold text-[#1d3840]">Financial Year</label>
                   <select
                     value={certForm.financialYear}
                     onChange={(e) => setCertForm({ ...certForm, financialYear: e.target.value })}
@@ -763,7 +771,7 @@ export default function TaxAndFinanceReportsPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-slate-700">Quarter</label>
+                  <label className="text-xs font-semibold text-[#1d3840]">Quarter</label>
                   <select
                     value={certForm.quarter}
                     onChange={(e) => setCertForm({ ...certForm, quarter: e.target.value })}
@@ -778,7 +786,7 @@ export default function TaxAndFinanceReportsPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700">Certificate No *</label>
+                <label className="text-xs font-semibold text-[#1d3840]">Certificate No *</label>
                 <Input
                   placeholder="e.g. AA12345678"
                   value={certForm.certificateNo}
@@ -788,7 +796,7 @@ export default function TaxAndFinanceReportsPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700">TDS Amount in Certificate (₹) *</label>
+                <label className="text-xs font-semibold text-[#1d3840]">TDS Amount in Certificate (₹) *</label>
                 <Input
                   type="number"
                   placeholder="e.g. 15000"
@@ -799,7 +807,7 @@ export default function TaxAndFinanceReportsPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700">Notes / Remarks</label>
+                <label className="text-xs font-semibold text-[#1d3840]">Notes / Remarks</label>
                 <Input
                   placeholder="Optional remarks"
                   value={certForm.notes}
@@ -811,7 +819,7 @@ export default function TaxAndFinanceReportsPage() {
                 <Button type="button" variant="outline" size="sm" onClick={() => setIsCertModalOpen(false)}>
                   Cancel
                 </Button>
-                <Button type="submit" size="sm" className="bg-indigo-600 text-white hover:bg-indigo-700">
+                <Button type="submit" size="sm" className="bg-[#1d3840] text-white hover:bg-[#162d34]">
                   Save Certificate
                 </Button>
               </div>

@@ -576,7 +576,7 @@ export function CompletedFileInvoiceModal({
             {/* Badges & Tab Toggle */}
             <div className="flex items-center gap-2">
               {readOnly ? (
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#edf5f2] dark:bg-slate-800 text-xs font-semibold text-[#1d3840] dark:text-slate-200 border border-[#1d3840]/12 dark:border-slate-700">
                   <Eye className="w-3.5 h-3.5 text-sky-600" /> Official Invoice View
                 </div>
               ) : (
@@ -610,13 +610,13 @@ export function CompletedFileInvoiceModal({
         </DialogHeader>
 
         {/* Scrollable Container for Invoice Paper & Settings */}
-        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 bg-slate-100/70 dark:bg-slate-950/40">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 bg-[#edf5f2]/70 dark:bg-slate-950/40">
           {activeTab === "preview" ? (
             /* Visual Invoice Paper Container - Centered, Smoothly Scrollable */
-            <div className="bg-white text-slate-900 rounded-xl border border-slate-300 shadow-xl p-6 sm:p-8 max-w-3xl mx-auto font-sans text-xs select-text">
+            <div className="bg-white text-[#162d34] rounded-xl border border-slate-300 shadow-xl p-6 sm:p-8 max-w-3xl mx-auto font-sans text-xs select-text">
               {/* Header Title */}
               <div className="text-center mb-4">
-                <h1 className="text-2xl font-black tracking-widest text-slate-900 uppercase">
+                <h1 className="text-2xl font-bold tracking-widest text-[#162d34] uppercase">
                   INVOICE
                 </h1>
               </div>
@@ -634,7 +634,7 @@ export function CompletedFileInvoiceModal({
                   </div>
                   <div className="border border-slate-700 rounded overflow-hidden text-[11px]">
                     <div className="flex border-b border-slate-400">
-                      <div className="w-[24%] bg-slate-50 font-bold p-1 border-r border-slate-400 shrink-0">
+                      <div className="w-[24%] bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400 shrink-0">
                         Address.
                       </div>
                       <div className="w-[76%] p-1 font-bold">
@@ -643,7 +643,7 @@ export function CompletedFileInvoiceModal({
                       </div>
                     </div>
                     <div className="flex border-b border-slate-400">
-                      <div className="w-[24%] bg-slate-50 font-bold p-1 border-r border-slate-400 shrink-0">
+                      <div className="w-[24%] bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400 shrink-0">
                         Contact No.
                       </div>
                       <div className="w-[76%] font-bold p-1">
@@ -651,7 +651,7 @@ export function CompletedFileInvoiceModal({
                       </div>
                     </div>
                     <div className="flex border-b border-slate-400">
-                      <div className="w-[24%] bg-slate-50 font-bold p-1 border-r border-slate-400 shrink-0">
+                      <div className="w-[24%] bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400 shrink-0">
                         Email :
                       </div>
                       <div className="w-[76%] font-bold p-1">
@@ -659,7 +659,7 @@ export function CompletedFileInvoiceModal({
                       </div>
                     </div>
                     <div className="flex">
-                      <div className="w-[24%] bg-slate-50 font-bold p-1 border-r border-slate-400 shrink-0">
+                      <div className="w-[24%] bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400 shrink-0">
                         Website:
                       </div>
                       <div className="w-[76%] font-bold p-1">
@@ -674,7 +674,7 @@ export function CompletedFileInvoiceModal({
                   {/* Meta Table */}
                   <div className="border border-slate-700 rounded overflow-hidden text-[11px]">
                     <div className="grid grid-cols-12 border-b border-slate-400">
-                      <div className="col-span-5 bg-slate-50 font-bold p-1 border-r border-slate-400">
+                      <div className="col-span-5 bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400">
                         Invoice Date:
                       </div>
                       <div className="col-span-7 font-bold p-1">
@@ -682,7 +682,7 @@ export function CompletedFileInvoiceModal({
                       </div>
                     </div>
                     <div className="grid grid-cols-12 border-b border-slate-400">
-                      <div className="col-span-5 bg-slate-50 font-bold p-1 border-r border-slate-400">
+                      <div className="col-span-5 bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400">
                         Invoice No.
                       </div>
                       <div className="col-span-7 font-bold p-1">
@@ -690,13 +690,13 @@ export function CompletedFileInvoiceModal({
                       </div>
                     </div>
                     <div className="grid grid-cols-12 border-b border-slate-400">
-                      <div className="col-span-5 bg-slate-50 font-bold p-1 border-r border-slate-400">
+                      <div className="col-span-5 bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400">
                         SAC Code
                       </div>
                       <div className="col-span-7 font-bold p-1">999317</div>
                     </div>
                     <div className="grid grid-cols-12">
-                      <div className="col-span-5 bg-slate-50 font-bold p-1 border-r border-slate-400">
+                      <div className="col-span-5 bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400">
                         GSTIN/UIN:
                       </div>
                       <div className="col-span-7 font-bold p-1">
@@ -708,21 +708,21 @@ export function CompletedFileInvoiceModal({
                   {/* BILL TO Box */}
                   <div className="border border-slate-700 rounded overflow-hidden text-[11px]">
                     <div className="grid grid-cols-12 border-b border-slate-400">
-                      <div className="col-span-4 bg-slate-50 font-bold p-1 border-r border-slate-400">
+                      <div className="col-span-4 bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400">
                         BILL TO
                       </div>
-                      <div className="col-span-8 font-bold p-1 text-slate-900">
+                      <div className="col-span-8 font-bold p-1 text-[#162d34]">
                         {hospitalName}
                       </div>
                     </div>
                     <div className="grid grid-cols-12 border-b border-slate-400">
-                      <div className="col-span-4 bg-slate-50 font-bold p-1 border-r border-slate-400">
+                      <div className="col-span-4 bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400">
                         GSTIN/UIN:
                       </div>
                       <div className="col-span-8 p-1">{hospitalGstin}</div>
                     </div>
                     <div className="grid grid-cols-12 border-b border-slate-400">
-                      <div className="col-span-4 bg-slate-50 font-bold p-1 border-r border-slate-400">
+                      <div className="col-span-4 bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400">
                         Address :
                       </div>
                       <div className="col-span-8 p-1 text-[10px] leading-tight">
@@ -731,16 +731,16 @@ export function CompletedFileInvoiceModal({
                     </div>
                     {Boolean(branchName) && (
                       <div className="grid grid-cols-12 border-b border-slate-400">
-                        <div className="col-span-4 bg-slate-50 font-bold p-1 border-r border-slate-400">
+                        <div className="col-span-4 bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400">
                           Branch :
                         </div>
-                        <div className="col-span-8 p-1 font-semibold text-slate-800">
+                        <div className="col-span-8 p-1 font-semibold text-[#162d34]">
                           {branchName}
                         </div>
                       </div>
                     )}
                     <div className="grid grid-cols-12 border-b border-slate-400">
-                      <div className="col-span-4 bg-slate-50 font-bold p-1 border-r border-slate-400">
+                      <div className="col-span-4 bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400">
                         {pickupLabel}
                       </div>
                       <div className="col-span-8 font-bold p-1">
@@ -748,13 +748,13 @@ export function CompletedFileInvoiceModal({
                       </div>
                     </div>
                     <div className="grid grid-cols-12 border-b border-slate-400">
-                      <div className="col-span-4 bg-slate-50 font-bold p-1 border-r border-slate-400">
+                      <div className="col-span-4 bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400">
                         Pickup Location
                       </div>
                       <div className="col-span-8 p-1">{pickupLocation}</div>
                     </div>
                     <div className="grid grid-cols-12">
-                      <div className="col-span-4 bg-slate-50 font-bold p-1 border-r border-slate-400">
+                      <div className="col-span-4 bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400">
                         SALE TYPE
                       </div>
                       <div className="col-span-8 font-bold p-1">
@@ -766,7 +766,7 @@ export function CompletedFileInvoiceModal({
               </div>
 
               {/* Full-width Donor Bar */}
-              <div className="border border-slate-700 rounded p-1.5 bg-slate-50 flex items-center justify-between font-bold text-xs mb-3">
+              <div className="border border-slate-700 rounded p-1.5 bg-[#faf7f0]/70 flex items-center justify-between font-bold text-xs mb-3">
                 <div>Donor Name : {donorName}</div>
                 <div>HUID No. {huidNo}</div>
               </div>
@@ -775,7 +775,7 @@ export function CompletedFileInvoiceModal({
               <div className="border border-slate-700 rounded overflow-hidden mb-3">
                 <table className="w-full text-left border-collapse text-[10px]">
                   <thead>
-                    <tr className="bg-slate-100 border-b border-slate-700 font-bold text-center">
+                    <tr className="bg-[#edf5f2] border-b border-slate-700 font-bold text-center">
                       <th className="p-1 border-r border-slate-400 w-6">Sr.</th>
                       <th className="p-1 border-r border-slate-400 text-left">
                         SERVICE DESCRIPTION
@@ -862,7 +862,7 @@ export function CompletedFileInvoiceModal({
                       <td className="p-1 border-r border-slate-300 text-right">
                         {isInterState ? igstAmount.toFixed(0) : ""}
                       </td>
-                      <td className="p-1 text-right font-bold text-slate-900">
+                      <td className="p-1 text-right font-bold text-[#162d34]">
                         {serviceChargeTotal.toFixed(2)}
                       </td>
                     </tr>
@@ -902,7 +902,7 @@ export function CompletedFileInvoiceModal({
                       <td className="p-1 border-r border-slate-300 text-right">
                         -
                       </td>
-                      <td className="p-1 text-right font-bold text-slate-900">
+                      <td className="p-1 text-right font-bold text-[#162d34]">
                         {donorReimbursement.toFixed(2)}
                       </td>
                     </tr>
@@ -920,18 +920,18 @@ export function CompletedFileInvoiceModal({
                         </div>
                         <div className="p-2 space-y-2">
                           <div>
-                            <div className="text-[10px] text-slate-500 font-medium">
+                            <div className="text-[10px] text-[#536c72] font-medium">
                               Total Amount Before Tax In Words
                             </div>
-                            <div className="font-bold text-xs text-slate-900 mb-2">
+                            <div className="font-bold text-xs text-[#162d34] mb-2">
                               {beforeTaxWordsText}
                             </div>
                           </div>
                           <div>
-                            <div className="text-[10px] text-slate-500 font-medium">
+                            <div className="text-[10px] text-[#536c72] font-medium">
                               Total Invoice Amount In Words
                             </div>
-                            <div className="font-bold text-xs text-slate-900">
+                            <div className="font-bold text-xs text-[#162d34]">
                               {wordsText}
                             </div>
                           </div>
@@ -939,10 +939,10 @@ export function CompletedFileInvoiceModal({
                       </td>
                       <td colSpan={7} className="p-0 align-top">
                         <div className="grid grid-cols-12 border-b border-slate-400 p-1 text-[10px]">
-                          <span className="col-span-7 font-bold text-slate-900">
+                          <span className="col-span-7 font-bold text-[#162d34]">
                             Total Amount Before Tax
                           </span>
-                          <span className="col-span-5 text-right font-bold text-slate-900">
+                          <span className="col-span-5 text-right font-bold text-[#162d34]">
                             {totalBeforeTax.toFixed(2)}
                           </span>
                         </div>
@@ -970,8 +970,8 @@ export function CompletedFileInvoiceModal({
                             {igstAmount.toFixed(2)}
                           </span>
                         </div>
-                        <div className="grid grid-cols-12 bg-slate-100 p-1 text-xs font-black">
-                          <span className="col-span-7 text-slate-900">
+                        <div className="grid grid-cols-12 bg-[#edf5f2] p-1 text-xs font-bold">
+                          <span className="col-span-7 text-[#162d34]">
                             Total Amount After Tax
                           </span>
                           <span className="col-span-5 text-right text-teal-700">
@@ -988,11 +988,11 @@ export function CompletedFileInvoiceModal({
               <div className="grid grid-cols-12 border border-slate-700 rounded overflow-hidden text-[10px] mb-3">
                 {/* Bank Details Table */}
                 <div className="col-span-7 border-r border-slate-700 text-[10px]">
-                  <div className="bg-slate-100 font-bold p-1 text-[11px] underline border-b border-slate-400 px-2">
+                  <div className="bg-[#edf5f2] font-bold p-1 text-[11px] underline border-b border-slate-400 px-2">
                     Bank Datails
                   </div>
                   <div className="grid grid-cols-12 border-b border-slate-400">
-                    <div className="col-span-5 bg-slate-50 font-bold p-1 border-r border-slate-400">
+                    <div className="col-span-5 bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400">
                       Bank A/C, Name.
                     </div>
                     <div className="col-span-7 font-bold p-1">
@@ -1000,7 +1000,7 @@ export function CompletedFileInvoiceModal({
                     </div>
                   </div>
                   <div className="grid grid-cols-12 border-b border-slate-400">
-                    <div className="col-span-5 bg-slate-50 font-bold p-1 border-r border-slate-400">
+                    <div className="col-span-5 bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400">
                       Bank A/C, No.
                     </div>
                     <div className="col-span-7 font-bold p-1">
@@ -1008,7 +1008,7 @@ export function CompletedFileInvoiceModal({
                     </div>
                   </div>
                   <div className="grid grid-cols-12 border-b border-slate-400">
-                    <div className="col-span-5 bg-slate-50 font-bold p-1 border-r border-slate-400">
+                    <div className="col-span-5 bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400">
                       IFSC:
                     </div>
                     <div className="col-span-7 font-bold p-1">
@@ -1016,7 +1016,7 @@ export function CompletedFileInvoiceModal({
                     </div>
                   </div>
                   <div className="grid grid-cols-12 border-b border-slate-400">
-                    <div className="col-span-5 bg-slate-50 font-bold p-1 border-r border-slate-400">
+                    <div className="col-span-5 bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400">
                       MICR:
                     </div>
                     <div className="col-span-7 font-bold p-1">
@@ -1024,7 +1024,7 @@ export function CompletedFileInvoiceModal({
                     </div>
                   </div>
                   <div className="grid grid-cols-12">
-                    <div className="col-span-5 bg-slate-50 font-bold p-1 border-r border-slate-400">
+                    <div className="col-span-5 bg-[#faf7f0]/70 font-bold p-1 border-r border-slate-400">
                       Pan No.
                     </div>
                     <div className="col-span-7 font-bold p-1">
@@ -1034,8 +1034,8 @@ export function CompletedFileInvoiceModal({
                 </div>
 
                 {/* Signatory Box */}
-                <div className="col-span-5 flex flex-col justify-between text-center bg-slate-50/30">
-                  <div className="text-[9px] text-slate-800 p-1 px-2 border-b border-slate-400">
+                <div className="col-span-5 flex flex-col justify-between text-center bg-[#edf5f2]">
+                  <div className="text-[9px] text-[#162d34] p-1 px-2 border-b border-slate-400">
                     Certified that the particuler given above true and correct
                   </div>
                   <div className="p-2 flex-1 flex flex-col items-center justify-between">
@@ -1051,7 +1051,7 @@ export function CompletedFileInvoiceModal({
                       Proprietor
                     </div>
                   </div>
-                  <div className="p-1 px-2 border-t border-slate-400 font-bold text-[10px] text-slate-900">
+                  <div className="p-1 px-2 border-t border-slate-400 font-bold text-[10px] text-[#162d34]">
                     {MEDIYAZ_BANK_ISSUER.signatoryTitle}
                   </div>
                 </div>
@@ -1248,7 +1248,7 @@ export function CompletedFileInvoiceModal({
                 </div>
 
                 {/* Calculation Info Banner */}
-                <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border text-[11px] text-muted-foreground flex flex-wrap items-center justify-between gap-2">
+                <div className="p-2.5 rounded-lg bg-[#faf7f0]/70 dark:bg-slate-800/40 border text-[11px] text-muted-foreground flex flex-wrap items-center justify-between gap-2">
                   <div>
                     Deal: <strong className="text-foreground">₹{totalDealPrice.toLocaleString("en-IN")}</strong> = Service Charge <strong className="text-foreground">₹{serviceCharge.toLocaleString("en-IN")}</strong> + Donor Reimbursement <strong className="text-foreground">₹{donorReimbursement.toLocaleString("en-IN")}</strong>
                   </div>
@@ -1263,7 +1263,7 @@ export function CompletedFileInvoiceModal({
                     <div className="text-[11px] text-muted-foreground font-semibold uppercase">
                       Total Invoice Value (With Tax):
                     </div>
-                    <div className="text-xl font-black text-teal-700 dark:text-teal-300">
+                    <div className="text-xl font-bold text-teal-700 dark:text-teal-300">
                       ₹{totalAmountAfterTax.toLocaleString("en-IN")}
                     </div>
                   </div>

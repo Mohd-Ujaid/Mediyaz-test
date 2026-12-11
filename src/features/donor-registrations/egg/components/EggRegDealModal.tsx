@@ -355,7 +355,7 @@ export function EggRegDealModal({
 
                   if (isSameDate) {
                     return (
-                      <p className="text-[11px] text-slate-600 dark:text-slate-400 font-medium pt-0.5">
+                      <p className="text-[11px] text-[#41595f] dark:text-[#536c72] font-medium pt-0.5">
                         Selectable:{" "}
                         <span className="font-semibold text-foreground">
                           {minFormatted} (Today)
@@ -366,7 +366,7 @@ export function EggRegDealModal({
 
                   if (recruitmentDateBounds.minDate) {
                     return (
-                      <p className="text-[11px] text-slate-600 dark:text-slate-400 font-medium pt-0.5">
+                      <p className="text-[11px] text-[#41595f] dark:text-[#536c72] font-medium pt-0.5">
                         Selectable between{" "}
                         <span className="font-semibold text-foreground">
                           {minFormatted}
@@ -380,7 +380,7 @@ export function EggRegDealModal({
                   }
 
                   return (
-                    <p className="text-[11px] text-slate-600 dark:text-slate-400 font-medium pt-0.5">
+                    <p className="text-[11px] text-[#41595f] dark:text-[#536c72] font-medium pt-0.5">
                       Selectable up to{" "}
                       <span className="font-semibold text-foreground">
                         Today ({maxFormatted})

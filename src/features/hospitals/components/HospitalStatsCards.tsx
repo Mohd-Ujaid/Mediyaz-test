@@ -21,46 +21,10 @@ export function HospitalStatsCards({
   onSelectStatus,
 }: HospitalStatsCardsProps) {
   const cards = [
-    {
-      key: "",
-      title: "Total Clinics",
-      count: stats.total || fallbackTotal,
-      textColor: "text-teal-600 dark:text-teal-400",
-      borderHover: "hover:border-teal-300 dark:hover:border-teal-700",
-      activeBorder:
-        "border-teal-500 dark:border-teal-400 bg-teal-50/50 dark:bg-teal-950/30 ring-2 ring-teal-500/20",
-      badgeBg: "bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300",
-    },
-    {
-      key: "ACTIVE",
-      title: "Active Centers",
-      count: stats.active,
-      textColor: "text-emerald-600 dark:text-emerald-400",
-      borderHover: "hover:border-emerald-300 dark:hover:border-emerald-700",
-      activeBorder:
-        "border-emerald-500 dark:border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30 ring-2 ring-emerald-500/20",
-      badgeBg: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300",
-    },
-    {
-      key: "INACTIVE",
-      title: "Inactive Centers",
-      count: stats.inactive,
-      textColor: "text-amber-600 dark:text-amber-400",
-      borderHover: "hover:border-amber-300 dark:hover:border-amber-700",
-      activeBorder:
-        "border-amber-500 dark:border-amber-400 bg-amber-50/50 dark:bg-amber-950/30 ring-2 ring-amber-500/20",
-      badgeBg: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
-    },
-    {
-      key: "ARCHIVED",
-      title: "Archived Clinics",
-      count: stats.archived,
-      textColor: "text-rose-600 dark:text-rose-400",
-      borderHover: "hover:border-rose-300 dark:hover:border-rose-700",
-      activeBorder:
-        "border-rose-500 dark:border-rose-400 bg-rose-50/50 dark:bg-rose-950/30 ring-2 ring-rose-500/20",
-      badgeBg: "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300",
-    },
+    { key: "", title: "Total Clinics", count: stats.total || fallbackTotal },
+    { key: "ACTIVE", title: "Active Centers", count: stats.active },
+    { key: "INACTIVE", title: "Inactive Centers", count: stats.inactive },
+    { key: "ARCHIVED", title: "Archived Clinics", count: stats.archived, isDanger: true },
   ];
 
   return (
@@ -72,27 +36,39 @@ export function HospitalStatsCards({
             key={item.key || "all"}
             type="button"
             onClick={() => onSelectStatus(item.key)}
-            className={`p-4 rounded-2xl border transition-all cursor-pointer select-none text-left relative overflow-hidden group shadow-2xs ${
+            className={`focus-ring p-4 rounded-2xl border transition-all duration-150 cursor-pointer select-none text-left ${
               isSelected
-                ? item.activeBorder
-                : `border-slate-200/80 dark:border-slate-800 bg-card ${item.borderHover} hover:shadow-sm`
+                ? "border-[#285b63] bg-[#edf5f2] ring-2 ring-[#285b63]/15"
+                : "border-[#1d3840]/12 bg-white hover:border-[#285b63]/35 hover:bg-[#faf7f0]/60"
             }`}
-            title={`Click to filter by ${item.title}`}
+            title={`Filter by ${item.title}`}
           >
             <div className="flex items-center justify-between gap-1">
-              <span className={`text-[11px] font-semibold uppercase tracking-wider truncate ${item.textColor}`}>
+              <span
+                className={`text-xs font-semibold truncate ${
+                  isSelected
+                    ? "text-[#1d3840]"
+                    : item.isDanger
+                    ? "text-[#c53b2c]"
+                    : "text-[#536c72]"
+                }`}
+              >
                 {item.title}
               </span>
               {isSelected && (
-                <span className="w-1.5 h-1.5 rounded-full bg-teal-600 dark:bg-teal-400 shrink-0 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#285b63] shrink-0" aria-hidden="true" />
               )}
             </div>
-            <div className="flex items-baseline justify-between mt-2">
-              <span className={`text-2xl sm:text-3xl font-bold tabular-nums tracking-tight ${item.textColor}`}>
+            <div className="flex items-baseline justify-between mt-2.5">
+              <span
+                className={`font-editorial text-2xl sm:text-3xl font-semibold tabular-nums tracking-tight ${
+                  item.isDanger ? "text-[#c53b2c]" : "text-[#162d34]"
+                }`}
+              >
                 {item.count}
               </span>
               {isSelected && (
-                <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-md ${item.badgeBg}`}>
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#1d3840] text-white">
                   Active
                 </span>
               )}

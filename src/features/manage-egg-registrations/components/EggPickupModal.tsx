@@ -38,12 +38,12 @@ export default function EggPickupModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md rounded-2xl p-5">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
+          <DialogTitle className="flex items-center gap-2 text-sm font-bold text-[#162d34] dark:text-white">
             <Calendar className="w-4 h-4 text-teal-600" /> Set Oocyte Pickup Date
           </DialogTitle>
-          <DialogDescription className="text-xs text-slate-500">
+          <DialogDescription className="text-xs text-[#536c72]">
             Donor:{" "}
-            <span className="font-semibold text-slate-700 dark:text-slate-300">
+            <span className="font-semibold text-[#1d3840] dark:text-slate-300">
               {pickupReg?.personalInfo?.fullName}
             </span>{" "}
             ({pickupReg?.registrationId})
@@ -51,7 +51,7 @@ export default function EggPickupModal({
         </DialogHeader>
         <div className="space-y-4 py-2">
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+            <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300 flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-rose-500" />
               Scheduled Oocyte Retrieval / Pickup Date:
             </label>
@@ -59,12 +59,12 @@ export default function EggPickupModal({
               type="date"
               value={pickupDateValue}
               onChange={(e) => setPickupDateValue(e.target.value)}
-              className="rounded-xl border-slate-200 dark:border-slate-800 text-xs font-medium"
+              className="rounded-xl border-[#1d3840]/12 dark:border-slate-800 text-xs font-medium"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+            <label className="text-xs font-semibold text-[#1d3840] dark:text-slate-300 flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-teal-600" />
               Donor OPU / Pickup Location:
             </label>
@@ -73,14 +73,14 @@ export default function EggPickupModal({
               placeholder="e.g. Apollo Fertility, OT Room / City Clinic"
               value={pickupLocationValue}
               onChange={(e) => setPickupLocationValue(e.target.value)}
-              className="rounded-xl border-slate-200 dark:border-slate-800 text-xs font-medium"
+              className="rounded-xl border-[#1d3840]/12 dark:border-slate-800 text-xs font-medium"
             />
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            <p className="text-[11px] text-[#536c72] dark:text-[#536c72]">
               Hospital/center operation theatre or clinic where donor OPU retrieval is conducted (appears in Clinic Ledger).
             </p>
           </div>
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <div className="flex justify-end gap-2 pt-3 border-t border-[#1d3840]/10 dark:border-slate-800">
             <Button
               variant="outline"
               size="sm"

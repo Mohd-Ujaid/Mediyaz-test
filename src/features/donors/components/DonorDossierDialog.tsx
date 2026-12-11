@@ -48,7 +48,7 @@ export function DonorDossierDialog({
                 <div className="text-xs sm:text-sm text-gray-200 mt-1.5 leading-relaxed">
                   {donor.ethnicity} • {donor.degree} • {donor.heightFormatted} •
                   Blood:{" "}
-                  <strong className="text-[#ff7468]">{donor.bloodType}</strong>
+                  <strong className="text-[#c53b2c]">{donor.bloodType}</strong>
                 </div>
               </div>
             </div>

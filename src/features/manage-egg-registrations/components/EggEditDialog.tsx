@@ -45,14 +45,14 @@ export default function EggEditDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex border-b border-slate-100 dark:border-slate-800 text-xs font-semibold mb-4 mt-2">
+        <div className="flex border-b border-[#1d3840]/10 dark:border-slate-800 text-xs font-semibold mb-4 mt-2">
           <button
             type="button"
             onClick={() => setEditTab("details")}
             className={`pb-2 px-4 border-b-2 transition-all ${
               editTab === "details"
                 ? "border-blue-600 text-blue-600 font-bold"
-                : "border-transparent text-slate-500 hover:text-slate-700"
+                : "border-transparent text-[#536c72] hover:text-[#1d3840]"
             }`}
           >
             General Details
@@ -63,7 +63,7 @@ export default function EggEditDialog({
             className={`pb-2 px-4 border-b-2 transition-all ${
               editTab === "documents"
                 ? "border-blue-600 text-blue-600 font-bold"
-                : "border-transparent text-slate-500 hover:text-slate-700"
+                : "border-transparent text-[#536c72] hover:text-[#1d3840]"
             }`}
           >
             KYC Documents
@@ -74,7 +74,7 @@ export default function EggEditDialog({
             className={`pb-2 px-4 border-b-2 transition-all ${
               editTab === "labReports"
                 ? "border-blue-600 text-blue-600 font-bold"
-                : "border-transparent text-slate-500 hover:text-slate-700"
+                : "border-transparent text-[#536c72] hover:text-[#1d3840]"
             }`}
           >
             Clinical Lab Reports
@@ -86,15 +86,15 @@ export default function EggEditDialog({
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-[10px] font-semibold flex items-center justify-between text-slate-500">
+                  <label className="text-[10px] font-semibold flex items-center justify-between text-[#536c72]">
                     <span>Donor ID</span>
-                    <span className="text-[9px] text-slate-400 font-mono">System Assigned</span>
+                    <span className="text-[9px] text-[#536c72] font-mono">System Assigned</span>
                   </label>
                   <Input
                     value={editForm.donorId || "—"}
                     disabled
                     readOnly
-                    className="font-mono font-semibold bg-slate-50 dark:bg-slate-900 text-slate-500 cursor-not-allowed border-slate-200 dark:border-slate-800"
+                    className="font-mono font-semibold bg-[#faf7f0]/70 dark:bg-slate-900 text-[#536c72] cursor-not-allowed border-[#1d3840]/12 dark:border-slate-800"
                   />
                 </div>
                 <div className="space-y-1">
@@ -144,7 +144,7 @@ export default function EggEditDialog({
                   <select
                     value={editForm.status || "APPROVED"}
                     onChange={(e) => setEditForm({ ...editForm, status: e.target.value })}
-                    className="w-full h-9 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 text-xs focus:outline-none focus:ring-1 focus:ring-teal-500 font-medium"
+                    className="w-full h-9 rounded-md border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 text-xs focus:outline-none focus:ring-1 focus:ring-teal-500 font-medium"
                   >
                     <option value="APPROVED">Approved</option>
                     <option value="WAITING_FORM13">Waiting Form 13</option>
@@ -203,8 +203,8 @@ export default function EggEditDialog({
 
           {editTab === "labReports" && (
             <div className="space-y-6 max-h-[50vh] overflow-y-auto pr-2 text-left">
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
-                <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <div className="p-3 rounded-xl bg-[#faf7f0]/70 dark:bg-slate-900 border border-[#1d3840]/12 dark:border-slate-800 space-y-2">
+                <h4 className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                   Viral Markers (PDF only)
                 </h4>
                 <FileUploadField
@@ -231,9 +231,9 @@ export default function EggEditDialog({
                       {editForm.labReports.viralMarkers.map((report: any, idx: number) => (
                         <div
                           key={idx}
-                          className="flex items-center justify-between p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"
+                          className="flex items-center justify-between p-2 rounded-lg bg-white dark:bg-slate-800 border border-[#1d3840]/12 dark:border-slate-700 text-xs"
                         >
-                          <span className="text-xs font-medium text-slate-600 truncate max-w-[200px]">
+                          <span className="text-xs font-medium text-[#41595f] truncate max-w-[200px]">
                             {report.name}
                           </span>
                           <button
@@ -302,8 +302,8 @@ export default function EggEditDialog({
                 folder="documents"
               />
 
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
-                <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <div className="p-3 rounded-xl bg-[#faf7f0]/70 dark:bg-slate-900 border border-[#1d3840]/12 dark:border-slate-800 space-y-2">
+                <h4 className="text-xs font-bold text-[#1d3840] dark:text-slate-300">
                   Other Reports (PDF only)
                 </h4>
                 <FileUploadField
@@ -330,9 +330,9 @@ export default function EggEditDialog({
                       {editForm.labReports.otherReports.map((report: any, idx: number) => (
                         <div
                           key={idx}
-                          className="flex items-center justify-between p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"
+                          className="flex items-center justify-between p-2 rounded-lg bg-white dark:bg-slate-800 border border-[#1d3840]/12 dark:border-slate-700 text-xs"
                         >
-                          <span className="text-xs font-medium text-slate-600 truncate max-w-[200px]">
+                          <span className="text-xs font-medium text-[#41595f] truncate max-w-[200px]">
                             {report.name}
                           </span>
                           <button

@@ -48,10 +48,10 @@ export default function SpermBulkAssignDoctorModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md rounded-2xl p-6">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-slate-900 dark:text-white text-base font-bold">
+          <DialogTitle className="flex items-center gap-2 text-[#162d34] dark:text-white text-base font-bold">
             <Stethoscope className="w-5 h-5 text-purple-600" /> Bulk Assign Treating Doctor
           </DialogTitle>
-          <DialogDescription className="text-xs text-slate-500">
+          <DialogDescription className="text-xs text-[#536c72]">
             Assign a treating doctor to{" "}
             <strong className="text-purple-700 dark:text-purple-300 font-bold">
               {selectedCount}
@@ -62,7 +62,7 @@ export default function SpermBulkAssignDoctorModal({
 
         <div className="space-y-4 py-2 text-xs">
           <div className="space-y-1.5">
-            <label className="font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+            <label className="font-bold text-[#1d3840] dark:text-slate-300 flex items-center justify-between">
               <span>1. Select Hospital / Clinic:</span>
             </label>
             <select
@@ -79,7 +79,7 @@ export default function SpermBulkAssignDoctorModal({
                 setBulkDoctorName("");
                 setBulkCustomDoctorInput("");
               }}
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-semibold focus:outline-none focus:border-purple-500 shadow-xs"
+              className="w-full px-3 py-2.5 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-semibold focus:outline-none focus:border-purple-500 shadow-xs"
             >
               <option value="">-- Choose Hospital to view branch doctors --</option>
               {hospitals.map((h) => (
@@ -105,7 +105,7 @@ export default function SpermBulkAssignDoctorModal({
                 <div className="space-y-3.5 p-3 rounded-xl bg-purple-50/40 dark:bg-purple-950/20 border border-purple-200/60 dark:border-purple-900/60">
                   {hasBranches && (
                     <div className="space-y-1.5">
-                      <label className="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                      <label className="font-bold text-[#1d3840] dark:text-slate-300 flex items-center gap-1.5">
                         <GitBranch className="w-3.5 h-3.5 text-purple-600" />
                         <span>2. Select Branch Center:</span>
                       </label>
@@ -116,7 +116,7 @@ export default function SpermBulkAssignDoctorModal({
                           setBulkDoctorName("");
                           setBulkCustomDoctorInput("");
                         }}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-semibold focus:outline-none focus:border-purple-500 shadow-xs"
+                        className="w-full px-3 py-2 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-semibold focus:outline-none focus:border-purple-500 shadow-xs"
                       >
                         {hosp.branches.map((b: any, bIdx: number) => (
                           <option key={b._id || bIdx} value={b._id || b.branchName}>
@@ -161,7 +161,7 @@ export default function SpermBulkAssignDoctorModal({
                         })}
                       </div>
                     ) : (
-                      <div className="text-[11px] text-slate-500 italic p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                      <div className="text-[11px] text-[#536c72] italic p-2 rounded-lg bg-white dark:bg-slate-900 border border-[#1d3840]/12 dark:border-slate-800">
                         No doctors listed specifically for this branch. Enter doctor name below.
                       </div>
                     )}
@@ -171,7 +171,7 @@ export default function SpermBulkAssignDoctorModal({
             })()}
 
           <div className="space-y-1.5">
-            <label className="font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+            <label className="font-bold text-[#1d3840] dark:text-slate-300 flex items-center justify-between">
               <span>Doctor Name to Assign:</span>
               {bulkDoctorName && (
                 <span className="text-[10px] text-purple-600 dark:text-purple-400 font-semibold">
@@ -190,7 +190,7 @@ export default function SpermBulkAssignDoctorModal({
                 setBulkCustomDoctorInput(e.target.value);
                 setBulkDoctorName(e.target.value);
               }}
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 shadow-xs"
+              className="w-full px-3 py-2.5 rounded-xl border border-[#1d3840]/12 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 shadow-xs"
             />
           </div>
 

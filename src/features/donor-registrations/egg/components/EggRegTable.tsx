@@ -469,7 +469,7 @@ export function EggRegTable({
                           labelText = "Rejected";
                         } else {
                           statusTheme =
-                            "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-700";
+                            "bg-[#faf7f0]/70 text-[#1d3840] border-[#1d3840]/12 hover:bg-[#edf5f2] dark:bg-slate-900 dark:text-slate-300 dark:border-slate-700";
                           iconNode = (
                             <span className="w-2 h-2 rounded-full bg-slate-400 shrink-0" />
                           );
@@ -525,7 +525,7 @@ export function EggRegTable({
                               <Button
                                 size="sm"
                                 variant="ghost"
-                                className="h-8 w-8 p-0 rounded-lg text-slate-500 hover:text-foreground hover:bg-slate-100 dark:hover:bg-slate-800"
+                                className="h-8 w-8 p-0 rounded-lg text-[#536c72] hover:text-foreground hover:bg-[#edf5f2] dark:hover:bg-slate-800"
                                 title="Actions"
                               >
                                 <MoreHorizontal className="w-4 h-4" />

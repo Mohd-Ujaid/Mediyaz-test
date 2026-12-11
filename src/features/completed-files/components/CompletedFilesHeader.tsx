@@ -1,6 +1,6 @@
 "use client";
 
-import { Building2, Download, FileCheck, RefreshCw } from "lucide-react";
+import { Download, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface CompletedFilesHeaderProps {
@@ -14,7 +14,6 @@ interface CompletedFilesHeaderProps {
 }
 
 export function CompletedFilesHeader({
-  resolvedBadgeLabel,
   resolvedPageTitle,
   totalCount,
   description,
@@ -23,48 +22,34 @@ export function CompletedFilesHeader({
   onExportExcel,
 }: CompletedFilesHeaderProps) {
   return (
-    <div className="bg-gradient-to-r from-teal-900 via-teal-800 to-slate-900 rounded-2xl p-6 text-white shadow-xl relative overflow-hidden">
-      <div className="absolute right-0 top-0 bottom-0 opacity-10 pointer-events-none flex items-center pr-12">
-        <FileCheck className="w-64 h-64 text-white" />
-      </div>
-      <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-teal-300 text-xs font-bold uppercase tracking-wider mb-1">
-            <Building2 className="w-4 h-4" />
-            <span>{resolvedBadgeLabel}</span>
-            <span>•</span>
-            <span className="bg-teal-500/30 px-2 py-0.5 rounded-full text-white">Files Completed Section</span>
-          </div>
-          <h1 className="text-2xl lg:text-3xl font-black tracking-tight text-white flex items-center gap-3">
+    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1d3840]/12 pb-5">
+      <div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h1 className="font-editorial text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#162d34]">
             {resolvedPageTitle}
-            <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-              {totalCount} Total
-            </span>
           </h1>
-          <p className="text-teal-100/80 text-sm mt-1 max-w-2xl">
-            {description ||
-              "Financial and compliance status for completed donor files: update hospital payment collections, verify uploaded documents, and review agreed deals."}
-          </p>
+          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#edf5f2] text-[#285b63] border border-[#285b63]/20 tabular-nums">
+            {totalCount} Total
+          </span>
         </div>
+        <p className="text-xs sm:text-sm text-[#536c72] mt-1 max-w-2xl">
+          {description ||
+            "Financial and compliance status for completed donor files: update hospital payment collections, verify uploaded documents, and review agreed deals."}
+        </p>
+      </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <Button
-            variant="outline"
-            onClick={onRefresh}
-            disabled={loading}
-            className="bg-white/10 hover:bg-white/20 text-white border-white/20 text-xs font-semibold rounded-xl gap-1.5 h-10"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
-            Refresh
-          </Button>
-          <Button
-            onClick={onExportExcel}
-            className="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-xl text-xs gap-1.5 h-10 shadow-lg shadow-emerald-950/30"
-          >
-            <Download className="w-3.5 h-3.5" />
-            Export Excel
-          </Button>
-        </div>
+      <div className="flex items-center gap-2.5 shrink-0">
+        <Button variant="outline" onClick={onRefresh} disabled={loading}>
+          <RefreshCw
+            className={`w-4 h-4 ${loading ? "animate-spin text-[#285b63]" : "text-[#536c72]"}`}
+            aria-hidden="true"
+          />
+          <span>Refresh</span>
+        </Button>
+        <Button onClick={onExportExcel}>
+          <Download className="w-4 h-4" aria-hidden="true" />
+          <span>Export Excel</span>
+        </Button>
       </div>
     </div>
   );
